@@ -450,7 +450,8 @@
     $('next').focus({preventScroll:true});
     const overflow = $('next').getBoundingClientRect().bottom + 28 - innerHeight;
     if (overflow > 0) {
-      const top = $('answer').getBoundingClientRect().top - document.querySelector('.site-header').offsetHeight - 8;
+      const navEl = document.querySelector('.off-nav') || document.querySelector('.site-header');
+      const top = $('answer').getBoundingClientRect().top - (navEl ? navEl.offsetHeight : 68) - 8;
       window.scrollBy({top:Math.max(0,Math.min(top,overflow)),behavior:'instant'});
     }
   }

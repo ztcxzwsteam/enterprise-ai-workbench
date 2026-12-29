@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理 AI 同事的自动化任务 · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-5">阶段 05 · AI 同事 · 打造 7×24h 企业数字员工</a><span class="sep">/</span>
+          <span>管理 AI 同事的自动化任务</span>
+        </div>
+        <h1>管理 AI 同事的自动化任务</h1>
+        <p class="detail-sub">*增值信息：企业已经购买相应的付费版本或权益，具体信息请参考 AI 同事用量与额度说明。 版本要求：豆包工作 V2.39.7 及以上版本。 在豆包工作 AI 同事（以下简称“AI 同事”）中，你可以设置自动化任务。任务会在指定时间或满足触发条件时自动执行，无需每次手动布置。 定时任务</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">官方文档</span>
+          <span class="pill pill-article">图文教程 · 约 2,225 字 · 7 张配图</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第三层 · 组织协同与实战应用层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">5.3 创建、记忆养成与基础能力配置</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 51 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (7)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">一、功能简介</a><a class="outline-link" href="#sec-2" style="padding-left:11px">二、操作流程</a><a class="outline-link" href="#sec-3" style="padding-left:11px">查看和管理已有任务</a><a class="outline-link" href="#sec-4" style="padding-left:11px">创建自动化任务</a><a class="outline-link" href="#sec-5" style="padding-left:22px">定时触发</a><a class="outline-link" href="#sec-6" style="padding-left:22px">飞书事件触发</a><a class="outline-link" href="#sec-7" style="padding-left:22px">Webhook 触发</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (5 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link" href="row-095.html"><span class="sib-badge">01</span><span>创建 AI 同事</span></a>
+<a class="db-sibling-link" href="row-096.html"><span class="sib-badge">02</span><span>使用 AI 同事的管理后台</span></a>
+<a class="db-sibling-link" href="row-105.html"><span class="sib-badge">03</span><span>管理 AI 同事的工作要求与记忆</span></a>
+<a class="db-sibling-link" href="row-097.html"><span class="sib-badge">04</span><span>管理 AI 同事的插件和技能</span></a>
+<a class="db-sibling-link active" href="row-106.html"><span class="sib-badge">05</span><span>管理 AI 同事的自动化任务</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第三层 · 组织协同与实战应用层 · 阶段 05</strong> — 5.3 创建、记忆养成与基础能力配置（Excel 第 106 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-14">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <h2 id="sec-1" class="sec-title">一、功能简介</h2>
+<p>增值信息：企业已经购买相应的付费版本或权益，具体信息请参考 <a href="row-049.html">AI 同事用量与额度说明</a>。
+版本要求：豆包工作 V2.39.7 及以上版本。
+在豆包工作 AI 同事（以下简称“AI 同事”）中，你可以设置自动化任务。任务会在指定时间或满足触发条件时自动执行，无需每次手动布置。</p>
+<ul>
+<li>定时任务：按设定的频率定期执行任务。例如，每周五自动汇总群消息，发送周报填写提醒，并提醒未完成的成员及时填写。</li>
+<li>飞书事件：在与 AI 同事的会话中触发，所有成员均可触发。例如，在飞书群聊中 @ AI 同事，让它定期自动汇总群聊信息并生成简报。</li>
+<li>Webhook：通过 Webhook 接收外部事件，触发指定任务。例如，当 CRM 系统中出现新的商机时，自动在销售群中发送提醒卡片，包含客户基础信息并自动分配对接人。</li>
+</ul>
+<h2 id="sec-2" class="sec-title">二、操作流程</h2>
+<h2 id="sec-3" class="sec-title">查看和管理已有任务</h2>
+<ol>
+<li>
+<p>打开豆包工作客户端，在 AI 同事 页面点击目标 AI 同事，会直接进入其管理后台。
+<img alt="" src="../media/article-images/2b1f8dd24cab.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>在 自动任务 页面，你可以按任务名称或描述搜索，也可以按任务类型（定时任务、飞书事件、Webhook）和状态（启用中、已停用）筛选。找到目标任务，可以通过任务右侧的开关，快速启用或停用任务；也可以点击任务，在任务面板中继续编辑任务、删除任务或者查看任务的运行记录。
+注：飞书事件触发任务仅支持在会话中编辑。
+<img alt="" src="../media/article-images/e57aa60e4738.jpg" loading="lazy"></p>
+</li>
+</ol>
+<h2 id="sec-4" class="sec-title">创建自动化任务</h2>
+<h3 id="sec-5" class="sub-title sub-sub">定时触发</h3>
+<p>你可以通过以下任一方式创建定时触发任务。
+方式 1：直接在与 AI 同事的对话中创建定时触发任务。交办任务时，需要写清工作内容、执行时间或周期、资料范围和结果发送位置。例如：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-text">@AI 同事，请创建一个名为“项目周报”的定时任务：每周五下午五点，汇总本群本周已确认的项目进展，按“已完成、待确认、下周事项”输出，并附来源链接，结果发送到本群。
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>注：普通成员只能查看自己在当前群、话题或单聊中创建的任务，并在原会话中编辑、停止或删除本人创建的定时任务。管理员可以向 AI 同事询问并管理它目前正在执行的所有定时任务。
+方式 2：管理员可以按照如下步骤在管理后台直接创建定时任务。</p>
+<ol>
+<li>
+<p>在 自动任务 页面，点击 + 新建任务，你可以在 定时触发 页面创建定时任务。确认任务名称、运行频率、触发日期和时间、任务发送对象（飞书单聊或群聊），以及提示词后，点击 保存，即可完成创建。
+<img alt="" src="../media/article-images/bbfefb4de71a.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>点击已创建的任务，可以继续编辑任务、查看其运行记录或删除任务。
+<img alt="" src="../media/article-images/a84fa8680e13.jpg" loading="lazy"></p>
+</li>
+</ol>
+<h3 id="sec-6" class="sub-title sub-sub">飞书事件触发</h3>
+<p>直接在与 AI 同事的对话中创建飞书事件触发任务。当指定的飞书事件发生时，AI 同事会自动执行你交办的任务。交办任务时，需要写清什么情况需要触发任务，以及触发后要做什么。例如，你可以在项目群里发送下面这条指令：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-text">@AI 同事，请创建一个名为“待验收提醒”的飞书事件触发任务。当“项目进度表”里有需求的状态变为“待验收”时，把需求名称和记录链接发到本群，并提醒负责人。
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>注：</p>
+<ul>
+<li>普通成员只能查看自己在当前群、话题或单聊中创建的任务，并在原会话中编辑、停止或删除本人创建的飞书事件触发任务。管理员可以向 AI 同事询问并管理它目前正在执行的所有飞书事件触发任务。</li>
+<li>飞书事件触发任务仅支持在与 AI 同事的对话中创建。
+常见的使用场景</li>
+</ul>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>支持的触发条件</th>
+<th>使用场景示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当多维表格记录发生变更时<br>注：确保 AI 同事有对应多维表格的管理权限。</td>
+<td>客服工单表里有工单变为“待认领”时，把工单链接发到客服群。</td>
+</tr>
+<tr>
+<td>当你收到飞书消息时</td>
+<td>销售群里收到有采购意向的消息时，把客户需求和原消息链接记到多维表格。</td>
+</tr>
+<tr>
+<td>当 AI 同事加入群聊时</td>
+<td>AI 同事加入项目群后，在群里发一条消息，介绍它能帮大家做什么。</td>
+</tr>
+<tr>
+<td>当你收到新邮件时</td>
+<td>收到重点客户的新邮件时，按你的语气拟一份回复，等你确认后再发送。</td>
+</tr>
+<tr>
+<td>当订阅日历的日程发生变更时</td>
+<td>订阅的销售日历里，客户拜访改期时，更新多维表格中对应拜访记录的时间。</td>
+</tr>
+<tr>
+<td>当 AI 生成会议纪要时</td>
+<td>项目会的 AI 会议纪要生成后，整理会上定下的待办和负责人，发到项目群。</td>
+</tr>
+<tr>
+<td>当会议结束时</td>
+<td>视频面试结束后，把面试评价表发给面试官，提醒对方填写反馈。</td>
+</tr>
+<tr>
+<td>当妙记生成时</td>
+<td>客户访谈的妙记生成后，把妙记链接存到访谈记录表，方便团队回看。</td>
+</tr>
+<tr>
+<td>当审批状态发生变更时</td>
+<td>采购申请通过后，通知经办人安排采购。</td>
+</tr>
+<tr>
+<td>当审批任务状态发生变更时</td>
+<td>报销单在财务初审环节被驳回时，把审核意见和审批单链接发给报销人。</td>
+</tr>
+<tr>
+<td>当消息收到新的表情回复时</td>
+<td>发布通知收到点赞表情回复时，把回复人记入确认名单。</td>
+</tr>
+<tr>
+<td>当消息的表情回复被移除时</td>
+<td>有人移除对发布通知的点赞表情回复时，从确认名单中移除该成员。</td>
+</tr>
+<tr>
+<td>当用户加入群时</td>
+<td>有新成员加入项目群时，在群里发送欢迎消息和项目资料链接。</td>
+</tr>
+<tr>
+<td>当用户退出群时</td>
+<td>有成员退出项目群时，提醒群管理员核对项目成员名单。</td>
+</tr>
+<tr>
+<td>当 AI 同事被移出群时</td>
+<td>AI 同事被移出项目群后，将它负责跟进的未完成事项，整理成一份交接清单。</td>
+</tr>
+</tbody>
+</table></div>
+<p>会话中创建的飞书事件触发任务会自动同步到 AI 同事管理后台，点击任务后，可以查看该任务的用量统计和历史执行记录。如想对已有任务进行编辑，须通过飞书内的对话修改。
+<img alt="" src="../media/article-images/ed26e14171d6.jpg" loading="lazy"></p>
+<h3 id="sec-7" class="sub-title sub-sub">Webhook 触发</h3>
+<ol>
+<li>
+<p>在 自动任务 页面，点击 + 新建任务，你可以在 Webhook 页面创建自动化任务。设置好任务名称、任务发送对象（飞书单聊或群聊），以及提示词后，点击 创建。
+<img alt="" src="../media/article-images/7f5de57c2618.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>在 编辑任务 页面复制 Webhook 地址，并将其配置到需要监测的外部系统中。然后由外部系统向该 Webhook 地址发送 POST 请求即可触发任务，请求体直接使用示例内容。点击 保存，任务即可创建。
+<img alt="" src="../media/article-images/f444c2a5c8b5.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>点击已创建的任务，可以继续编辑任务、查看其运行记录或删除任务。</p>
+</li>
+</ol>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-097.html"><span>← 上一课 · 第 50 / 115 课</span><strong>管理 AI 同事的插件和技能</strong></a><a class="db-pager-card next" href="row-104.html"><span>下一课 · 第 52 / 115 课 →</span><strong>为 AI 同事配置飞书协作方式</strong></a></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

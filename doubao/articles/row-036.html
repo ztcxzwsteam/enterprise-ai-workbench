@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>快速开始：用豆包开发插件 · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-7">阶段 07 · 开发者生态与终端效率</a><span class="sep">/</span>
+          <span>快速开始：用豆包开发插件</span>
+        </div>
+        <h1>快速开始：用豆包开发插件</h1>
+        <p class="detail-sub">「创建插件与工作台」是豆包的插件开发助手，通过对话就能搭建、调试和完善插件。本文以&quot;剪映剪辑助手&quot;为例，带你走通从创建插件、个人体验到分享发布的完整流程。实际使用时，把示例里的需求、服务地址和插件名称替换成你自己的内容即可。</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">开放平台文档</span>
+          <span class="pill pill-article">图文教程 · 约 1,238 字 · 13 张配图</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第四层 · 开发者与企业治理层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">7.2 豆包开放平台插件与技能开发</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 85 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (5)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">快速开始：用豆包开发插件</a><a class="outline-link" href="#sec-2" style="padding-left:11px">准备工作</a><a class="outline-link" href="#sec-3" style="padding-left:11px">通过对话创建插件</a><a class="outline-link" href="#sec-4" style="padding-left:11px">调试和体验</a><a class="outline-link" href="#sec-5" style="padding-left:11px">上传并提交审核</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (3 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link" href="row-037.html"><span class="sib-badge">01</span><span>什么是技能</span></a>
+<a class="db-sibling-link active" href="row-036.html"><span class="sib-badge">02</span><span>快速开始：用豆包开发插件</span></a>
+<a class="db-sibling-link" href="row-038.html"><span class="sib-badge">03</span><span>Doubao Dev CLI 安装与配置</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第四层 · 开发者与企业治理层 · 阶段 07</strong> — 7.2 豆包开放平台插件与技能开发（Excel 第 36 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-22">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <div class="callout">
+<p>全部文档索引：https://open.doubao.com/llms.txt</p>
+</div>
+<h2 id="sec-1" class="sec-title">快速开始：用豆包开发插件</h2>
+<p>「创建插件与工作台」是豆包的插件开发助手，通过对话就能搭建、调试和完善插件。本文以"剪映剪辑助手"为例，带你走通从创建插件、个人体验到分享发布的完整流程。实际使用时，把示例里的需求、服务地址和插件名称替换成你自己的内容即可。</p>
+<h2 id="sec-2" class="sec-title">准备工作</h2>
+<p>打开豆包插件市场，搜索并安装 <strong>「创建插件与工作台」</strong>，然后在对话中选择该插件。</p>
+<figure class="kf-figure"><img alt="image.png" src="../media/article-images/667daae112be.jpg" loading="lazy" class="shot"><figcaption><span>image.png</span></figcaption></figure>
+<h2 id="sec-3" class="sec-title">通过对话创建插件</h2>
+<ol>
+<li>
+<p>在选择了「创建插件与工作台」的对话中，说明你要解决的问题、希望插件如何工作，以及已有的服务或工程。例如：</p>
+<div class="callout">
+<p>我想开发一个剪映的插件，就是能通过自然语言去完成剪映里面的剪辑。你帮我找找剪映有没有什么 MCP 或者 CLI 的能力能去做连接，然后能去把这个插件搭建好呀？</p>
+</div>
+</li>
+</ol>
+<figure class="kf-figure"><img alt="image.png" src="../media/article-images/5056ca7aa615.jpg" loading="lazy" class="shot"><figcaption><span>image.png</span></figcaption></figure>
+<div class="callout">
+<p><strong>注意</strong>
+    豆包会根据需求创建工程、配置能力并协助验证。如果需要访问已有 MCP 服务，按提示提供真实服务地址和必要的授权方式；如果已有项目，直接告诉豆包项目路径，请它在原工程继续开发。</p>
+</div>
+<ol start="2">
+<li>插件开发完成后，需要把插件同步安装到你的豆包账号。</li>
+</ol>
+<div class="callout">
+<p><strong>注意</strong>
+    仅创建本地工程不要求登录。</p>
+</div>
+<figure class="kf-figure"><img alt="" src="../media/article-images/aec1c58ea5f4.jpg" loading="lazy" class="shot"></figure>
+<ol start="4">
+<li>插件搭好并成功安装到你的账号后，你可以直接在自己的账号中使用,无需再走发布提审。</li>
+</ol>
+<figure class="kf-figure"><img alt="" src="../media/article-images/e0eb9bf01783.jpg" loading="lazy" class="shot"></figure>
+<h2 id="sec-4" class="sec-title">调试和体验</h2>
+<p>同步安装成功后，在豆包对话输入框下方选择“插件”，找到刚刚创建的插件名称；也可以直接 @ 该名称并从插件候选中选择。输入测试问题，检查结果是否符合预期。</p>
+<div class="callout">
+<p>例如，你可以对豆包说：请帮我创建一个 9:16 的剪映草稿，名字叫 ' 测试 '，并加一条文字 ' 你好，今天的心情怎样 '，帮我配上一段轻松阳光风格的背景音乐。</p>
+</div>
+<figure class="kf-figure"><img alt="" src="../media/article-images/1dc1c3777acf.jpg" loading="lazy" class="shot"></figure>
+<p>创作完成后，可以让豆包把剪辑好的视频发给你。</p>
+<figure class="kf-figure"><img alt="" src="../media/article-images/e5e53c0484c6.jpg" loading="lazy" class="shot"></figure>
+<div class="callout">
+<p><strong>注意</strong>
+如果遇到问题，你也可以告诉「创建插件与工作台」希望验证的功能和预期结果，豆包可以协助启动调试并排查问题。若插件包含需要鉴权的 MCP 服务，豆包默认支持在对话中主动引导用户完成授权，请确保插件与工具描述清晰写明用途与适用场景。</p>
+</div>
+<h2 id="sec-5" class="sec-title">上传并提交审核</h2>
+<p>当你希望把插件分享给其他人或公开发布时，可以让「创建插件与工作台」协助准备。</p>
+<div class="callout">
+<p>对豆包说：我想把这个插件分享给其他人。请帮我检查上传和提审需要的材料，并告诉我还缺什么。</p>
+</div>
+<figure class="kf-figure"><img alt="image.png" src="../media/article-images/2e23617e139a.jpg" loading="lazy" class="shot"><figcaption><span>image.png</span></figcaption></figure>
+<ol>
+<li><strong>上传当前工程</strong>。请豆包代为上传。上传会保存草稿；如果插件包含应用，还会保存版本并等待云构建、生成预览。</li>
+</ol>
+<figure class="kf-figure"><img alt="" src="../media/article-images/3766f4e7ad6a.jpg" loading="lazy" class="shot"></figure>
+<ol start="2">
+<li>
+<p><strong>填写审核材料</strong>。按草稿页面或 CLI 提示选择分类，填写对应模块要求的测试凭据、评测报告、示例提示词或使用说明。</p>
+</li>
+<li>
+<p><strong>提交审核</strong>。确认上传的内容和材料后让豆包协助提交审核。审核使用已上传的草稿；若修改了本地工程后，请先重新上传。</p>
+</li>
+</ol>
+<figure class="kf-figure"><img alt="" src="../media/article-images/915aba92fe60.jpg" loading="lazy" class="shot"></figure>
+<ol start="4">
+<li><strong>查看进度</strong>。提审后豆包会返回<strong>审核中</strong>状态，也可通过上传后返回的草稿页面查看。提交成功表示已进入审核，不代表审核已通过。</li>
+</ol>
+<figure class="kf-figure"><img alt="" src="../media/article-images/c565e9a4bf4a.jpg" loading="lazy" class="shot"></figure>
+<figure class="kf-figure"><img alt="" src="../media/article-images/fff244f8e4b2.jpg" loading="lazy" class="shot"></figure>
+<ol start="5">
+<li><strong>发布并验证</strong>。审核通过后，你可以在豆包的插件市场中搜索插件，安装并使用。</li>
+</ol>
+<figure class="kf-figure"><img alt="" src="../media/article-images/812c56847d05.jpg" loading="lazy" class="shot"></figure>
+<figure class="kf-figure"><img alt="" src="../media/article-images/2b1ee1aef049.jpg" loading="lazy" class="shot"></figure>
+<div class="callout">
+<p><strong>注意</strong>
+如果您使用本地 coding agent 而不是用豆包工作，可以用<strong>Doubao Dev CLI</strong>进行插件开发，可参考<strong>开发豆包小程序插件</strong>了解如何使用 Doubao Dev CLI 开发豆包小程序插件。</p>
+</div>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-037.html"><span>← 上一课 · 第 84 / 115 课</span><strong>什么是技能</strong></a><a class="db-pager-card next" href="row-038.html"><span>下一课 · 第 86 / 115 课 →</span><strong>Doubao Dev CLI 安装与配置</strong></a></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

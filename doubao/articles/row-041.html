@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>在终端中使用豆包 CLI · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-7">阶段 07 · 开发者生态与终端效率</a><span class="sep">/</span>
+          <span>在终端中使用豆包 CLI</span>
+        </div>
+        <h1>在终端中使用豆包 CLI</h1>
+        <p class="detail-sub">豆包 CLI 支持交互模式和非交互模式： 交互模式：你可以使用自然语言向豆包提问或布置任务，适合需要通过多轮对话逐步明确需求或排查问题的场景。 非交互模式：通过命令一次性提交问题或任务，由豆包执行并返回结果，适合脚本调用和自动化流程。 此外，你还可以在一台设备上将豆包 CLI 作为后台</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">官方文档</span>
+          <span class="pill pill-article">图文教程 · 约 2,860 字 · 11 张配图</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第四层 · 开发者与企业治理层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">7.1 豆包 CLI 终端 AI 助手</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 81 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (10)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">一、功能简介</a><a class="outline-link" href="#sec-2" style="padding-left:11px">二、操作流程</a><a class="outline-link" href="#sec-3" style="padding-left:22px">通过交互模式使用豆包 CLI</a><a class="outline-link" href="#sec-4" style="padding-left:22px">通过非交互模式使用豆包 CLI</a><a class="outline-link" href="#sec-5" style="padding-left:22px">将豆包 CLI 设置为后台服务</a><a class="outline-link" href="#sec-6" style="padding-left:11px">三、应用案例</a><a class="outline-link" href="#sec-7" style="padding-left:22px">创建定时任务</a><a class="outline-link" href="#sec-8" style="padding-left:22px">调用子 Agent</a><a class="outline-link" href="#sec-9" style="padding-left:22px">调用本地工具</a><a class="outline-link" href="#sec-10" style="padding-left:22px">调用本地 Agent 和 Skill 文件</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (5 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link" href="row-039.html"><span class="sib-badge">01</span><span>豆包 CLI - 终端 AI 助手与快速上手指南</span></a>
+<a class="db-sibling-link" href="row-040.html"><span class="sib-badge">02</span><span>快速上手豆包 CLI</span></a>
+<a class="db-sibling-link active" href="row-041.html"><span class="sib-badge">03</span><span>在终端中使用豆包 CLI</span></a>
+<a class="db-sibling-link" href="row-042.html"><span class="sib-badge">04</span><span>豆包 CLI 命令参考</span></a>
+<a class="db-sibling-link" href="row-043.html"><span class="sib-badge">05</span><span>豆包 CLI 功能更新日志</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第四层 · 开发者与企业治理层 · 阶段 07</strong> — 7.1 豆包 CLI 终端 AI 助手（Excel 第 41 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-21">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <h2 id="sec-1" class="sec-title">一、功能简介</h2>
+<p>豆包 CLI 支持交互模式和非交互模式：</p>
+<ul>
+<li>交互模式：你可以使用自然语言向豆包提问或布置任务，适合需要通过多轮对话逐步明确需求或排查问题的场景。</li>
+<li>非交互模式：通过命令一次性提交问题或任务，由豆包执行并返回结果，适合脚本调用和自动化流程。
+此外，你还可以在一台设备上将豆包 CLI 作为后台服务运行，其他设备可以远程查看其在线状态、创建会话并派发任务。
+注：同一台设备上仅可以打开 1 个后台服务。</li>
+</ul>
+<h2 id="sec-2" class="sec-title">二、操作流程</h2>
+<h3 id="sec-3" class="sub-title sub-sub">通过交互模式使用豆包 CLI</h3>
+<p>交互模式通常用于需要逐步明确需求、排查问题或调整方案的场景，支持多轮对话。</p>
+<ol>
+<li>在终端中执行以下命令，即可进入交互模式。</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">doubao
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<ol start="2">
+<li>
+<p>（可选）如果你尚未登录，豆包 CLI 会先展示登录二维码；扫码登录成功后，会自动进入交互模式界面。
+<img alt="" src="../media/article-images/cd02316fb7ed.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>进入交互模式界面后，在下方输入区直接输入问题、任务或命令，按 Enter 键发送；如需换行，同时按 Ctrl + J 键即可。
+注：界面上方区域显示当前账号、模型、工作目录等信息；中间区域展示历史会话。
+<img alt="" src="../media/article-images/607fe22d8a37.jpg" loading="lazy">
+常见的命令如下表所示：</p>
+</li>
+</ol>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/new</td>
+<td>创建新会话。</td>
+</tr>
+<tr>
+<td>/resume</td>
+<td>恢复历史会话，支持跨设备恢复。</td>
+</tr>
+<tr>
+<td>/exit</td>
+<td>退出当前会话。</td>
+</tr>
+<tr>
+<td>/logout</td>
+<td>退出当前账号。</td>
+</tr>
+<tr>
+<td>/model</td>
+<td>设置当前使用的模型。</td>
+</tr>
+<tr>
+<td>/permissions</td>
+<td>选择豆包编辑文件和访问互联网时采用的权限策略：始终询问、按需询问或全部允许。</td>
+</tr>
+<tr>
+<td>/skills</td>
+<td>查看和选择云端或本地 Skills。</td>
+</tr>
+<tr>
+<td>/status</td>
+<td>查看账号和会话状态。</td>
+</tr>
+<tr>
+<td>/help</td>
+<td>查看所有的命令和快捷键说明。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sec-4" class="sub-title sub-sub">通过非交互模式使用豆包 CLI</h3>
+<p>非交互模式通常用于一次性任务、脚本调用或自动化场景。命令执行完成并输出结果后，会自动退出。
+常见的命令如下表所示，可以从<a href="row-042.html">豆包 CLI 命令参考</a>获取完整命令列表。</p>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doubao -p "&lt;prompt&gt;"</td>
+<td>使用指定提示词，执行任务。<br>注：提示词必须用英文半角引号包裹。</td>
+</tr>
+<tr>
+<td>doubao -p "&lt;prompt&gt;" &gt; result.txt</td>
+<td>将标准输出保存到当前终端目录下的 result.txt 文件中。如果文件不存在，则创建；如果已存在，则覆盖原有内容。</td>
+</tr>
+<tr>
+<td>doubao --service-start</td>
+<td>在当前终端中以前台方式启动服务。可通过 -C 参数指定工作目录。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sec-5" class="sub-title sub-sub">将豆包 CLI 设置为后台服务</h3>
+<ol>
+<li>在终端执行以下命令，即可将本机的豆包 CLI 作为后台服务运行，供其他设备远程访问。
+注：同一台设备上仅可以打开 1 个后台服务。</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">doubao --service-start
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<figure class="kf-figure"><img alt="" src="../media/article-images/1e11fc05fc2a.jpg" loading="lazy" class="shot"></figure>
+<ol start="2">
+<li>在其他设备登录同一个豆包账号后，可以查看正在远端运行的豆包 CLI。选中豆包 CLI 端后，即可与它对话并派发任务。
+<img alt="" src="../media/article-images/8675cd1f17c8.jpg" loading="lazy"></li>
+</ol>
+<h2 id="sec-6" class="sec-title">三、应用案例</h2>
+<h3 id="sec-7" class="sub-title sub-sub">创建定时任务</h3>
+<p>说明：定时任务仅支持在交互模式中创建。
+你可以通过自然语言，在交互模式中创建、查看或取消定时任务。</p>
+<ol>
+<li>在终端执行命令 doubao，进入交互模式。</li>
+<li>按照实际需求设置定时任务，例如：</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-text">帮我创建一个每天凌晨 0:00 的任务，定时输出纳斯达克指数。
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<ol start="3">
+<li>界面会返回已创建的任务详情，可以在输入框中继续调整或删除任务。
+<img alt="" src="../media/article-images/5512ffe555fa.jpg" loading="lazy"></li>
+</ol>
+<h3 id="sec-8" class="sub-title sub-sub">调用子 Agent</h3>
+<p>交互模式与非交互模式下，均可调用子 Agent。
+交互模式</p>
+<ol>
+<li>在终端执行命令 doubao，进入交互模式。</li>
+<li>按照实际需求分配任务，例如：</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-text">调用两个子 Agent，分别完成以下任务：
+- 分析飞书 CLI 项目的目录结构、主要入口和核心模块。
+- 查看飞书 CLI 项目的配置文件，整理安装、启动和测试方法。
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<ol start="3">
+<li>
+<p>界面会显示子 Agent 的任务进度，并在任务运行完成后返回结果。
+<img alt="" src="../media/article-images/b19934a1e610.jpg" loading="lazy">
+非交互模式</p>
+</li>
+<li>
+<p>在终端执行命令 doubao -p "&lt;prompt&gt;"，将 prompt 替换为可触发子 Agent 的真实指令。例如：</p>
+</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">doubao -p &quot;使用 0rganizerAgent，帮我写一个 go 语言的 helloworld。&quot;
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<ol start="2">
+<li>界面会显示子 Agent 的任务进度，并在任务运行完成后返回结果。
+<img alt="" src="../media/article-images/f75db78ea23b.jpg" loading="lazy"></li>
+</ol>
+<h3 id="sec-9" class="sub-title sub-sub">调用本地工具</h3>
+<p>豆包 CLI 支持调用本地工具，完成文件读写、终端命令执行（Bash）和内容搜索（Grep、Glob）操作。以创建文件并写入内容为例，你可以进行如下操作。
+交互模式</p>
+<ol>
+<li>在终端执行命令 doubao，进入交互模式。</li>
+<li>在输入区输入如下指令：</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-text">在当前目录下创建 hello.txt 文件，并写入：你好，豆包 CLI！
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<ol start="3">
+<li>
+<p>界面会显示运行进度，任务完成后你可以在对应目录下查看创建的文件。
+<img alt="" src="../media/article-images/7cd1d86358a2.jpg" loading="lazy">
+非交互模式</p>
+</li>
+<li>
+<p>在终端执行命令 doubao -p "&lt;prompt&gt;"，将 prompt 替换为以下指令：</p>
+</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">doubao -p &quot;在当前目录下创建 hello.txt 文件，并写入：你好，豆包 CLI！&quot;
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<ol start="2">
+<li>界面会显示运行进度，任务完成后你可以在对应目录下查看创建的文件。
+<img alt="" src="../media/article-images/8c5d0b751b3f.jpg" loading="lazy"></li>
+</ol>
+<h3 id="sec-10" class="sub-title sub-sub">调用本地 Agent 和 Skill 文件</h3>
+<p>豆包 CLI 可以读取当前会话所在目录下的 AGENTS.md，并自动扫描和加载以下目录中的本地 Skill。</p>
+<ul>
+<li>
+<p>用户主目录：
+~/Doubao/skills
+~/.agents/skills
+~/.codex/skills
+~/.workbuddy/skills
+~/.claude/skills
+~/.trae/skills
+~/.gemini/skills</p>
+</li>
+<li>
+<p>当前工作区级
+/.doubao/skills
+/.agents/skills
+/.codex/skills
+/.workbuddy/skills
+/.claude/skills
+/.trae/skills
+/.gemini/skills
+你可以通过 豆包 CLI 组合使用本地的 AGENTS.md 和 Skill 文件，执行自动化任务。
+交互模式</p>
+</li>
+</ul>
+<ol>
+<li>在终端执行命令 doubao，进入交互模式。</li>
+<li>在输入区输入如下指令：</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-text">请根据当前目录下 AGENTS.md 的约定，使用 weekly-report Skill，将以下工作记录整理为 2026 年 10 月 26 日至 10 月 30 日的周报，
+并保存到 reports/ 目录。
+
+工作记录：
+- 10 月 26 日：插件管理项目完成需求评审，负责人为小林。
+- 10 月 28 日：插件管理项目完成列表页开发，开始联调。
+- 10 月 29 日：插件管理项目联调受阻，测试环境权限尚未开通，需要管理员协助。
+- 10 月 30 日：测试环境权限已开通，联调恢复，目前仍在进行中。
+- 下周计划：继续推进插件管理项目联调，补充测试用例。
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<ol start="3">
+<li>
+<p>界面会显示运行进度，任务完成后你可以在对应目录下查看创建的文件。
+<img alt="" src="../media/article-images/104da2013f7e.jpg" loading="lazy">
+非交互模式</p>
+</li>
+<li>
+<p>在终端执行命令 doubao -p "&lt;prompt&gt;"，将 prompt 替换为以下指令：</p>
+</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">doubao -p &quot;请根据当前目录下 AGENTS.md 的约定，使用 weekly-report Skill，将以下工作记录整理为 2026 年 10 月 26 日至 10 月 30 日的周报，
+并保存到 reports/ 目录。
+
+工作记录：
+- 10 月 26 日：插件管理项目完成需求评审，负责人为小林。
+- 10 月 28 日：插件管理项目完成列表页开发，开始联调。
+- 10 月 29 日：插件管理项目联调受阻，测试环境权限尚未开通，需要管理员协助。
+- 10 月 30 日：测试环境权限已开通，联调恢复，目前仍在进行中。
+- 下周计划：继续推进插件管理项目联调，补充测试用例。&quot;
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<ol start="2">
+<li>界面会显示运行进度，任务完成后你可以在对应目录下查看创建的文件。
+<img alt="" src="../media/article-images/ea81832daa71.jpg" loading="lazy"></li>
+</ol>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-040.html"><span>← 上一课 · 第 80 / 115 课</span><strong>快速上手豆包 CLI</strong></a><a class="db-pager-card next" href="row-042.html"><span>下一课 · 第 82 / 115 课 →</span><strong>豆包 CLI 命令参考</strong></a></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

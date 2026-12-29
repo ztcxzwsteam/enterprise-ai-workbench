@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>录制电脑操作并生成技能 · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-4">阶段 04 · 插件、应用与 Skill 技能封装</a><span class="sep">/</span>
+          <span>录制电脑操作并生成技能</span>
+        </div>
+        <h1>录制电脑操作并生成技能</h1>
+        <p class="detail-sub">你可以录制自己在电脑上（浏览器或桌面软件中）的任务操作过程，豆包工作会自动学习并将其沉淀为可以复用的技能。录制时，你既可以直接演示操作，也可以边操作边讲解。 技能创建成功后，后续处理同类任务时，你只需要选择对应技能并指定任务，豆包工作即可自动执行，无需重复说明操作步骤。 常见的使用场景</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">官方文档</span>
+          <span class="pill pill-article">图文教程 · 约 775 字 · 3 张配图</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第二层 · 个人提效与封装层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">4.2 技能调用、录屏生成与 0→1 搭建</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 37 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (2)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">一、功能简介</a><a class="outline-link" href="#sec-2" style="padding-left:11px">二、操作流程</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (3 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link" href="row-019.html"><span class="sib-badge">01</span><span>使用技能</span></a>
+<a class="db-sibling-link active" href="row-020.html"><span class="sib-badge">02</span><span>录制电脑操作并生成技能</span></a>
+<a class="db-sibling-link" href="row-024.html"><span class="sib-badge">03</span><span>▶ 从零到一搭建Skill培训</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第二层 · 个人提效与封装层 · 阶段 04</strong> — 4.2 技能调用、录屏生成与 0→1 搭建（Excel 第 20 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-11">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <h2 id="sec-1" class="sec-title">一、功能简介</h2>
+<p>你可以录制自己在电脑上（浏览器或桌面软件中）的任务操作过程，豆包工作会自动学习并将其沉淀为可以复用的技能。录制时，你既可以直接演示操作，也可以边操作边讲解。
+技能创建成功后，后续处理同类任务时，你只需要选择对应技能并指定任务，豆包工作即可自动执行，无需重复说明操作步骤。
+常见的使用场景：</p>
+<ul>
+<li>发布社交媒体文章：你可以将本地复制内容、调整排版以及发布的全过程录制成技能。发布新文章时，你只需要告诉豆包工作待发布的内容和发布时间，即可自动完成发布。</li>
+<li>编辑电商平台图片：你可以将按照固定尺寸裁剪图片、添加店铺的水印以及保存到指定文件夹等操作录制成技能。编辑新图片时，你只需要告诉豆包工作待处理的图片和保存位置，即可完成自动编辑。</li>
+</ul>
+<h2 id="sec-2" class="sec-title">二、操作流程</h2>
+<ol>
+<li>
+<p>进入豆包工作客户端，你可以通过以下任一方式开启录制技能，并点击 发送。
+方式 1：点击左侧 插件·技能，然后点击右上角 + 添加 &gt; 录制技能。
+<img alt="" src="../media/article-images/a378f4b7558f.jpg" loading="lazy">
+方式  2：点击左侧 新工作任务，在对话框中输入 / 或 @ 后，搜索并选择 录制操作生成技能。
+<img alt="" src="../media/article-images/51712eb049ec.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>根据界面指引，完成屏幕录制、麦克风及系统声音的相关授权。授权完成后，系统会自动开启录制。如有其他权限未开启，可以按照界面提示完成授权。</p>
+</li>
+<li>
+<p>开始录制后，你可以直接演示操作过程，也可以边操作边讲解。以图片剪辑为例，你可以在电脑上直接进行以下操作：
+在桌面创建文件夹，命名为“图片剪辑-具体日期”。
+在剪辑软件中打开待处理的图片，按照规范完成剪辑。
+将剪辑后的图片保存到刚刚创建的文件夹。
+注：单次录制最长支持 30 分钟。</p>
+</li>
+<li>
+<p>完成操作后，返回豆包工作点击 结束录制。豆包工作将自动分析录制内容，并提取可复用的工作流并创建技能。如果录制内容有误，可以直接点击 删除录制。</p>
+</li>
+<li>查看生成的技能名称和详情，如需调整技能，可以在对话中直接输入调整需求。确认工作流逻辑无误后，你可以试运行技能。后续处理同类任务时，可以直接使用该技能。
+<img alt="" src="../media/article-images/f962b4a08274.jpg" loading="lazy"></li>
+</ol>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-019.html"><span>← 上一课 · 第 36 / 115 课</span><strong>使用技能</strong></a><a class="db-pager-card next" href="row-024.html"><span>下一课 · 第 38 / 115 课 →</span><strong>从零到一搭建Skill培训</strong></a></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使用技能 · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-4">阶段 04 · 插件、应用与 Skill 技能封装</a><span class="sep">/</span>
+          <span>使用技能</span>
+        </div>
+        <h1>使用技能</h1>
+        <p class="detail-sub">技能用于封装特定领域的知识、方法和工作流程，可以扩展豆包工作的能力边界。豆包工作会根据任务描述或需求详情自动匹配合适的技能，你也可以在对话框中指定需要使用的技能。 常见的使用场景： 查询企业知识：点击对话框中的 企业知识 后直接提问，系统能根据你在企业内有权限访问的消息、文档、知识库等</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">官方文档</span>
+          <span class="pill pill-article">图文教程 · 约 1,623 字 · 4 张配图</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第二层 · 个人提效与封装层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">4.2 技能调用、录屏生成与 0→1 搭建</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 36 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (6)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">一、功能简介</a><a class="outline-link" href="#sec-2" style="padding-left:11px">二、操作流程</a><a class="outline-link" href="#sec-3" style="padding-left:22px">查看并安装内置技能</a><a class="outline-link" href="#sec-4" style="padding-left:22px">创建并管理自定义技能</a><a class="outline-link" href="#sec-5" style="padding-left:22px">在任务中调用技能</a><a class="outline-link" href="#sec-6" style="padding-left:11px">三、常见问题</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (3 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link active" href="row-019.html"><span class="sib-badge">01</span><span>使用技能</span></a>
+<a class="db-sibling-link" href="row-020.html"><span class="sib-badge">02</span><span>录制电脑操作并生成技能</span></a>
+<a class="db-sibling-link" href="row-024.html"><span class="sib-badge">03</span><span>▶ 从零到一搭建Skill培训</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第二层 · 个人提效与封装层 · 阶段 04</strong> — 4.2 技能调用、录屏生成与 0→1 搭建（Excel 第 19 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-11">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <h2 id="sec-1" class="sec-title">一、功能简介</h2>
+<p>技能用于封装特定领域的知识、方法和工作流程，可以扩展豆包工作的能力边界。豆包工作会根据任务描述或需求详情自动匹配合适的技能，你也可以在对话框中指定需要使用的技能。
+常见的使用场景：</p>
+<ul>
+<li>查询企业知识：点击对话框中的 企业知识 后直接提问，系统能根据你在企业内有权限访问的消息、文档、知识库等资料，给出回答。</li>
+<li>生成竞品调研报告：在对话框中输入竞品对象和主要关注维度，自动完成信息收集、对比分析并输出结构化报告。</li>
+<li>生成视频素材：在对话框中输入 / 或 @ 后搜索并选择 创意视频，输入视频描述并上传参考图片，快速生成产品演示、创意短片或其他视频素材。</li>
+<li>
+<p>发布网页应用：搭建个人工作台网页，集中展示任务进度、待办看板与优先事项，快速掌握每日工作重点。
+注：</p>
+</li>
+<li>
+<p>技能可以与插件搭配使用，技能负责分析和执行方法，插件负责获取或写入外部数据。有关插件的具体信息，请参考<a href="row-018.html">在豆包工作中使用插件</a>。</p>
+</li>
+<li>本文以豆包工作客户端为示例。不同设备端的界面可能存在差异，请以你的实际界面为准。</li>
+</ul>
+<h2 id="sec-2" class="sec-title">二、操作流程</h2>
+<h3 id="sec-3" class="sub-title sub-sub">查看并安装内置技能</h3>
+<ol>
+<li>
+<p>打开豆包客户端，点击左侧 插件·技能·伙伴，在“技能”页面，你可以查看以下两类内置技能：
+豆包推荐的技能：由平台内置的官方技能，覆盖办公、金融、编程、数据分析、内容创作、多媒体创作等多个领域。具体数量与可用范围会随功能迭代动态调整。
+企业提供的技能：企业在管理后台上传并配置的技能，具体可用范围由管理员配置。
+你还可以按分类浏览技能，或通过右上角搜索栏快速查找目标技能。
+<img alt="" src="../media/article-images/07ccbd1c0535.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>点击目标技能右侧的 安装，即可完成安装。</p>
+</li>
+<li>安装技能后，你可以直接在任务中调用技能，也可以点击“技能”页面右上角的 管理，查看或删除已安装技能。
+注：
+技能无需安装也可在任务中直接使用；安装后，平台会记住调用过程中输入的各类参数，便于下次快速复用。
+你也可以在任务对话框中点击 更多技能 &gt; 技能管理，查看已安装的技能。</li>
+</ol>
+<h3 id="sec-4" class="sub-title sub-sub">创建并管理自定义技能</h3>
+<ol>
+<li>
+<p>打开豆包客户端，点击左侧 插件·技能·伙伴；然后切换到 技能 页面，点击右上角的 + 添加。
+<img alt="" src="../media/article-images/3f5e2e9e800f.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>你可以选择与豆包对话新建技能，或直接上传技能。
+点击 与豆包对话新建技能，描述你需要创建的技能名称、触发场景和执行指令，并按需附加脚本、参考文档或模板资源。例如，如果你想创建一个根据竞品名称自动抓取官网信息、生成对比分析报告的技能，可以输入以下信息。</p>
+</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-text">输入竞品名称后，自动抓取其官网核心信息，并从功能、定价、目标用户三个维度生成对比分析报告。
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p><img alt="" src="../media/article-images/e6fbbe38d319.jpg" loading="lazy">
+点击 上传技能，直接上传本地已有的技能文件或文件夹。技能文件夹中至少要包含 <strong>SKILL.md</strong> 文件，且 SKILL.md 文件开头要包含 YAML 格式的技能名称和描述。如果不确定格式是否规范或字段是否齐全，可以让豆包工作帮忙检查或补充。
+<img alt="" src="../media/article-images/759691da31ce.jpg" loading="lazy"></p>
+<ol start="3">
+<li>技能创建完成后，你可以直接在任务中调用技能，也可以点击“技能”页面右上角的 管理，查看、替换或删除技能。
+注：你也可以在任务对话框中点击 更多技能 &gt; 技能管理，查看已创建的技能。</li>
+</ol>
+<h3 id="sec-5" class="sub-title sub-sub">在任务中调用技能</h3>
+<ol>
+<li>打开豆包客户端，点击左侧 新工作任务，打开对话界面。</li>
+<li>你可以手动指定技能，也可以在对话框中输入需求描述，由系统自动匹配合适的技能。
+如果手动指定技能，可以通过以下任一方式选中目标技能：
+在对话框中输入 / 或 @ 后，搜索并选择目标技能。支持使用拼音（全拼或简拼）或关键词搜索，无需输入完整技能名称。
+点击对话框下方的 企业知识，直接使用该技能。
+点击对话框下方的 更多技能，在弹窗中浏览技能并点击目标技能。</li>
+</ol>
+<h2 id="sec-6" class="sec-title">三、常见问题</h2>
+<p>问：技能和插件有什么区别？
+答：技能解决“做事方法”，插件解决“数据的读取与写入”，两者协同扩展豆包工作的能力边界。</p>
+<ul>
+<li>技能：封装知识、提示词和工作流程，教豆包工作完成一类任务。例如，通过“短视频脚本与分镜”技能，无需编写复杂提示词，即可自动生成结构完整的脚本与分镜方案。</li>
+<li>插件：通过 CLI 或 MCP 连接外部系统与数据源（如数据库、第三方软件），让豆包工作可以读取或写入外部资源。例如，配置“企业微信”插件后，你可以直接在豆包工作中发送企业微信消息。</li>
+</ul>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-079.html"><span>← 上一课 · 第 35 / 115 课</span><strong>获取并授权应用</strong></a><a class="db-pager-card next" href="row-020.html"><span>下一课 · 第 37 / 115 课 →</span><strong>录制电脑操作并生成技能</strong></a></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

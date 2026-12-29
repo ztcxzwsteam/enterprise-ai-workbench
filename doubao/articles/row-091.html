@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理员为企业 AI 权益设置限额 · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-8">阶段 08 · 企业管理、安全合规与订阅治理</a><span class="sep">/</span>
+          <span>管理员为企业 AI 权益设置限额</span>
+        </div>
+        <h1>管理员为企业 AI 权益设置限额</h1>
+        <p class="detail-sub">*增值信息：飞书 AI 版本需企业管理员另外购买。如需购买，请前往企业管理后台 &gt; 资产管理 &gt; AI 使用管理 &gt; 用量概览 自助购买。 谁能操作：超级管理员或拥有 AI 使用管理权限的管理员。 若企业拥有 AI 通用额度、豆包订阅扩容点数、智能纪要专用额度、飞书 aily 专用额</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">官方文档</span>
+          <span class="pill pill-article">图文教程 · 约 5,908 字 · 18 张配图</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第四层 · 开发者与企业治理层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">8.6 团队/企业订阅与 AI 点数额度管理</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 115 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (7)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">一、功能简介</a><a class="outline-link" href="#sec-2" style="padding-left:11px">二、操作流程</a><a class="outline-link" href="#sec-3" style="padding-left:22px">按成员限额</a><a class="outline-link" href="#sec-4" style="padding-left:22px">按功能限额</a><a class="outline-link" href="#sec-5" style="padding-left:22px">设置高消耗能力限制规则</a><a class="outline-link" href="#sec-6" style="padding-left:22px">验证额度规则</a><a class="outline-link" href="#sec-7" style="padding-left:11px">三、常见问题</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (8 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link" href="row-084.html"><span class="sib-badge">01</span><span>豆包团队订阅和企业订阅介绍</span></a>
+<a class="db-sibling-link" href="row-085.html"><span class="sib-badge">02</span><span>豆包团队订阅、企业订阅权益说明</span></a>
+<a class="db-sibling-link" href="row-086.html"><span class="sib-badge">03</span><span>豆包团队订阅、企业订阅额度使用说明</span></a>
+<a class="db-sibling-link" href="row-087.html"><span class="sib-badge">04</span><span>限时加赠 AI 点数活动说明</span></a>
+<a class="db-sibling-link" href="row-088.html"><span class="sib-badge">05</span><span>管理员购买豆包团队订阅或企业订阅</span></a>
+<a class="db-sibling-link" href="row-089.html"><span class="sib-badge">06</span><span>管理员自助购买 AI 用量扩容包</span></a>
+<a class="db-sibling-link" href="row-090.html"><span class="sib-badge">07</span><span>管理员查看企业 AI 权益用量</span></a>
+<a class="db-sibling-link active" href="row-091.html"><span class="sib-badge">08</span><span>管理员为企业 AI 权益设置限额</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第四层 · 开发者与企业治理层 · 阶段 08</strong> — 8.6 团队/企业订阅与 AI 点数额度管理（Excel 第 91 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-28">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <h2 id="sec-1" class="sec-title">一、功能简介</h2>
+<p>增值信息：飞书 AI 版本需企业管理员另外购买。如需购买，请前往<strong>企业管理后台</strong> &gt; 资产管理 &gt; AI 使用管理 &gt; 用量概览 自助购买。
+谁能操作：超级管理员或拥有 AI 使用管理权限的管理员。
+若企业拥有 AI 通用额度、豆包订阅扩容点数、智能纪要专用额度、飞书 aily 专用额度等 AI 用量额度，管理员可分别为这些额度设置限额，限制具体成员或功能可使用的 AI 用量额度，以确保企业 AI 权益的合理分配。</p>
+<h2 id="sec-2" class="sec-title">二、操作流程</h2>
+<h3 id="sec-3" class="sub-title sub-sub">按成员限额</h3>
+<p>管理员可在 AI 通用额度、豆包订阅共享点数、豆包订阅扩容点数中，设置具体成员（包括 AI 同事）对该 AI 权益的每月用量上限。
+注：具体可设置的 AI 权益类型，需以企业实际购买的情况（页面显示）为准。</p>
+<ol>
+<li>
+<p>进入<strong>企业管理后台</strong>，点击 资产管理 &gt; AI 使用管理 &gt; 限额管理。
+<img alt="" src="../media/article-images/e2c222a16cbb.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>在 按成员限额 标签页中，选择需要为成员设置限额的 AI 权益，点击 编辑。
+注：以上 AI 权益额度的设置方式相同，你可在这些 AI 权益中分别按成员（包括 AI 同事）设置限额。
+<img alt="" src="../media/article-images/7b3fbe018641.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>选择谁可消耗额度。
+全部可消耗：企业内全体成员均可消耗该 AI 权益额度。
+全部不可消耗：企业内全体成员均不可消耗该 AI 权益额度。
+指定范围可消耗：选择可消耗该 AI 权益额度的成员，支持按成员、用户组、部门选择。所选范围以外的成员不可消耗该 AI 权益额度。
+指定范围不可消耗：选择不可消耗该 AI 权益额度的成员，支持按成员、用户组、部门选择。所选范围以外的成员可消耗该 AI 权益额度。</p>
+</li>
+<li>
+<p>设置是否限制额度。
+不限制点数：系统默认设置为 不限制点数，成员可在该 AI 权益额度范围内无限制使用额度。
+按总量限制点数 或 按每人限制点数：为成员或部门可消耗总量设置上限，或为成员个人设置用量上限。
+选择 按总量限制点数 或 按每人限制点数 后，点击 设置。
+<img alt="" src="../media/article-images/5e7543fa377d.jpg" loading="lazy">
+在弹窗中点击 添加规则，设置规则后点击 保存。有关规则的配置方式和生效的优先级，请参考下表中的说明。</p>
+</li>
+</ol>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>限制方式</th>
+<th>配置方式</th>
+<th>规则生效的优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按总量限制点数</td>
+<td>- 应用范围：支持选择成员和部门。单条规则中所选的成员与部门数量之和不超过 100 个。<br>选择部门时：所设的用量上限为该部门及其子部门的每月用量上限总和。<br>选择成员时：所设的用量上限为该成员的每月用量上限。<br>- 是否受限：如果选择“不受限”，则所选范围内的成员或部门可在该 AI 功能的每月用量上限范围内无限使用权益；如果选择“受限”，需进一步设置额度。<br>- 上限：选择“受限”后，可输入具体额度上限。</td>
+<td>- 若同时为某成员及所属部门设置了限额规则，任意一方达到上限后，该成员不可继续使用额度。<br>- 若同时为某部门及包含该部门的上级部门设置了限额规则，任意一方达到上限后，该部门不可继续使用额度。<br>- 若成员没有命中任何规则，默认为“不限制点数”。</td>
+</tr>
+<tr>
+<td>按照每人限制点数</td>
+<td>- 应用范围：支持选择成员、用户组和部门。单条规则中所选的成员、用户组与部门数量之和不超过 100 个。<br>选择部门时：如果成员所属的主部门为该部门或该部门的子部门，所设的用量上限为这些成员每人每月的用量上限。<br>选择成员时：所设的用量上限为该成员的每月用量上限。<br>- 是否受限：如果选择“不受限”，则所选范围内的成员或部门可在该 AI 功能的每月用量上限范围内无限使用权益；如果选择“受限”，需进一步设置额度。<br>- 上限：选择“受限”后，可输入具体额度上限。</td>
+<td>- 当同一个成员命中多条规则时，规则生效情况如下：<br>规则的应用对象分别为成员、成员所属用户组、成员所属部门时，规则生效的优先级从高到低依次为：成员、用户组、部门为应用对象的规则。<br>规则的应用对象分别为某部门及其子部门，且该成员同时属于这些部门，规则生效的优先级从高到低依次为：子部门、上级部门为应用对象的规则。<br>规则的应用对象均为该成员，或均为包含该成员的用户组或同级部门，且<br>命中的多条规则中既有“受限”规则，又有“不受限”规则，系统将优先执行“受限”规则。<br>命中的多条规则均为“受限”规则，但限额不同，系统将优先执行限额低的规则。<br>- 若成员没有命中任何规则，默认为“不限制点数”。</td>
+</tr>
+</tbody>
+</table></div>
+<p>点击弹窗右上方的 + 添加规则，添加更多规则。
+<img alt="" src="../media/article-images/80909704c7ab.jpg" loading="lazy">
+（可选）点击规则右侧的 编辑 或 删除，可进行对应操作。</p>
+<ol start="5">
+<li>关闭弹窗后，点击页面右下方的 保存。</li>
+</ol>
+<h3 id="sec-4" class="sub-title sub-sub">按功能限额</h3>
+<p>设置 AI 功能的每月额度限制
+管理员可在企业拥有的每类 AI 权益中，设置每个 AI 功能每月的额度限制。如不设置，系统默认 AI 功能可在该 AI 权益额度范围内无限制消耗用量。</p>
+<ol>
+<li>进入<strong>企业管理后台</strong>，点击 资产管理 &gt; AI 使用管理 &gt; 限额管理。</li>
+<li>在 按功能限额 标签页中，选择需要设置限额的 AI 权益。例如，选择 豆包订阅扩容点数。</li>
+<li>
+<p>点击 AI 功能右侧的 编辑，在弹窗的 AI 功能每月额度限制 中，为该 AI 功能设置每月额度限制。
+<img alt="" src="../media/article-images/216f755c1688.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>（可选）为多维表格 AI 设置每月额度限制时，还可按需设置 AI 功能用量预警。
+<img alt="" src="../media/article-images/d40e3473940f.jpg" loading="lazy">
+设置每日预警值，最小可设置为 1,000 点。
+选择触发预警后的系统处理方式。
+发送预警：企业当日消耗的多维表格 AI 用量到达预警值后，系统会向管理员发送机器人提醒。管理员可进一步勾选 如预警后仍增加用量，则再次发送预警，并设置点数，最小可设置为 1,000 点。系统会在预警后每次用量达到对应上限时继续发送提醒。
+<img alt="" src="../media/article-images/9546c0a5b68b.jpg" loading="lazy">
+发送预警 + 禁止当日消耗：企业当日消耗的多维表格 AI 用量到达所设预警值后，系统会向管理员发送机器人提醒，并禁止多维表格 AI 当日继续消耗 AI 额度。</p>
+</li>
+<li>
+<p>点击 保存，在弹窗中二次确认后即可保存设置。
+设置可消耗 AI 功能额度的成员或应用
+管理员还可在每个 AI 功能中，设置指定成员或应用每月可消耗该 AI 功能的额度上限。如不设置上限，系统默认全体成员、所有使用 AI 功能搭建的应用均可消耗 AI 额度，且在企业额度范围内无限制。
+你可查看下表的说明，在 AI 权益类型的每个 AI 功能中，设置可消耗 AI 功能额度的成员或应用。
+注：具体可设置的 AI 权益类型，需以企业实际购买的情况（页面显示）为准。</p>
+</li>
+</ol>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>AI 权益类型</th>
+<th>可供消耗的功能</th>
+<th>配置限额方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>豆包订阅共享点数、豆包订阅扩容点数</td>
+<td>豆包工作、智能纪要、文档 AI 速览、多维表格 AI、妙搭、飞书 OpenClaw、豆包工作伙伴、豆包工作 AI 同事</td>
+<td>支持设置可消耗该 AI 功能额度的成员。<br>具体信息请参考下文“设置可消耗 AI 功能额度的成员”章节。<br>注：<br>- 设置仅对已被分配豆包团队订阅标准套餐、企业订阅领航套餐席位的成员生效。<br>- 豆包工作 AI 同事功能仅需设置 AI 功能每月额度限制，具体信息请参考本文“设置 AI 功能每月额度限制”章节；无需设置可消耗该 AI 功能额度的成员。</td>
+</tr>
+<tr>
+<td></td>
+<td>飞书 aily 工作流应用、企业工作伙伴</td>
+<td>支持设置可消耗该 AI 功能额度的应用。<br>具体信息请参考下文“设置可消耗 AI 功能额度的应用”章节。</td>
+</tr>
+<tr>
+<td>AI 通用额度</td>
+<td>豆包工作、智能纪要、文档 AI 速览、多维表格 AI、妙搭、飞书 OpenClaw、豆包工作伙伴、CodeM Coding 智能体、豆包工作 AI 同事</td>
+<td>支持设置可消耗该 AI 功能额度的成员。<br>注：豆包工作 AI 同事功能仅需设置 AI 功能每月额度限制，具体信息请参考本文“设置 AI 功能每月额度限制”章节；无需设置可消耗该 AI 功能额度的成员。</td>
+</tr>
+<tr>
+<td></td>
+<td>飞书 aily 工作流应用、企业工作伙伴、飞书 aPaaS</td>
+<td>支持设置可消耗该 AI 功能额度的应用。<br>具体信息请参考下文“设置可消耗 AI 功能额度的应用”章节。</td>
+</tr>
+<tr>
+<td></td>
+<td>飞书项目 AI、CodeM 沙箱应用</td>
+<td>仅支持在 AI 功能每月可用额度限制 中对应用产品本身设置上限；不支持对指定成员或应用设置用量上限。具体信息请参考本文“设置 AI 功能的每月可用额度”章节。</td>
+</tr>
+<tr>
+<td></td>
+<td>生态应用 AI</td>
+<td>具体信息请参考下文“设置可消耗生态应用 AI 额度的应用”章节。</td>
+</tr>
+<tr>
+<td>CodeM 月度点数</td>
+<td>CodeM Coding 智能体</td>
+<td>支持设置可消耗该 AI 功能额度的成员。<br>具体信息请参考下文“设置可消耗 AI 功能额度的成员”章节。</td>
+</tr>
+<tr>
+<td></td>
+<td>CodeM 沙箱应用</td>
+<td>仅支持在 AI 功能每月可用额度限制 中对应用产品本身设置上限；不支持对指定成员或应用设置用量上限。具体信息请参考本文“设置 AI 功能每月额度限制”章节。</td>
+</tr>
+<tr>
+<td>飞书 aily 专用额度</td>
+<td>妙搭、飞书 OpenClaw、豆包工作伙伴</td>
+<td>支持设置可消耗该 AI 功能额度的成员。<br>具体信息请参考下文“设置可消耗 AI 功能额度的成员”章节。</td>
+</tr>
+<tr>
+<td></td>
+<td>飞书 aily 工作流应用、企业工作伙伴、飞书 aPaaS</td>
+<td>支持设置可消耗该 AI 功能额度的应用。<br>具体信息请参考下文“设置可消耗 AI 功能额度的应用”章节。</td>
+</tr>
+<tr>
+<td>智能纪要专用额度</td>
+<td>智能纪要</td>
+<td>具体信息请参考下文“设置智能纪要专用额度”章节。</td>
+</tr>
+</tbody>
+</table></div>
+<p>设置可消耗 AI 功能额度的成员
+豆包工作、智能纪要、文档 AI 速览、多维表格 AI、妙搭、飞书 OpenClaw、豆包工作伙伴、CodeM Coding 智能体功能的用量上限设置方式相同。
+下文以设置“豆包订阅共享点数”中的豆包工作用量上限为例进行说明。</p>
+<ol>
+<li>进入<strong>企业管理后台</strong>，点击 资产管理 &gt; AI 使用管理 &gt; 限额管理。</li>
+<li>在 按功能限额 标签页中，选择对 豆包订阅共享点数 中的豆包工作功能进行限额设置。</li>
+<li>
+<p>在 豆包工作 功能右侧点击 编辑。
+<img alt="" src="../media/article-images/7119ee361251.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>在 AI 功能每月限额 中，设置豆包工作每月额度限制。如不设置，豆包工作默认可无限制消耗“豆包订阅共享点数”。</p>
+</li>
+<li>
+<p>选择 可消耗额度的成员范围，以及是否限制额度。具体信息请参考本文“按成员限额”章节中的第 3—5 步。
+<img alt="" src="../media/article-images/bbdc91479504.jpg" loading="lazy">
+设置可消耗 AI 功能额度的应用
+飞书 aily 工作流应用、企业工作伙伴、飞书 aPaaS、智能文档处理功能的用量上限设置方式相同。
+下文以设置“飞书 aily 专用额度”中的飞书 aPaaS 用量上限为例进行说明。</p>
+</li>
+<li>
+<p>进入<strong>企业管理后台</strong>，点击 资产管理 &gt; AI 使用管理 &gt; 限额管理。</p>
+</li>
+<li>在 按功能限额 标签页中，选择对 飞书 aily 专用额度 中的飞书 aPaaS 功能进行限额设置。</li>
+<li>
+<p>在 飞书 aPaaS 功能右侧点击 编辑。
+<img alt="" src="../media/article-images/10f5465b9ba4.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>在 AI 功能每月限额 中，设置飞书 aPaaS 每月额度限制。如不设置，飞书 aPaaS 默认可无限制消耗“豆包订阅共享点数”。</p>
+</li>
+<li>
+<p>选择可消耗额度的应用范围。
+全部可消耗：企业内全部应用均可消耗该 AI 权益额度。
+全部不可消耗：企业内全部应用均不可消耗该 AI 权益额度。
+指定范围可消耗：选择可消耗该 AI 权益额度的应用。所选范围以外的应用不可消耗该 AI 权益额度。
+指定范围不可消耗：选择不可消耗该 AI 权益额度的应用。所选范围以外的应用可消耗该 AI 权益额度。</p>
+</li>
+<li>
+<p>设置消耗限制规则。系统默认设置为 不限制点数，管理员可以根据企业实际需求，为每个应用单独设置限额规则。
+选择 按应用限制限额，点击 设置。
+<img alt="" src="../media/article-images/6d62fef91763.jpg" loading="lazy">
+在弹窗中点击 添加规则。
+设置 应用范围、是否受限 和 每应用每月上限，点击 保存。
+<img alt="" src="../media/article-images/a6110015923f.jpg" loading="lazy">
+（可选）点击弹窗右上方的 + 添加规则，添加更多规则。
+（可选）点击规则右侧的 编辑 或 删除，可进行对应操作。</p>
+</li>
+<li>
+<p>关闭弹窗后，再次点击页面右下方的 保存。
+设置可消耗 AI 通用额度的生态应用 AI
+管理员可在生态应用 AI 模块中设置可消耗 AI 通用额度的应用。</p>
+</li>
+<li>
+<p>进入<strong>企业管理后台</strong>，点击 资产管理 &gt; AI 使用管理 &gt; 限额管理。</p>
+</li>
+<li>在 按功能限额 标签页中，点击 AI 通用额度。</li>
+<li>
+<p>在 生态应用 AI 模块中点击 编辑，选择设置 编辑月额度限额 或 编辑可消耗额度应用。
+<img alt="" src="../media/article-images/49d4e6185c84.jpg" loading="lazy">
+编辑月额度限额：在弹窗中输入生态应用 AI 可消耗 AI 通用额度的限额。
+编辑可消耗额度应用：在跳转页面中点击应用右侧的开关，允许或禁止该应用消耗 AI 通用额度，并在弹窗中进行二次确认。
+<img alt="" src="../media/article-images/46919f7d3bd5.jpg" loading="lazy">
+设置智能纪要专用额度
+企业购买智能纪要专用额度后，企业管理员可以在管理后台灵活设置企业成员<strong>生成智能纪要</strong>篇数的上限。</p>
+</li>
+<li>
+<p>进入<strong>企业管理后台</strong>，点击 资产管理 &gt; AI 使用管理 &gt; 限额管理。</p>
+</li>
+<li>
+<p>在 按功能限额 标签页中，点击 智能纪要专用额度。
+<img alt="" src="../media/article-images/c2a2ac7e2df5.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>在 智能纪要管理 中完成设置。具体信息请参考<strong>管理员设置智能纪要用量额度</strong>。</p>
+</li>
+</ol>
+<h3 id="sec-5" class="sub-title sub-sub">设置高消耗能力限制规则</h3>
+<p>管理员可限制成员对视频生成高级模型（Seedance 2.0、Seedance 2.5 等）的使用。</p>
+<ol>
+<li>进入<strong>企业管理后台</strong>，点击 资产管理 &gt; AI 使用管理 &gt; 限额管理。</li>
+<li>
+<p>在 高消耗能力限制 标签页中，点击 编辑。
+<img alt="" src="../media/article-images/85219bc817a6.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>在右侧弹窗中设置可使用高级模型的成员范围。
+所有成员：企业内全体成员均可使用高级模型。管理员可以进一步设置不可使用高级模型的成员名单。
+无成员：企业内全体成员均不可用高级模型。管理员可以进一步设置可使用高级模型的成员名单。
+<img alt="" src="../media/article-images/2b1c0d30c66a.jpg" loading="lazy"></p>
+</li>
+</ol>
+<h3 id="sec-6" class="sub-title sub-sub">验证额度规则</h3>
+<p>管理员可以通过验证规则功能，查询成员或应用是否可用 AI 权益，以及具体的用量上限。</p>
+<ol>
+<li>进入<strong>企业管理后台</strong>，点击 资产管理 &gt; AI 使用管理 &gt; 限额管理。</li>
+<li>在页面右上方点击 验证规则。</li>
+<li>
+<p>选择 AI 功能，根据提示输入需要查询的成员姓名或应用名称。
+<img alt="" src="../media/article-images/d1db927db0f5.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>点击 查询。
+注：</p>
+</li>
+</ol>
+<ul>
+<li>若管理员同时在“按功能限额”和“按成员限额”中为同一成员配置了限额规则，查询结果中将同时显示“按功能限额”和“按成员限额”中的规则情况，且系统执行最严格的规则（额度最低的规则）。</li>
+<li>验证对象为成员时，如果管理员同时为该成员及其所在部门设置了 AI 权益用量额度，查询结果中还会显示该部门或其上级部门的额度情况。</li>
+</ul>
+<h2 id="sec-7" class="sec-title">三、常见问题</h2>
+<p>问：为什么设置了 AI 权益额度不可用之后，仍有成员产生用量？
+答：“限额管理”功能用于对企业购买的 AI 权益设置用量规则，成员可能拥有免费额度，因此也会产生用量数据。管理员可在用量日志中查看用量类型是否为“免费试用”。
+问：设置 AI 权益限额时，需要将额度控制在企业的可用量之内吗？
+答：系统并未限制管理员设置 AI 权益限额时，需要将额度控制在<a href="row-090.html">企业的可用量</a>之内。但是如果成员和部门的实际用量超出企业可用量之后，这些 AI 权益会无法继续使用。
+管理员可以在 资产管理 &gt; AI 使用管理 &gt; 用量概览 页面点击额度右侧的 去充值，获取更多额度。
+问：如果企业在一天内调整了多维表格 AI 预警值，系统会如何发送通知？
+答：系统发送通知的情况如下。</p>
+<ul>
+<li>
+<p>企业当前多维表格 AI 用量超出调整后的预警值：如果当日系统未发送过提醒，调整预警值之后系统会立即向管理员发送一次提醒；如果已经发送过提醒，当日即使继续调低预警值，系统也不会重复发送提醒。
+例如，企业当前多维表格 AI 用量为 1,800 点，预警值为 2,000 点，且当日系统未发送过提醒。将预警值调整为 1,500 点后，系统会立即向管理员发送一次提醒。如果当日将预警值继续调整至 1,500 点以下，系统不再发送提醒。</p>
+</li>
+<li>
+<p>企业当前多维表格 AI 用量未超出调整后的预警值：当用量增长至调整后的预警值时，系统会向管理员发送一次提醒。
+例如，企业当前多维表格 AI 用量为 1,800 点，预警值为 1,500 点，系统当日已向管理员发送过一次提醒。如果将预警值调整至 2,000，当企业当日用量到达 2,000 点时，系统会再次发送提醒。
+注：如果管理员同时设置了“预警后每增加 [] 点，再次发送预警”，系统会在预警后每次用量达到对应上限时继续发送提醒。
+问：设置了成员不可消耗 AI 权益额度，成员还可以看到对应的 AI 功能入口吗？
+答：可以。设置成员不可消耗 AI 权益额度不会影响 AI 功能入口的可见性。</p>
+</li>
+</ul>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-090.html"><span>← 上一课 · 第 114 / 115 课</span><strong>管理员查看企业 AI 权益用量</strong></a><div></div></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

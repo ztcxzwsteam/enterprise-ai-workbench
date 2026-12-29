@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使用插件 · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-4">阶段 04 · 插件、应用与 Skill 技能封装</a><span class="sep">/</span>
+          <span>使用插件</span>
+        </div>
+        <h1>使用插件</h1>
+        <p class="detail-sub">插件用于连接外部系统与数据源，让豆包工作在授权范围内查询或操作外部系统的数据，从而扩展豆包工作的能力边界。 常见的使用场景： 操作电脑：点击对话框中的 云电脑 或 本地电脑，豆包工作可以调用对应的数据完成任务： 云电脑：保持登录态，7×24 小时不间断处理云端数据，支持多设备接力同一任</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">官方文档</span>
+          <span class="pill pill-article">图文教程 · 约 1,578 字 · 5 张配图</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第二层 · 个人提效与封装层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">4.1 插件连接与应用授权</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 34 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (6)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">一、功能简介</a><a class="outline-link" href="#sec-2" style="padding-left:11px">二、操作流程</a><a class="outline-link" href="#sec-3" style="padding-left:22px">查看并安装插件</a><a class="outline-link" href="#sec-4" style="padding-left:22px">创建并管理自定义插件</a><a class="outline-link" href="#sec-5" style="padding-left:22px">在任务中调用插件</a><a class="outline-link" href="#sec-6" style="padding-left:11px">三、常见问题</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (2 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link active" href="row-018.html"><span class="sib-badge">01</span><span>使用插件</span></a>
+<a class="db-sibling-link" href="row-079.html"><span class="sib-badge">02</span><span>获取并授权应用</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第二层 · 个人提效与封装层 · 阶段 04</strong> — 4.1 插件连接与应用授权（Excel 第 18 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-10">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <h2 id="sec-1" class="sec-title">一、功能简介</h2>
+<p>插件用于连接外部系统与数据源，让豆包工作在授权范围内查询或操作外部系统的数据，从而扩展豆包工作的能力边界。
+常见的使用场景：</p>
+<ul>
+<li>
+<p>操作电脑：点击对话框中的 云电脑 或 本地电脑，豆包工作可以调用对应的数据完成任务：
+云电脑：保持登录态，7×24 小时不间断处理云端数据，支持多设备接力同一任务。
+本地电脑：处理不适合上云的本地文件，仅在对应电脑和连接了对应电脑的手机上运行。</p>
+</li>
+<li>
+<p>查找并操作第三方应用上的数据：读取三方应用数据，如在 Notion 上搜索、读取、创建、更新内容。
+注：插件可以与技能搭配使用，插件负责获取或写入外部数据，技能负责分析和确认执行方法。有关技能的具体信息，请参考<a href="row-019.html">在豆包工作中使用技能</a>。</p>
+</li>
+</ul>
+<h2 id="sec-2" class="sec-title">二、操作流程</h2>
+<h3 id="sec-3" class="sub-title sub-sub">查看并安装插件</h3>
+<ol>
+<li>
+<p>打开豆包工作客户端，点击左侧 插件·技能·伙伴，在“插件”页面，你可以查看以下两类内置插件：
+豆包推荐的插件：平台内置的官方插件，覆盖办公、金融、编程、数据分析、内容创作、多媒体创作等多个领域。具体数量与可用范围会随功能迭代动态调整。
+企业提供的插件：企业在管理后台上传并配置的插件，具体可用范围由管理员配置。
+你还可以按分类浏览插件，或通过右上角搜索栏快速查找目标插件。
+<img alt="" src="../media/article-images/0cba8613201a.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>点击目标插件右侧的 连接，在弹窗中完成授权配置，即可开始使用。以 Notion 为例，在弹窗中点击 立即连接，按提示完成授权即可。
+注：
+授权时，需要确认连接的账号信息、操作范围以及操作结果的保存位置。
+连接成功不等于拥有全部权限，实际可访问和操作的范围由当前连接账号及对应的权限设置共同决定。
+<img alt="" src="../media/article-images/f655b41f7a90.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>安装插件后，你可以直接在任务中调用插件，也可以点击 插件 页面右上角的 管理，查看或卸载已安装插件。
+注：你也可以在任务对话框中点击 插件 &gt; 管理插件，查看已安装的插件。</p>
+</li>
+</ol>
+<h3 id="sec-4" class="sub-title sub-sub">创建并管理自定义插件</h3>
+<p>你可以将官方未提供的插件，如企业内部的 API 或数据源包装的 MCP，添加为豆包工作中的自定义插件。</p>
+<ol>
+<li>
+<p>打开豆包工作客户端，点击左侧 插件·技能·伙伴，然后点击 插件 页面右上角的 + 添加。
+<img alt="" src="../media/article-images/fd17494d71d8.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>点击 新建自定义连接器，在弹窗中填写插件信息后点击 保存。
+服务器名称：自定义，即插件名称。
+传输类型：支持 HTTP 或 STDIO。HTTP 用于连接云端的程序，STDIO 用于连接本地运行的程序。
+如果选择 HTTP 类型，需要填写服务器 URL。如需鉴权，可以点击自定义 Headers 区域的 + 添加，提供请求头名称和对应的密钥。
+<img alt="" src="../media/article-images/518d26e077bd.jpg" loading="lazy">
+如果选择 STDIO 类型，需要填写程序的运行命令、参数和环境变量。以运行 Notion 的官方 MCP 为例，终端命令如下：</p>
+</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-text">npx -y @notionhq/notion-mcp-server
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>配置信息：运行命令填写 npx，参数填写 -y @notionhq/notion-mcp-server，环境变量填写自定义的变量名称和 Notion 的访问令牌。
+<img alt="" src="../media/article-images/5c0bc5b3b30a.jpg" loading="lazy"></p>
+<ol start="3">
+<li>插件创建完成后，你可以直接在任务中调用插件，也可以点击 插件 页面右上角的 管理，查看或卸载插件。
+注：你也可以在任务对话框中点击 插件 &gt; 管理插件，查看已创建的插件。</li>
+</ol>
+<h3 id="sec-5" class="sub-title sub-sub">在任务中调用插件</h3>
+<ol>
+<li>打开豆包客户端，点击左侧 新工作任务，打开对话界面。</li>
+<li>你可以直接指定插件，也可以直接描述需求，由系统自动匹配对应的插件。
+如果手动指定插件，可以通过以下任一方式选中目标插件：
+在对话框中输入 / 或 @ 后，搜索并选择目标插件。
+点击对话框下方的 插件，在弹窗中点击目标插件。</li>
+</ol>
+<h2 id="sec-6" class="sec-title">三、常见问题</h2>
+<p>问：技能和插件有什么区别？
+答：技能解决“做事方法”，插件解决“数据的读取与写入”，两者协同扩展豆包工作的能力边界。</p>
+<ul>
+<li>技能：封装知识、提示词和工作流程，教豆包工作完成一类任务。例如，通过“短视频脚本与分镜”技能，无需编写复杂提示词，即可自动生成结构完整的脚本与分镜方案。</li>
+<li>插件：通过 CLI 或 MCP 连接外部系统与数据源（如数据库、第三方软件），让豆包工作可以读取或写入外部资源。例如，配置“企业微信”插件后，你可以直接在豆包工作中发送企业微信消息。</li>
+</ul>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-033.html"><span>← 上一课 · 第 33 / 115 课</span><strong>在多维表格侧边栏使用豆包工作</strong></a><a class="db-pager-card next" href="row-079.html"><span>下一课 · 第 35 / 115 课 →</span><strong>获取并授权应用</strong></a></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

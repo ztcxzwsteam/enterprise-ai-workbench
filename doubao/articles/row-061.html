@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理员审核企业自建插件 · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-8">阶段 08 · 企业管理、安全合规与订阅治理</a><span class="sep">/</span>
+          <span>管理员审核企业自建插件</span>
+        </div>
+        <h1>管理员审核企业自建插件</h1>
+        <p class="detail-sub">*内测信息：功能内测中。 谁能操作：超级管理员或拥有“豆包工作中审核申请权限”的管理员。 企业自建插件是由企业内部人员或者企业授权的开发人员进行开发，并申请在企业内豆包工作中上线的插件。发布时，开发者可以自主配置插件能力及可用范围，并提交企业管理员审核。同时，企业管理员可以为可信开发</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">官方文档</span>
+          <span class="pill pill-article">图文教程 · 约 932 字 · 7 张配图</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第四层 · 开发者与企业治理层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">8.2 插件全生命周期治理</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 94 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (4)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">一、功能简介</a><a class="outline-link" href="#sec-2" style="padding-left:11px">二、操作流程</a><a class="outline-link" href="#sec-3" style="padding-left:22px">配置免审规则</a><a class="outline-link" href="#sec-4" style="padding-left:22px">在管理后台审核插件</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (4 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link" href="row-058.html"><span class="sib-badge">01</span><span>管理员查看和管理商店插件</span></a>
+<a class="db-sibling-link" href="row-059.html"><span class="sib-badge">02</span><span>管理员查看和管理企业自建插件</span></a>
+<a class="db-sibling-link" href="row-060.html"><span class="sib-badge">03</span><span>管理员配置企业推荐的插件</span></a>
+<a class="db-sibling-link active" href="row-061.html"><span class="sib-badge">04</span><span>管理员审核企业自建插件</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第四层 · 开发者与企业治理层 · 阶段 08</strong> — 8.2 插件全生命周期治理（Excel 第 61 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-24">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <h2 id="sec-1" class="sec-title">一、功能简介</h2>
+<p>内测信息：功能内测中。
+谁能操作：超级管理员或拥有“豆包工作中审核申请权限”的管理员。
+企业自建插件是由企业内部人员或者企业授权的开发人员进行开发，并申请在企业内豆包工作中上线的插件。发布时，开发者可以自主配置插件能力及可用范围，并提交企业管理员审核。同时，企业管理员可以为可信开发者或低风险使用范围设置免审，减少重复审核，提升审核效率。
+企业自建插件审核机制有助于企业管理员及时掌握企业内插件的发布与更新情况，统筹管理企业资源，降低敏感数据泄露风险，保障企业数据安全。
+注：企业自建插件审核通过后，插件可见范围内的成员可以在豆包工作插件的“企业提供”列查看可用的插件。</p>
+<h2 id="sec-2" class="sec-title">二、操作流程</h2>
+<p>进入<strong>企业管理后台</strong>，点击 产品设置 &gt; 豆包工作 &gt; 审核列表，进入审核页面。管理员可按需配置免审规则；对于不符合免审规则的插件发布申请，可在管理后台进行审核。
+<img alt="" src="../media/article-images/425537a5e3f2.jpg" loading="lazy"></p>
+<h3 id="sec-3" class="sub-title sub-sub">配置免审规则</h3>
+<ol>
+<li>
+<p>进入 插件审核 页面，点击 设置免审规则。
+<img alt="" src="../media/article-images/830dc7e747c7.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>在弹窗中点击 + 创建规则，即可设置规则的名称、开发者和插件可用范围，完成后点击 确认。当插件的开发者和可用范围均在免审规则范围内时，插件的发布和后续变更均免审，开发者会收到审批通过和发布成功通知；否则需要审核。
+<img alt="" src="../media/article-images/16b910ebafb5.jpg" loading="lazy"></p>
+</li>
+</ol>
+<p><img alt="" src="../media/article-images/2754d151af1d.jpg" loading="lazy">
+注：
+系统提供了一条默认规则，仅插件开发者可用的插件无需管理员审核。
+管理员最多可以配置 10 条免审规则。
+选择开发者和可用范围时，管理员只能选择其管理范围内的成员、部门和用户组。</p>
+<ol start="3">
+<li>（可选）如有需要，可以在免审规则弹窗中编辑或删除已有免审规则。</li>
+</ol>
+<h3 id="sec-4" class="sub-title sub-sub">在管理后台审核插件</h3>
+<ol>
+<li>
+<p>开发者提交发布申请后，管理员会在飞书中收到审核通知。点击通知卡片上的 查看详情，即可进入<strong>企业管理后台</strong>。
+注：如果企业已配置豆包工作审核申请管理员，审核通知会优先发送给对应管理员；如果未配置，则发送给企业超级管理员。
+<img alt="" src="../media/article-images/d4b462bc6900.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>进入 插件审核 页面，找到待审插件，直接点击待审核插件右侧的 ··· 图标，选择 通过 或 拒绝。如需查看插件的详细信息，可以点击 审核，进入插件详情页。
+<img alt="" src="../media/article-images/c1d443cd8b17.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>在插件详情页，你可以查看插件的可用范围、插件包含的能力等信息。如无疑问，可以点击 通过；如插件不符合企业要求，点击 拒绝，并填写拒绝原因。
+注：
+插件审核通过后，会自动进入发布流程，开发者会收到审批通过和发布成功通知。
+插件审核被拒绝后，开发者会收到审批未通过通知。
+<img alt="" src="../media/article-images/bcf9e6bf16e5.jpg" loading="lazy"></p>
+</li>
+</ol>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-060.html"><span>← 上一课 · 第 93 / 115 课</span><strong>管理员配置企业推荐的插件</strong></a><a class="db-pager-card next" href="row-062.html"><span>下一课 · 第 95 / 115 课 →</span><strong>管理员查看和管理商店技能</strong></a></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

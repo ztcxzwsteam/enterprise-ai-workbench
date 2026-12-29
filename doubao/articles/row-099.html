@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理 AI 同事的协作智能体 · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-5">阶段 05 · AI 同事 · 打造 7×24h 企业数字员工</a><span class="sep">/</span>
+          <span>管理 AI 同事的协作智能体</span>
+        </div>
+        <h1>管理 AI 同事的协作智能体</h1>
+        <p class="detail-sub">*版本要求：豆包工作 V2.39.7 及以上版本。 你可以在豆包工作 AI 同事（以下简称“AI 同事”）的团队成员中添加协作智能体，包括下级智能体和本地智能体。例如，在一位负责研发的团队成员下添加负责测试和运维的两位下级智能体，同时连接研发同学本机的 Claude Code 智能体</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">官方文档</span>
+          <span class="pill pill-article">图文教程 · 约 2,991 字 · 6 张配图</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第三层 · 组织协同与实战应用层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">5.4 组织角色、设备与多智能体协同</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 56 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (5)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">一、功能简介</a><a class="outline-link" href="#sec-2" style="padding-left:11px">二、操作流程</a><a class="outline-link" href="#sec-3" style="padding-left:22px">添加下级智能体</a><a class="outline-link" href="#sec-4" style="padding-left:22px">添加本地智能体</a><a class="outline-link" href="#sec-5" style="padding-left:11px">三、常见问题</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (5 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link" href="row-104.html"><span class="sib-badge">01</span><span>为 AI 同事配置飞书协作方式</span></a>
+<a class="db-sibling-link" href="row-108.html"><span class="sib-badge">02</span><span>了解 AI 同事默认部门</span></a>
+<a class="db-sibling-link" href="row-109.html"><span class="sib-badge">03</span><span>将 AI 同事配置为审批人</span></a>
+<a class="db-sibling-link" href="row-098.html"><span class="sib-badge">04</span><span>管理 AI 同事的设备</span></a>
+<a class="db-sibling-link active" href="row-099.html"><span class="sib-badge">05</span><span>管理 AI 同事的协作智能体</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第三层 · 组织协同与实战应用层 · 阶段 05</strong> — 5.4 组织角色、设备与多智能体协同（Excel 第 99 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-15">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <h2 id="sec-1" class="sec-title">一、功能简介</h2>
+<p>版本要求：豆包工作 V2.39.7 及以上版本。
+你可以在豆包工作 AI 同事（以下简称“AI 同事”）的团队成员中添加协作智能体，包括下级智能体和本地智能体。例如，在一位负责研发的团队成员下添加负责测试和运维的两位下级智能体，同时连接研发同学本机的 Claude Code 智能体。</p>
+<ul>
+<li>下级智能体：适用于需要组建任务小队并分工合作的场景。上级接到任务时，可以向下级分配任务并汇总下级的任务结果。如果你的使用场景中有数据隔离、专业深耕、负载过大等需求或卡点，则可以考虑添加下级智能体，否则建议<a href="row-097.html">添加技能</a>即可。</li>
+<li>本地智能体：适用于在研发协作场景下需要让 AI 同事排查故障并指派本地编程工具（Claude Code、Codex、Trae 等）修改内部代码的场景。添加本地智能体，相关人员在群里反馈问题后，AI 同事结合群聊、需求和代码定位故障原因，将相关背景、修改要求、验收标准发送到本地编程工具，本地工具修改代码并测试无误后，AI 同事把测试版本、代码变更、评审结果等信息反馈发送到反馈群，由研发人员决定是否合并代码。</li>
+</ul>
+<h2 id="sec-2" class="sec-title">二、操作流程</h2>
+<h3 id="sec-3" class="sub-title sub-sub">添加下级智能体</h3>
+<p>AI 同事的所有者和管理员可以为团队成员类型的 AI 同事添加下级智能体。添加成功后，AI 同事可以调用下级智能体并向其分派工作。具有“<a href="row-103.html">可添加下级智能体</a>”权限的成员也可以将自己创建的 AI 同事添加为下级智能体，但只能查看分配给自己的 AI 同事的任务。
+操作前说明：</p>
+<ul>
+<li>仅团队成员类型的 AI 同事支持添加下级智能体，并且添加下级智能体时只能选择已经事先创建好的团队成员。</li>
+<li>不可循环添加下级智能体，即 A 添加了 B 为下级之后，B 无法再将 A 添加为下级。</li>
+<li>最多支持添加三层下级智能体，即 A 添加 B 为下级且 B 添加 C 为下级后，C 无法再添加下级。</li>
+<li>一个 AI 同事可以被多位 AI 同事添加为下级，并且可以同时被不同的上级调用以执行所分配的任务，不同任务互不影响。
+注：添加下级智能体不会改变上级智能体原有的所有者和管理权限。</li>
+</ul>
+<ol>
+<li>
+<p>打开豆包工作客户端，在左侧导航栏点击 AI 同事 查看自己有管理权限的所有 AI 同事。点击目标 AI 同事进入其管理页面。
+<img alt="" src="../media/article-images/cd2550b6cb85.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>在 能力 &gt; 智能体 标签下点击 添加，按照 AI 同事名称或其所有者姓名搜索你有管理权限的同事，勾选需要添加的智能体，点击 添加 或 发送确认。
+注：添加他人负责的 AI 同事时需向同事的所有者发送确认信息，待所有者同意后才能添加成功。逾期未处理的信息会失效，可重新发起确认。
+<img alt="" src="../media/article-images/41c493b004b2.jpg" loading="lazy"></p>
+</li>
+</ol>
+<figure class="kf-figure"><img alt="" src="../media/article-images/5d416f730e5d.jpg" loading="lazy" class="shot"></figure>
+<ol start="3">
+<li>（可选）在 能力 &gt; 智能体 标签下查看当前 AI 同事的上下级智能体。
+如需删除当前 AI 同事的下级智能体，在 [名称]可以把任务交给哪些 AI 同事 区域中将鼠标悬停在对应智能体上，点击右侧的 图标即可。
+如果删除当前 AI 同事的上级智能体，在 谁可以把任务交给[名称] 区域将鼠标悬停在对应智能体上，点击右侧的 图标即可。
+<img alt="" src="../media/article-images/d9be8304b8b4.jpg" loading="lazy"></li>
+</ol>
+<h3 id="sec-4" class="sub-title sub-sub">添加本地智能体</h3>
+<p>你可以在 AI 同事中连接当前电脑上已安装并登录的智能体编程工具，例如 Trae、Claude Code、Codex。连接成功后，AI 同事可以向该工具派发代码检查、运行测试等开发任务，以便在当前电脑的本地环境中执行这些任务。
+操作前说明：</p>
+<ul>
+<li>当前使用的电脑本地需已成功安装 AI 同事和本地智能体的连接器 ai-coworker CLI。</li>
+<li>在 AI 同事中使用本地智能体时，本地电脑需要保持开机和联网，CLI 服务需要保持运行状态。</li>
+<li>支持添加七种本地编程智能体：Claude Code、Codex、Trae、Kiro、Qoder CN、DeepSeek，和 Antigravity。
+确认本地电脑已安装上述智能体后，参考下方步骤将其添加到 AI 同事。</li>
+</ul>
+<ol>
+<li>在终端运行以下命令，安装 ai-coworker CLI 工具。
+macOS/Linux 系统：在终端中运行以下命令。</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">*curl -fsSL https://ai.feishu.cn/client/install/ai-coworker.sh | bash
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>Windows 系统：在 PowerShell 中运行以下命令。</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">*irm 'https://ai.feishu.cn/client/install/ai-coworker.ps1' | iex
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<ol start="2">
+<li>安装完成后，ai-coworker CLI 会自动运行并打开浏览器，按页面提示完成授权即可。</li>
+<li>
+<p>打开和当前 AI 同事的对话页面并向其发送消息，让 AI 同事连接本地智能体。例如：“帮我连接本地 Codex”。AI 同事会列出可选的设备和工具，选中即可连接。
+<img alt="" src="../media/article-images/134dac19014f.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>（可选）向 AI 同事发送消息，开始 AI 同事与本地智能体的第一次任务。例如：“使用本地 Codex 帮我在桌面创建一个 Hello world 的 HTML”。
+注：
+本地的智能体编程工具执行任务时，消耗该工具自身的 Token，不会消耗 AI 同事的积分或额度。
+第一次任务建议使用小改动进行测试，说清问题、预期结果、验收标准和不许改动的范围，最终进行人工验收且不合并代码。
+<img alt="" src="../media/article-images/46b1da93ce36.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>（可选）如需手动启动或停止 ai-coworker CLI，可以使用以下命令。</p>
+</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">*ai-coworker start
+ai-coworker stop
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<h2 id="sec-5" class="sec-title">三、常见问题</h2>
+<p>问：安装 Claude Code 等本地智能体之后，通过对话让豆包工作 AI 同事连接该智能体，但提示检测不到智能体或无法连接，怎么办？
+答：你可以在终端里运行 ai-coworker restart 命令以重启 ai-coworker CLI，然后再重新连接。
+问：在豆包工作 AI 同事中，下级智能体可以给上级派任务吗？
+答：不可以。
+问：为豆包工作 AI 同事添加下级智能体，和在群里让两位 AI 同事互相 @，二者有什么区别？
+答：添加下级智能体后二者构成固定的上下级关系，适用于组建长期团队，上级可以自动给下级分配任务。群里互相 @ 是临时协作关系，不会自动分配任务。
+问：豆包工作 AI 同事可以看到下级智能体的哪些内容？
+答：上级可以看到下级的全部工作并分配任务。
+注：下级智能体无法查看上级智能体的内容。
+问：豆包工作 AI 同事给下级智能体分配了任务，但一直没有输出结果，怎么办？
+答：先在该 AI 同事的 总览 页面下查看其下级智能体的额度消耗记录。如果该下级没有消耗额度，可能是因为职责不明确而未被上级调用。如果已调用但长时间没回传结果，你可以提供上下级的名称和相关消息记录，联系技术人员进行排查。
+问：为什么在豆包工作 AI 同事中添加智能体时，搜不到想添加的智能体或者添加后没有生效？
+答：搜不到可能是因为你没有该 AI 同事的管理权限或“可添加下级智能体”的权限。添加后没生效可能是因为添加他人的智能体时需要向对方发送添加申请，而对方拒绝添加或逾期未处理你的申请。你可以重新添加并发起申请。
+问：在豆包工作 AI 同事中连接本地智能体之前，需要先添加本地设备吗？
+答：不需要，二者互不依赖。添加本地设备是为了让 AI 同事调用本机文件、已登录工具和内网；添加本地智能体是为了让 AI 同事调用本机已安装的编程智能体执行开发任务。
+问：豆包工作 AI 同事给下级智能体分配任务时，如何更准确地分配任务？
+答：上级分配任务时会查看每位下级的基本信息，如果下级的默认描述比较空泛，容易被上级分配到不合适的任务。你可以参考下方建议明确每位下级的职责。</p>
+<ul>
+<li>按职能分工：一位下级专职负责一部分业务，例如每位下级分别负责数据、文档、客户跟进。</li>
+<li>编辑 AI 同事的基本信息时描述其职责，例如负责什么业务，适用于什么场景等。</li>
+<li>用真实案例进行测试，例如“让所有下级今天 18 点前提交本周进展，你汇总给我”。如果任务分配失败，可以检查每位下级的职责是否明确。</li>
+</ul>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-098.html"><span>← 上一课 · 第 55 / 115 课</span><strong>管理 AI 同事的设备</strong></a><a class="db-pager-card next" href="row-100.html"><span>下一课 · 第 57 / 115 课 →</span><strong>为 AI 同事接入企业内网</strong></a></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

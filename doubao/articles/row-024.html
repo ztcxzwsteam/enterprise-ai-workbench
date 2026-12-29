@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>从零到一搭建Skill培训 · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-4">阶段 04 · 插件、应用与 Skill 技能封装</a><span class="sep">/</span>
+          <span>从零到一搭建Skill培训</span>
+        </div>
+        <h1>从零到一搭建Skill培训</h1>
+        <p class="detail-sub">本节培训系统拆解了在豆包工作中「从提示词编写到 Skill 封装复用」的完整方法论：先掌握身份定位、上下文、要求与产出物四要素，再借助四大思考模型与步骤四问拆解业务流程，并以行政半年工作总结为例演示从 0 到 1 跑通、封装及多端调用的全链路实操。</p>
+        <div class="detail-meta">
+          <span class="pill pill-course">视频全量还原</span>
+          <span class="pill pill-video">图文整理版（1 小时 4 分钟 · 1 节）</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第二层 · 个人提效与封装层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">4.2 技能调用、录屏生成与 0→1 搭建</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 38 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container editorial-layout">
+      <aside class="editorial-side">
+        
+        <h4>本节内容大纲</h4>
+        <div id="section-outline"><a class="outline-link" href="#sec-1" style="padding-left:11px">一、什么是提示词：从「一句话指令」到「精准交付」</a><a class="outline-link" href="#sec-2" style="padding-left:22px">1.1 两组真实对比案例：直观感受提示词的威力</a><a class="outline-link" href="#sec-3" style="padding-left:22px">1.2 提示词的本质与四大核心要素</a><a class="outline-link" href="#sec-4" style="padding-left:11px">二、什么是技能（Skill）：把跑通的方法沉淀为可复用的 SOP</a><a class="outline-link" href="#sec-5" style="padding-left:22px">2.1 Skill 的核心价值：智能体时代的「新人带教手册」</a><a class="outline-link" href="#sec-6" style="padding-left:22px">2.2 拆解业务的「四大思考模型」与「拆解四问」</a><a class="outline-link" href="#sec-7" style="padding-left:11px">三、全流程实战：行政岗位「半年工作总结」从 0 到 1 跑通与封装</a><a class="outline-link" href="#sec-8" style="padding-left:22px">3.1 业务场景与上下文准备</a><a class="outline-link" href="#sec-9" style="padding-left:22px">3.2 五步流水线分步实操</a><a class="outline-link" href="#sec-10" style="padding-left:11px">四、豆包工作技能商城入口、创建模式与选型标准</a><a class="outline-link" href="#sec-11" style="padding-left:22px">4.1 技能商城入口与三大功能分区</a><a class="outline-link" href="#sec-12" style="padding-left:22px">4.2 三种创建模式与两种实操路线对比</a><a class="outline-link" href="#sec-13" style="padding-left:22px">4.3 并非所有事都该做成 Skill：任务三步判断法</a><a class="outline-link" href="#sec-14" style="padding-left:11px">五、Skill 的安装、三大调用方式与高阶演进</a><a class="outline-link" href="#sec-15" style="padding-left:22px">5.1 课程福利技能安装演示（以「述职报告生成」为例）</a><a class="outline-link" href="#sec-16" style="padding-left:22px">5.2 现场调用 Skill 的三种方式</a><a class="outline-link" href="#sec-17" style="padding-left:22px">5.3 团队共享、数字员工联动与 Workflow 演进</a><a class="outline-link" href="#sec-18" style="padding-left:11px">六、高频实战 Q&amp;amp;A 答疑汇总</a><a class="outline-link" href="#sec-19" style="padding-left:22px">Q1：创建 Skill 的几种方式如何选择？录制模式好用吗？</a><a class="outline-link" href="#sec-20" style="padding-left:22px">Q2：什么样的任务才值得做成 Skill？</a><a class="outline-link" href="#sec-21" style="padding-left:22px">Q3：步骤拆不细怎么办？</a><a class="outline-link" href="#sec-22" style="padding-left:22px">Q4：提示词是编写 Skill 的基础能力吗？</a><a class="outline-link" href="#sec-23" style="padding-left:22px">Q5：为什么自己做的 Skill 分享给同事后，执行结果和自己跑的不太一样？</a><a class="outline-link" href="#sec-24" style="padding-left:22px">Q6：如何建设个人或团队的资料信息库与技能库？</a><a class="outline-link" href="#sec-25" style="padding-left:22px">Q7：Skill 装得越来越多，会不会让 AI 处理变慢、额度（Token）消耗变多？</a></div>
+        <hr class="db-side-divider">
+        <h4>同模块课程 (3 篇)</h4>
+        <div class="lesson-list"><a class="db-sibling-link" href="row-019.html"><span class="sib-badge">01</span><span>使用技能</span></a>
+<a class="db-sibling-link" href="row-020.html"><span class="sib-badge">02</span><span>录制电脑操作并生成技能</span></a>
+<a class="db-sibling-link active" href="row-024.html"><span class="sib-badge">03</span><span>▶ 从零到一搭建Skill培训</span></a></div>
+        <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px">
+          
+          <a class="dl-btn" href="../analysis.html#mod-11">返回学习图谱 ↗</a>
+        </div>
+      </aside>
+
+      <div class="editorial-main">
+        <section class="summary-panel" id="ai-summary-panel"></section>
+        <article class="transcript-article">
+          <div class="transcript-head">
+            <div>
+              <span class="section-kicker" style="margin-bottom:4px">ILLUSTRATED VIDEO ARTICLE · 完整图文精编</span>
+              <h2 style="margin:0;font-size:22px" id="transcript-title">从零到一搭建Skill培训｜录播</h2>
+            </div>
+            <div class="transcript-tools">
+              <input id="seg-search" type="search" placeholder="搜索本节讲稿关键词...">
+              <span id="seg-count" style="font-size:12px;color:var(--muted)"></span>
+            </div>
+          </div>
+          <div id="transcript-body" class="db-article-body"><p>在日常使用豆包工作或其他智能体（Agent）时，「提示词（Prompt）」与「技能（Skill）」是两个最核心、也最容易被混淆的概念。同样是让 AI 帮忙完成一项工作，为什么有时输出泛泛而谈、反复返工，而有时却能一次成型、直接交付？核心差距就在于<strong>是否把话说清楚（提示词工程）</strong>，以及<strong>是否把跑通的方法沉淀下来（Skill 封装）</strong>。</p>
+<figure class="kf-figure"><img src="../media/videos/obcnj41k12m63h57c4125363_f1.jpg" alt="配套课程文档《从0-1搭建Skill：提示词到 Skill的一站式通关》开篇导览与目录结构" loading="lazy" referrerpolicy="no-referrer"><figcaption><span class="kf-badge">⏱ 00:01:00</span><span>讲师展示课程配套文档概览，引出「提示词四要素」与「Skill 封装复用」两大核心模块</span></figcaption></figure>
+
+<div class="callout">
+<p>课程配套课件与录播妙记可在上方配套飞书文档或共享学习平台中按需提取。</p>
+</div>
+<hr />
+<h2 id="sec-1" class="db-h2">一、什么是提示词：从「一句话指令」到「精准交付」</h2>
+<p>很多人在初识智能体时，习惯直接给出一句宽泛指令，例如对豆包工作说：「帮我写一个 PPT。」结果往往并不理想，产出内容与真实需求偏差很大；而有些创作者做出的成果却能高度贴合业务与审美预期。差异的根源不在于模型本身，而在于<strong>提示词的结构化表达</strong>。</p>
+<h3 id="sec-2" class="db-h3">1.1 两组真实对比案例：直观感受提示词的威力</h3>
+<h4>案例一：职场材料催办通知</h4>
+<p>假设你需要向协作方或同事发一封群通知/邮件，催促汇总尚未收到的项目资料。</p>
+<ul>
+<li><strong>普通写法（Plan A）</strong>：直接把大白话丢给智能体，要求润色得正式一些。<div class="callout">
+<p>原始需求：「资料还没有收到，尽快给我，我这边等着汇总，帮我把这段话写得正式一点。」</p>
+</div>
+</li>
+<li>
+<p><strong>执行结果</strong>：豆包工作虽然会按沟通对象（对同事、对协作方、跨部门、对外）生成不同语气的多个版本供挑选，但整体仍偏机械生硬，直接发出往往缺乏缓冲与协作温度。</p>
+</li>
+<li>
+<p><strong>提示词工程优化后（Plan B）</strong>：明确沟通场景、语气分寸与回复兜底机制。</p>
+<div class="callout">
+<p>优化输出示例：「各位好，我这边正在汇总项目资料，目前还没有收到需求的那份材料，麻烦方便的时候尽快发我一份。如果暂时没有办法配合，也可以回复一下预计提供的时间，方便我安排汇总进度，感谢配合。」</p>
+</div>
+</li>
+<li><strong>角色换位感受</strong>：站在资料接收者的角度，Plan B 既明确了事项与紧迫性，又给出了「反馈预计时间」的柔性出口与礼貌致谢，协作意愿与推进效率远高于生硬催促的 Plan A。</li>
+</ul>
+<h4>案例二：日常穿搭推荐</h4>
+<p>再看一个贴近生活的场景——请智能体推荐今日穿搭。</p>
+<ul>
+<li><strong>普通写法</strong>：只输入一句话需求。<div class="callout">
+<p>原始指令：「帮我推荐一下今天我适合穿什么衣服。」</p>
+</div>
+</li>
+<li>
+<p><strong>执行结果</strong>：智能体会去查询当日天气，然后给出「叠穿三件套：内搭穿什么、中层穿什么、外套穿什么」的通用建议。逻辑虽然没错，但更像「正确的废话」——你依然不知道自己衣柜里具体拿哪几件衣服出来穿，方案采纳率极低。</p>
+</li>
+<li>
+<p><strong>提示词工程优化后</strong>：给定角色视角、已有衣橱上下文与风格约束。</p>
+<div class="callout">
+<p>优化提示词思路：「作为一名资深的穿搭博主，结合我已有的衣服信息（衣橱清单或照片），兼顾复古文艺、通勤场景，针对男生身形输出今天的穿搭建议。」</p>
+</div>
+</li>
+<li><strong>执行结果</strong>：智能体会结合天气与你提供的<strong>真实衣橱单品</strong>，给出可落地的首选方案（如「复古学院绅士风格」：内搭、中层、外套每一层直接对应你衣柜里已有的具体衣物），并同步提供 Plan B、Plan C 备选方案以及配色与配饰建议。方案不再是凭空虚构，而是可以<strong>拿来即用</strong>，复用率大幅提升。</li>
+</ul>
+<h3 id="sec-3" class="db-h3">1.2 提示词的本质与四大核心要素</h3>
+<p>很多人疑惑：既然现在都能用自然语言和智能体对话，为什么还要学提示词工程？这与职场课程中的「高效沟通」完全同理——日常聊天怎么说都行，但在跨部门协作、对客沟通或面对不同汇报对象时，<strong>针对不同角色与场景的话语技术（沟通框架）</strong>决定了沟通成败。</p>
+<p>对比上述案例中 Plan A 与 Plan B 的落差，本质上是缺失了以下<strong>四个核心要素</strong>：</p>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th style="text-align: left;">核心要素</th>
+<th style="text-align: left;">解决什么问题</th>
+<th style="text-align: left;">典型业务示例与说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. 身份定位</strong></td>
+<td style="text-align: left;">明确智能体站在什么视角看问题</td>
+<td style="text-align: left;">同一份财务流水，<strong>出纳</strong>视角关注「数据准确性与记录完整性」，而<strong>审计</strong>视角关注「资料与财税法合规性」。视角不同，结论与利益取向截然不同。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. 上下文信息</strong></td>
+<td style="text-align: left;">交代清楚环境、对象与已有素材</td>
+<td style="text-align: left;">催办面对的是上级、平级还是外部协作方，语气完全不同；穿搭必须提供已有衣橱清单，否则 AI 只能胡乱虚构单品。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. 具体要求</strong></td>
+<td style="text-align: left;">划定动作边界：能干什么、不能干什么</td>
+<td style="text-align: left;">整理与清洗数据时，必须明确<strong>严禁把观点当成结论、严禁把流传信息当成事实依据</strong>；若遇到事实偏差或数据缺失，应如实标注并交由人工判断，不能擅自编造。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. 产出物定义</strong></td>
+<td style="text-align: left;">明确每一步交付什么形态的结果</td>
+<td style="text-align: left;">明确最终要输出文件、图片、文档、台账清单还是提炼观点，并约定好行文格式、结构顺序、版式与配色要求。</td>
+</tr>
+</tbody>
+</table></div>
+<h4>豆包工作的独特优势：飞书数据深度打通</h4>
+<p>在传统 AI 工具中，「准备和整理上下文」往往耗费大量精力；而豆包工作与飞书完成了深度数据打通，能够直接跨场景抓取零散的上下文信息，包括：</p>
+<ul>
+<li>个人历史<strong>对话</strong>与<strong>群聊</strong>记录；</li>
+<li>会议<strong>妙记</strong>与<strong>会议纪要</strong>；</li>
+<li><strong>项目</strong>空间与<strong>云文档</strong>资料；</li>
+<li>若平时有写<strong>日报、周报、月报</strong>的习惯，豆包工作也能直接读取这些沉淀数据用于汇总分析。</li>
+</ul>
+<div class="callout">
+<p><strong>实用小技巧：不会写、语文不好怎么办？</strong>
+无需自己硬啃文字排版。你只需要把「四要素」的要点和想要的最终结果告诉豆包工作，直接让它帮你反推并撰写成一段规范的提示词即可。</p>
+</div>
+<hr />
+<h2 id="sec-4" class="db-h2">二、什么是技能（Skill）：把跑通的方法沉淀为可复用的 SOP</h2>
+<p>学会写单步提示词后，下一个关键跃迁就是将提示词与业务步骤封装为 <strong>Skill（技能）</strong>。</p>
+<h3 id="sec-5" class="db-h3">2.1 Skill 的核心价值：智能体时代的「新人带教手册」</h3>
+<ul>
+<li><strong>本质是工作流（SOP）的封装</strong>：如果把豆包工作看作一位新入职的实习生，没有 Skill 时，每次干活都需要你一步步口述交代、紧盯过程、逐项复检；而有了 Skill，就相当于给实习生配了一本标准的<strong>带教手册（SOP）</strong>，它清楚每一步该依据什么、怎么操作、交付什么，拿到手册就能自己稳定跑完流程。</li>
+<li><strong>高价值的组织过程资产</strong>：在智能体时代，优秀 Skill 的沉淀价值远高于传统静态的经验总结文档。它不仅能沉淀方法论，还能<strong>跨人、跨团队、跨智能体复用</strong>——个人可以用，团队成员可以用，数字员工（工作伙伴）也可以直接学习使用。</li>
+<li><strong>直观文件形态与三段式能力</strong>：在豆包工作技能商城之外，一个封装好的 Skill 在底层直观上就是一个<strong>压缩包</strong>，内部通常包含业务流程正文、补充说明条件、执行模板与校验规则等文件，具备标准的三段式拆解与稳定执行能力。</li>
+<li><strong>长链任务更省 Token 与试错成本</strong>：在面对步骤多、链路长的复杂任务时，直接调用已跑通的 Skill 比人工陪跑摸索、反复返工的试错成本低得多，执行速度更快、Token 消耗也更经济。</li>
+</ul>
+<h3 id="sec-6" class="db-h3">2.2 拆解业务的「四大思考模型」与「拆解四问」</h3>
+<p>在动手封装 Skill 之前，必须先完成最关键的一步：<strong>把「一件事」拆解成清晰的执行链</strong>。</p>
+<h4>原则：一件事不等于一个动作</h4>
+<figure class="kf-figure"><img src="../media/videos/obcnj41k12m63h57c4125363_f2.jpg" alt="流程拆解与主模型示例：漏斗模型（采集信息池与清洗核验）" loading="lazy" referrerpolicy="no-referrer"><figcaption><span class="kf-badge">⏱ 00:21:53</span><span>讲解「一件事不等于一个动作」，以漏斗模型为例演示从大量信息采集清洗到关键结论的拆解逻辑</span></figcaption></figure>
+
+<p>完成一个复杂工作，不能只靠一句指令，必须先明确最终交付物，再倒推出关键节点。如果自身思路不清晰，智能体也无法准确理解每一步如何衔接。拆解时可直接套用以下<strong>四种常用思考模型</strong>（注意：<strong>模型不是互斥的，一个长链 Skill 往往会组合使用多种模型</strong>）：</p>
+<ol>
+<li><strong>漏斗模型（信息提炼）</strong>：适合行业简报、竞对情报、用户反馈归纳等从海量信息中提炼关键结论的场景。
+   - <strong>第 1 步（采集）</strong>：尽可能广泛地搜集与企业、岗位、个人相关的信息，建立信息资源池。
+   - <strong>第 2 步（清洗）</strong>：去除重复数据、核验信息来源稳定性，筛除无效噪声。
+   - <strong>第 3 步（筛选与归类）</strong>：判断哪些数据真实影响当前业务、具体影响哪个方向。
+   - <strong>第 4 步（提炼结论）</strong>：沉淀出几条可直接复用的核心观点或关键结论。</li>
+<li><strong>流程模型（线性作业）</strong>：适合标准流水线式操作，按顺序逐一明确每一步的具体动作。</li>
+<li><strong>分支模型（条件分流）</strong>：适合数据完整性校验、材料合规性审查、达标与未达标两路分化处理等场景（例如：达成目标走「成果提炼」分支，未达成目标走「问题分析与改进计划」分支）。</li>
+<li><strong>闭环模型（PDCA 校检）</strong>：形成「生成 -&gt; 质检 -&gt; 结果校验 -&gt; 修正反馈」的封闭循环，常用于交付前的反向核查与下一周期的方向调整。</li>
+</ol>
+<h4>流水线「拆解四问」：确保每一步可衔接、可验收</h4>
+<p>就像工厂流水线上的 A、B、C、D 四个工位——A 岗加工原始物料交出 1/3 成品给 B 岗，B 岗加工后交给 C 岗，C 岗再交给 D 岗分装。拆解业务步骤时，每一个节点都必须回答清楚以下四个问题：</p>
+<ol>
+<li><strong>输入材料是什么？</strong>——这一步能给 AI 什么素材，材料从哪里来？</li>
+<li><strong>做什么动作？</strong>——拿到材料后，这一步具体要执行计算、清洗、对照还是撰写？</li>
+<li><strong>验收标准是什么？</strong>——做到什么程度才算合格、可以交给下一步？（尤其是数据分析和做 PPT 场景，必须先带着跑通并验收每一步）</li>
+<li><strong>输出什么产出物？</strong>——交付的文件或文本是传给下一环节，还是直接交付给个人？</li>
+</ol>
+<p>这「拆解四问」与前文的「提示词四要素」分工不同但作用完全一致，相互融合即可构成严谨的 Skill 执行链。</p>
+<hr />
+<h2 id="sec-7" class="db-h2">三、全流程实战：行政岗位「半年工作总结」从 0 到 1 跑通与封装</h2>
+<p>为了让大家真正掌握封装方法，课程以职场高频刚需场景——<strong>「行政专员半年工作总结」</strong>为例，演示如何从零散数据起步，分 5 步带着豆包工作跑通全流程，并最终封装成一个可复用的 Skill。</p>
+<h3 id="sec-8" class="db-h3">3.1 业务场景与上下文准备</h3>
+<ul>
+<li><strong>背景设定</strong>：小林是一名行政专员，主要负责会务支持、办公保障、流程优化等日常事务。年中时，部门负责人要求其提交一份半年工作总结，内容需涵盖<strong>目标完成情况、工作改善成效以及存在的问题</strong>。</li>
+<li><strong>素材准备</strong>：讲师提前整理了 6 份相对零散的基础材料（包括 1~6 月工作台账数据、各月工作要求、岗位职责说明书、半年度考核目标等）。在实际工作中，除了手动上传文件，也可以直接让豆包工作去飞书对话、群聊、会议妙记、项目空间或日报/周报/月报中自动搜集整理。</li>
+</ul>
+<h3 id="sec-9" class="db-h3">3.2 五步流水线分步实操</h3>
+<p>在传统习惯中，很多人会直接要求「根据这些文件帮我写一份半年总结 PPT」。但在规范的 Skill 搭建流程中，需要将其拆解为 <strong>5 个独立可验收的步骤</strong>：</p>
+<h4>第一步：整理事实（摸清「干了什么」）</h4>
+<ul>
+<li><strong>角色定位</strong>：行政工作资料整理助手。</li>
+<li><strong>输入材料</strong>：上传的 6 份零散基础材料（1~6 月数据、工作要求、岗位职责等）。</li>
+<li><strong>核心动作与要求</strong>：先梳理读取到的材料清单，明确列出每份材料的名称、用途、覆盖时间与读取情况；随后按月份汇总核心工作事项，并严格标注每一项数据的来源文件，严禁遗漏或混编。</li>
+<li><strong>产出物与验收</strong>：输出一份结构化的<strong>「事实清单 / 素材清单」</strong>（包含各月原始台账与分布任务）。</li>
+<li><em>查看技巧</em>：对于重要或长链路任务，建议点击<strong>右侧产出物</strong>逐行核对细节精度；若任务较轻量，直接阅读<strong>左侧摘要</strong>即可快速确认方向与数据无误。</li>
+</ul>
+<h4>第二步：对照目标（评估「做得怎么样」）</h4>
+<ul>
+<li><strong>角色定位</strong>：行政绩效数据核验助手。</li>
+<li><strong>输入材料</strong>：「岗位职责与半年度目标」+ 第一步产出的「事实清单」。</li>
+<li><strong>核心动作与要求</strong>：从原始明细数据中逐项复算各项指标的实际完成率，明确给出计算口径与分子分母数值；要求所有百分比数值<strong>保留一位小数</strong>。</li>
+<li><strong>产出物与验收</strong>：输出一份带计算工具、计算方式与口径说明的<strong>「目标完成对照表」</strong>。</li>
+<li><em>实操示例</em>：<ul>
+<li><strong>会议支持完成率</strong>：目标 100%，核验分子分母后复算结果 100%，展示值 100.0%，距目标差距 0.0%（<strong>达标</strong>）；</li>
+<li>另两项指标分别呈现「正 0.45%」（超额完成，属于工作亮点与优势）与「负 1.9%」（未达标，属于待改进短板）；</li>
+<li>同样涵盖会前准备合格率、工单闭环率等核心职责指标的明细核验。</li>
+</ul>
+</li>
+</ul>
+<h4>第三步：提炼成果（运用分支模型转化个人价值）</h4>
+<ul>
+<li><strong>输入材料</strong>：第一步的「事实清单」+ 第二步的「目标完成对照表」。</li>
+<li><strong>核心动作（分支模型）</strong>：单纯罗列数据只是流水账，只有把数据转化为业务结论才是个人价值。依据第二步的达标差距自动分流：</li>
+<li><strong>达标/超额分支</strong>：提炼项目背景、关键举措、工作改善与个人贡献，形成亮点成果；</li>
+<li><strong>未达标分支</strong>：深入归因问题所在，明确下半年的改进路径与优化动作。</li>
+<li><strong>产出物与验收</strong>：输出<strong>「结果与改进提纲」</strong>，明确给出总体价值判断（例如：三项核心指标两项达标、一项未达标，整体表现稳健），并在左侧摘要与右侧明细中清晰列出各项目成果与问题清单。</li>
+</ul>
+<h4>第四步：生成报告（按规范格式与边界输出成稿）</h4>
+<ul>
+<li><strong>输入材料</strong>：前三步沉淀的「事实清单」「目标完成对照表」「结果与改进提纲」。</li>
+<li><strong>核心动作与要求</strong>：严格按照预设的行文格式撰写正文——依次为<strong>「总体结论 -&gt; 目标完成情况 -&gt; 关键结果与本人贡献 -&gt; 下半年改进计划与方向」</strong>。要求图文表结合、逻辑清晰、段落分明、行文规范（类似做好 PPT 时需事先明确配色、版式与结构）。</li>
+<li><strong>边界约束</strong>：针对原始材料中未覆盖、存在缺失的部分，<strong>单独附一份「数据缺口清单」</strong>，绝不自行编造结论。</li>
+<li><strong>产出物与验收</strong>：生成<strong>「小林行政岗位上半年工作总结完整稿」</strong>，经人工确认符合要求后即可直接投入使用。目前豆包工作已支持与 Word、云文档及电子表格等办公载体打通，可直接进一步生成或编辑对应格式文档。</li>
+</ul>
+<h4>第五步：把跑通的方法封装为 Skill</h4>
+<p>当 1~4 步在本次任务中彻底跑通且产出令人满意后，如果明年、下季度或每个月都需要写总结，绝不需要每次重新一步步调教。此时只需对豆包工作发起封装指令：</p>
+<ul>
+<li><strong>角色定位</strong>：工作流程设计助手。</li>
+<li><strong>核心封装要求（务必写明）</strong>：
+  1. 完整保留上述 <strong>5 步执行顺序</strong>；
+  2. 固化每一步的 <strong>4 要素提示词</strong>、每步验收标准与数据来源引用规则；
+  3. 保留核心指标的计算口径与人工确认边界（如数据缺口由人工复核、报告不擅自代发等）；
+  4. <strong>核心铁律</strong>：在任何新周期调用该技能时，必须<strong>重新读取新材料、重新计算数据，绝不沿用旧周期的数值或结果</strong>。</li>
+</ul>
+<div class="callout">
+<p><strong>关键认知：Skill 封装的是「过程」，不是「结果」</strong>
+如果只把旧总结发给别人，那叫分享成品文件；而 Skill 封装的是「清洗、核验、提炼与成稿的方法论」。无论下次调用时给它 1 个素材还是 10 个素材，它都能用同一套高质量标准跑出全新的合规报告。</p>
+</div>
+<hr />
+<h2 id="sec-10" class="db-h2">四、豆包工作技能商城入口、创建模式与选型标准</h2>
+<p>掌握了底层逻辑后，下面梳理在豆包工作界面中创建、管理与筛选 Skill 的完整操作路径。</p>
+<h3 id="sec-11" class="db-h3">4.1 技能商城入口与三大功能分区</h3>
+<p>进入豆包工作后，点击左侧导航栏第 4 个入口<strong>「插件·技能」</strong>，在页面右上角将视角切换至<strong>「技能」</strong>，即可看到技能商城的三大分区：</p>
+<ol>
+<li><strong>豆包推荐</strong>：官方预先整理封装好的优质技能，点击「安装」即可直接学习并调用。</li>
+<li><strong>企业提供</strong>：企业或团队评估某个自研 Skill 具有普遍复用价值后，可由后台管理员上传至此区域，同组织架构下的所有成员均可直接搜索调用。</li>
+<li><strong>管理 -&gt; 个人</strong>：集中管理你个人创建或安装的全部技能，支持随时<strong>开启/关闭</strong>启用状态，也支持对已有技能进行<strong>版本升级</strong>。</li>
+</ol>
+<h3 id="sec-12" class="db-h3">4.2 三种创建模式与两种实操路线对比</h3>
+<p>在技能页面右上角点击<strong>「添加」</strong>，系统提供三种创建模式：</p>
+<ol>
+<li><strong>与豆包对话创建新技能（新手首选，最推荐）</strong>：容错率最高。像第三章案例那样，先在对话中带着豆包工作一步步跑通每个环节、实时把控每步产出，确认无误后再收口封装。</li>
+<li><strong>上传技能</strong>：直接上传他人分享或自己导出的标准 Skill 压缩包，豆包工作会立即读取学习（课程中讲师即把封装好的「述职报告生成」技能上传至此，供大家一键安装体验）。</li>
+<li><strong>录制技能</strong>：由人从头到尾操作一遍、AI 旁观录制并学习。</li>
+</ol>
+<figure class="kf-figure"><img src="../media/videos/obcnj41k12m63h57c4125363_f3.jpg" alt="两种 Skill 创建方式对比：零基础逐步跑通与使用《Skill 设计模板》直接编写" loading="lazy" referrerpolicy="no-referrer"><figcaption><span class="kf-badge">⏱ 00:52:06</span><span>对比两种 Skill 创建路径，展示《Skill 设计模板》中的目标、输入、步骤、规则、边界与复用测试清单</span></figcaption></figure>
+
+<p>结合自身熟练度，在日常开发中可以这样选择编写路线：</p>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th style="text-align: left;">适用人群</th>
+<th style="text-align: left;">推荐创建方式</th>
+<th style="text-align: left;">核心操作要点与优势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>零基础 / 首次搭建</strong></td>
+<td style="text-align: left;"><strong>与豆包对话，分步跑通后封装</strong></td>
+<td style="text-align: left;">严格按「拆解 -&gt; 写提示词 -&gt; 分步验证 -&gt; 封装」执行，边做边验收，容错率最高、最稳妥。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>有基础 / 已熟练</strong></td>
+<td style="text-align: left;"><strong>使用《Skill 设计模板》直接编写</strong></td>
+<td style="text-align: left;">在模板中一次性写清：任务目标与产出物、输入材料、执行步骤（输入/动作/输出/验收）、每步规则（四要素）、人工确认边界与复用测试要求，填完直接生成 Skill。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sec-13" class="db-h3">4.3 并非所有事都该做成 Skill：任务三步判断法</h3>
+<p>如果一个任务只需要一两步就能搞定，或者做完这一次这辈子都不会再做第二次，完全没必要大费周章封装成 Skill，直接写一段提示词跑完即可。决定封装前，先用<strong>三个问题</strong>做一遍筛选：</p>
+<ol>
+<li><strong>会反复出现吗？</strong>——是否属于周期性、高频次的重复工作（如周报/月报/述职总结、定期数据分析等）。</li>
+<li><strong>有可沉淀的方法吗？</strong>——整个操作流程、逻辑口径与格式标准能否被清晰地描述出来。</li>
+<li><strong>沉淀后能降本增效吗？</strong>——封装复用后，能否真实减少重复交代提示词、降低返工率或消除统计口径差异。</li>
+</ol>
+<hr />
+<h2 id="sec-14" class="db-h2">五、Skill 的安装、三大调用方式与高阶演进</h2>
+<h3 id="sec-15" class="db-h3">5.1 课程福利技能安装演示（以「述职报告生成」为例）</h3>
+<p>讲师已将第三章跑通的方法论封装为「述职报告生成」技能并上架商城，安装步骤如下：</p>
+<ol>
+<li>点击豆包工作左侧导航栏第 4 项<strong>「插件·技能」</strong>；</li>
+<li>顶部/右上角切换到<strong>「技能」</strong>标签页，进入<strong>「豆包推荐」</strong>；</li>
+<li>在右上角搜索框输入关键词<strong>「述职」</strong>，找到<strong>「述职报告生成」</strong>；</li>
+<li>点击右侧的<strong>「安装」</strong>按钮；安装完成后，按钮会自动变为<strong>「在对话中使用」</strong>。</li>
+</ol>
+<h3 id="sec-16" class="db-h3">5.2 现场调用 Skill 的三种方式</h3>
+<p>技能安装或创建好之后，在实际对话中有三种快捷挂载方式：</p>
+<ol>
+<li><strong>详情页直达</strong>：在技能商城点击该技能右侧的<strong>「在对话中使用」</strong>，进入对话界面后，输入框内会出现一个<strong>蓝色的技能名称标签</strong>，表示已成功挂载该 Skill。</li>
+<li><strong>对话框「技能」菜单调取</strong>：在聊天输入框下方点击<strong>「技能」</strong>图标，从列表中选择目标技能；若列表较长，直接输入关键词（如「述职」）检索选中即可。</li>
+<li><strong>键盘 <code>/</code> 快捷指令呼出</strong>：在对话输入框中直接按下键盘上的斜线键 <strong><code>/</code></strong>（即 <code>Shift</code> 左侧的问号/斜线键），会立即弹出快捷技能面板，输入关键词检索并选中即可完成调用。</li>
+</ol>
+<p>挂载好 Skill 后，只需把本次的散落材料（周报、项目文档、台账等）直接发给豆包工作，它就会自动按照既定 SOP 跑完所有步骤。</p>
+<h3 id="sec-17" class="db-h3">5.3 团队共享、数字员工联动与 Workflow 演进</h3>
+<ul>
+<li><strong>团队共享</strong>：个人沉淀出的优质 Skill，可提交给企业后台管理员上传至「企业提供」组织技能库，让全团队成员使用同一套高标准工作流。</li>
+<li><strong>赋能数字员工（工作伙伴）</strong>：进入<strong>「工作伙伴」</strong>，在左侧导航栏第 4 项<strong>「知识与能力 -&gt; 技能插件」</strong>中，同样可以通过技能市场或本地上传的方式，让数字员工学习「述职报告生成」等技能，使你的专属工作伙伴也具备该项业务能力。</li>
+<li><strong>向自动化工作流（Workflow）与 OPC 演进</strong>：</li>
+<li><strong>第一层：提示词（Prompt）</strong>——学会用「四要素」把单步任务说清楚，让 AI 听懂人话；</li>
+<li><strong>第二层：技能（Skill）</strong>——把跑通的多步操作封装成固定 SOP，实现单任务的可复用交付；</li>
+<li><strong>第三层：自动化工作流（Workflow）</strong>——在如今常被提及的 <strong>OPC（一人公司 / 一人团队）</strong> 概念中，核心正是通过自动化触发器将<strong>多个 Skill</strong> 串联起来，把事前素材收集、事中分析处理、事后汇报分发打通为一条完整的自动化业务链。</li>
+</ul>
+<hr />
+<h2 id="sec-18" class="db-h2">六、高频实战 Q&amp;A 答疑汇总</h2>
+<p>课程最后，讲师针对学员在实战中遇到的常见困惑进行了集中解答：</p>
+<figure class="kf-figure"><img src="../media/videos/obcnj41k12m63h57c4125363_f4.jpg" alt="课程 Q&amp;A：什么任务值得做成 Skill、拆不细怎么办及提示词与 Skill 的关系" loading="lazy" referrerpolicy="no-referrer"><figcaption><span class="kf-badge">⏱ 00:58:32</span><span>讲师解答 Skill 选型三维度、拆解粒度把控方法，以及提示词编写与业务流程拆解的协同关系</span></figcaption></figure>
+
+<h3 id="sec-19" class="db-h3">Q1：创建 Skill 的几种方式如何选择？录制模式好用吗？</h3>
+<ul>
+<li><strong>回答</strong>：零基础或对每步结果要求精准的场景，强烈建议选择<strong>「与豆包对话逐步跑通后封装」</strong>；非常熟练且流程明确时可直接套用《Skill 设计模板》。至于「视频录制模式」或直接文本编写，只要你能够精准把控每一个步骤之间的衔接细节，同样可以使用且效果不错；但一旦中间某个衔接节点出现断档或偏差，往往需要整个流程重跑，因此对个人把控力要求更高。</li>
+</ul>
+<h3 id="sec-20" class="db-h3">Q2：什么样的任务才值得做成 Skill？</h3>
+<ul>
+<li><strong>回答</strong>：核心看三个维度——<strong>是否反复出现、是否有可沉淀的方法、复用后能否减少重复交代或返工</strong>（流程、格式或标准中有相对固定的一项即可作为起点）。同时，动手前也可以先搜一搜技能商城里是否已有现成 Skill 可直接满足需求。</li>
+</ul>
+<h3 id="sec-21" class="db-h3">Q3：步骤拆不细怎么办？</h3>
+<ul>
+<li><strong>回答</strong>：遵循「你说，豆包干」的新工作习惯。先把最终交付目标和粗略步骤告诉豆包工作，让 AI 协助检查并细化每一步的输入、动作、输出和验收条件。但要注意两个原则：第一，<strong>拆到能执行、能验收、能衔接即可，并非越碎越好</strong>；第二，人依然要承担核心把关责任——业务顺序、证据可靠性、验收标准与最终责任必须由人判断，不能把 AI 的拆解结果直接当作标准答案。</li>
+</ul>
+<h3 id="sec-22" class="db-h3">Q4：提示词是编写 Skill 的基础能力吗？</h3>
+<ul>
+<li><strong>回答</strong>：是，但不是全部。提示词解决的是「每一步怎么向 AI 交代清楚」，而业务拆解解决的是「整件事按什么顺序和口径完成」。只有经过实际执行、验收与修正后的方法才适合沉淀为 Skill。另外，即便是调用别人写好的现成 Skill，使用者依然需要交代清楚本次的输入材料、沟通对象、具体要求与交付格式（只是不必重写整套方法论）。</li>
+</ul>
+<h3 id="sec-23" class="db-h3">Q5：为什么自己做的 Skill 分享给同事后，执行结果和自己跑的不太一样？</h3>
+<ul>
+<li><strong>回答</strong>：这是<strong>必然现象</strong>，因为 Skill 封装的是「操作流程」，而不是「固定结果」。出现差异通常有两个原因：
+  1. <strong>输入上下文不同</strong>：同事提供给 Skill 的原始素材、背景信息与你自己测试时的上下文存在差异，结果自然会随之变化。
+  2. <strong>封装链路存在遗漏</strong>：建议在封装完成后进行二次复测。如果在相同上下文下二次复测效果就与第一次不同，说明某一步的关键衔接点存在约束遗漏。例如，讲师曾遇到一个长链 Skill，第二步原本需要输出「结构化文本」，但提示词里漏提了产出物形式，结果 AI 输出成了「观点摘要」，直接导致后续长链环节全部跑偏。</li>
+</ul>
+<h3 id="sec-24" class="db-h3">Q6：如何建设个人或团队的资料信息库与技能库？</h3>
+<ul>
+<li><strong>回答</strong>：如果目标是建设共享的 Skill 技能库，最直接的方式是由企业后台管理员审核并上传至团队/企业端共享，也可以将导出的 Skill 压缩包自行归档保存；如果是业务背景与事实资料库，则需结合飞书云文档、多维表格或资料库等载体与 Skill 联动使用。</li>
+</ul>
+<h3 id="sec-25" class="db-h3">Q7：Skill 装得越来越多，会不会让 AI 处理变慢、额度（Token）消耗变多？</h3>
+<figure class="kf-figure"><img src="../media/videos/obcnj41k12m63h57c4125363_f5.jpg" alt="豆包工作对话界面输入斜线 / 快捷唤起并调用「述职报告生成」Skill" loading="lazy" referrerpolicy="no-referrer"><figcaption><span class="kf-badge">⏱ 01:02:50</span><span>现场演示在豆包工作输入框键入「/」检索并挂载已安装技能，说明仅在显式调用时才会生效并消耗额度</span></figcaption></figure>
+
+<ul>
+<li><strong>回答</strong>：<strong>不会。</strong> 在豆包工作中，「已安装技能」与「本次调用技能」是完全隔离的。如果你没有在对话中显式调用某个 Skill（例如不挂载「述职报告生成」），即便账号里装了再多技能，AI 也不会去加载它们，而是按常规对话流程从头执行；<strong>只有当你主动调用某一个特定 Skill 时，才会有且仅有这一个技能介入本次任务</strong>。不仅不会额外增加耗时与额度消耗，在处理长链任务时，因为省去了大量摸索与返工试错，调用 Skill 反而会<strong>显著降低时间成本与额度消耗</strong>。</li>
+</ul></div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-020.html"><span>← 上一课 · 第 37 / 115 课</span><strong>录制电脑操作并生成技能</strong></a><a class="db-pager-card next" href="row-048.html"><span>下一课 · 第 39 / 115 课 →</span><strong>了解 AI 同事</strong></a></nav>
+        </article>
+      </div>
+    </div>
+
+    <script id="doubao-episodes-data" type="application/json">[{"idx": 0, "title": "从零到一搭建Skill培训｜录播", "shortTitle": "从零到一搭建Skill培训", "durationLabel": "1 小时 4 分钟", "summary": "本节培训系统拆解了在豆包工作中「从提示词编写到 Skill 封装复用」的完整方法论：先掌握身份定位、上下文、要求与产出物四要素，再借助四大思考模型与步骤四问拆解业务流程，并以行政半年工作总结为例演示从 0 到 1 跑通、封装及多端调用的全链路实操。", "companionUrl": "", "companionTitle": "", "charCount": 8918, "frameCount": 5, "outline": [{"id": "sec-1", "level": 2, "title": "一、什么是提示词：从「一句话指令」到「精准交付」"}, {"id": "sec-2", "level": 3, "title": "1.1 两组真实对比案例：直观感受提示词的威力"}, {"id": "sec-3", "level": 3, "title": "1.2 提示词的本质与四大核心要素"}, {"id": "sec-4", "level": 2, "title": "二、什么是技能（Skill）：把跑通的方法沉淀为可复用的 SOP"}, {"id": "sec-5", "level": 3, "title": "2.1 Skill 的核心价值：智能体时代的「新人带教手册」"}, {"id": "sec-6", "level": 3, "title": "2.2 拆解业务的「四大思考模型」与「拆解四问」"}, {"id": "sec-7", "level": 2, "title": "三、全流程实战：行政岗位「半年工作总结」从 0 到 1 跑通与封装"}, {"id": "sec-8", "level": 3, "title": "3.1 业务场景与上下文准备"}, {"id": "sec-9", "level": 3, "title": "3.2 五步流水线分步实操"}, {"id": "sec-10", "level": 2, "title": "四、豆包工作技能商城入口、创建模式与选型标准"}, {"id": "sec-11", "level": 3, "title": "4.1 技能商城入口与三大功能分区"}, {"id": "sec-12", "level": 3, "title": "4.2 三种创建模式与两种实操路线对比"}, {"id": "sec-13", "level": 3, "title": "4.3 并非所有事都该做成 Skill：任务三步判断法"}, {"id": "sec-14", "level": 2, "title": "五、Skill 的安装、三大调用方式与高阶演进"}, {"id": "sec-15", "level": 3, "title": "5.1 课程福利技能安装演示（以「述职报告生成」为例）"}, {"id": "sec-16", "level": 3, "title": "5.2 现场调用 Skill 的三种方式"}, {"id": "sec-17", "level": 3, "title": "5.3 团队共享、数字员工联动与 Workflow 演进"}, {"id": "sec-18", "level": 2, "title": "六、高频实战 Q&amp;A 答疑汇总"}, {"id": "sec-19", "level": 3, "title": "Q1：创建 Skill 的几种方式如何选择？录制模式好用吗？"}, {"id": "sec-20", "level": 3, "title": "Q2：什么样的任务才值得做成 Skill？"}, {"id": "sec-21", "level": 3, "title": "Q3：步骤拆不细怎么办？"}, {"id": "sec-22", "level": 3, "title": "Q4：提示词是编写 Skill 的基础能力吗？"}, {"id": "sec-23", "level": 3, "title": "Q5：为什么自己做的 Skill 分享给同事后，执行结果和自己跑的不太一样？"}, {"id": "sec-24", "level": 3, "title": "Q6：如何建设个人或团队的资料信息库与技能库？"}, {"id": "sec-25", "level": 3, "title": "Q7：Skill 装得越来越多，会不会让 AI 处理变慢、额度（Token）消耗变多？"}], "bodyHtml": "<p>在日常使用豆包工作或其他智能体（Agent）时，「提示词（Prompt）」与「技能（Skill）」是两个最核心、也最容易被混淆的概念。同样是让 AI 帮忙完成一项工作，为什么有时输出泛泛而谈、反复返工，而有时却能一次成型、直接交付？核心差距就在于<strong>是否把话说清楚（提示词工程）</strong>，以及<strong>是否把跑通的方法沉淀下来（Skill 封装）</strong>。</p>\n<figure class=\"kf-figure\"><img src=\"../media/videos/obcnj41k12m63h57c4125363_f1.jpg\" alt=\"配套课程文档《从0-1搭建Skill：提示词到 Skill的一站式通关》开篇导览与目录结构\" loading=\"lazy\" referrerpolicy=\"no-referrer\"><figcaption><span class=\"kf-badge\">⏱ 00:01:00</span><span>讲师展示课程配套文档概览，引出「提示词四要素」与「Skill 封装复用」两大核心模块</span></figcaption></figure>\n\n<div class=\"callout\">\n<p>课程配套课件与录播妙记可在上方配套飞书文档或共享学习平台中按需提取。</p>\n</div>\n<hr />\n<h2 id=\"sec-1\" class=\"db-h2\">一、什么是提示词：从「一句话指令」到「精准交付」</h2>\n<p>很多人在初识智能体时，习惯直接给出一句宽泛指令，例如对豆包工作说：「帮我写一个 PPT。」结果往往并不理想，产出内容与真实需求偏差很大；而有些创作者做出的成果却能高度贴合业务与审美预期。差异的根源不在于模型本身，而在于<strong>提示词的结构化表达</strong>。</p>\n<h3 id=\"sec-2\" class=\"db-h3\">1.1 两组真实对比案例：直观感受提示词的威力</h3>\n<h4>案例一：职场材料催办通知</h4>\n<p>假设你需要向协作方或同事发一封群通知/邮件，催促汇总尚未收到的项目资料。</p>\n<ul>\n<li><strong>普通写法（Plan A）</strong>：直接把大白话丢给智能体，要求润色得正式一些。<div class=\"callout\">\n<p>原始需求：「资料还没有收到，尽快给我，我这边等着汇总，帮我把这段话写得正式一点。」</p>\n</div>\n</li>\n<li>\n<p><strong>执行结果</strong>：豆包工作虽然会按沟通对象（对同事、对协作方、跨部门、对外）生成不同语气的多个版本供挑选，但整体仍偏机械生硬，直接发出往往缺乏缓冲与协作温度。</p>\n</li>\n<li>\n<p><strong>提示词工程优化后（Plan B）</strong>：明确沟通场景、语气分寸与回复兜底机制。</p>\n<div class=\"callout\">\n<p>优化输出示例：「各位好，我这边正在汇总项目资料，目前还没有收到需求的那份材料，麻烦方便的时候尽快发我一份。如果暂时没有办法配合，也可以回复一下预计提供的时间，方便我安排汇总进度，感谢配合。」</p>\n</div>\n</li>\n<li><strong>角色换位感受</strong>：站在资料接收者的角度，Plan B 既明确了事项与紧迫性，又给出了「反馈预计时间」的柔性出口与礼貌致谢，协作意愿与推进效率远高于生硬催促的 Plan A。</li>\n</ul>\n<h4>案例二：日常穿搭推荐</h4>\n<p>再看一个贴近生活的场景——请智能体推荐今日穿搭。</p>\n<ul>\n<li><strong>普通写法</strong>：只输入一句话需求。<div class=\"callout\">\n<p>原始指令：「帮我推荐一下今天我适合穿什么衣服。」</p>\n</div>\n</li>\n<li>\n<p><strong>执行结果</strong>：智能体会去查询当日天气，然后给出「叠穿三件套：内搭穿什么、中层穿什么、外套穿什么」的通用建议。逻辑虽然没错，但更像「正确的废话」——你依然不知道自己衣柜里具体拿哪几件衣服出来穿，方案采纳率极低。</p>\n</li>\n<li>\n<p><strong>提示词工程优化后</strong>：给定角色视角、已有衣橱上下文与风格约束。</p>\n<div class=\"callout\">\n<p>优化提示词思路：「作为一名资深的穿搭博主，结合我已有的衣服信息（衣橱清单或照片），兼顾复古文艺、通勤场景，针对男生身形输出今天的穿搭建议。」</p>\n</div>\n</li>\n<li><strong>执行结果</strong>：智能体会结合天气与你提供的<strong>真实衣橱单品</strong>，给出可落地的首选方案（如「复古学院绅士风格」：内搭、中层、外套每一层直接对应你衣柜里已有的具体衣物），并同步提供 Plan B、Plan C 备选方案以及配色与配饰建议。方案不再是凭空虚构，而是可以<strong>拿来即用</strong>，复用率大幅提升。</li>\n</ul>\n<h3 id=\"sec-3\" class=\"db-h3\">1.2 提示词的本质与四大核心要素</h3>\n<p>很多人疑惑：既然现在都能用自然语言和智能体对话，为什么还要学提示词工程？这与职场课程中的「高效沟通」完全同理——日常聊天怎么说都行，但在跨部门协作、对客沟通或面对不同汇报对象时，<strong>针对不同角色与场景的话语技术（沟通框架）</strong>决定了沟通成败。</p>\n<p>对比上述案例中 Plan A 与 Plan B 的落差，本质上是缺失了以下<strong>四个核心要素</strong>：</p>\n<div class=\"table-wrap\"><table class=\"md-table\">\n<thead>\n<tr>\n<th style=\"text-align: left;\">核心要素</th>\n<th style=\"text-align: left;\">解决什么问题</th>\n<th style=\"text-align: left;\">典型业务示例与说明</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: left;\"><strong>1. 身份定位</strong></td>\n<td style=\"text-align: left;\">明确智能体站在什么视角看问题</td>\n<td style=\"text-align: left;\">同一份财务流水，<strong>出纳</strong>视角关注「数据准确性与记录完整性」，而<strong>审计</strong>视角关注「资料与财税法合规性」。视角不同，结论与利益取向截然不同。</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>2. 上下文信息</strong></td>\n<td style=\"text-align: left;\">交代清楚环境、对象与已有素材</td>\n<td style=\"text-align: left;\">催办面对的是上级、平级还是外部协作方，语气完全不同；穿搭必须提供已有衣橱清单，否则 AI 只能胡乱虚构单品。</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>3. 具体要求</strong></td>\n<td style=\"text-align: left;\">划定动作边界：能干什么、不能干什么</td>\n<td style=\"text-align: left;\">整理与清洗数据时，必须明确<strong>严禁把观点当成结论、严禁把流传信息当成事实依据</strong>；若遇到事实偏差或数据缺失，应如实标注并交由人工判断，不能擅自编造。</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>4. 产出物定义</strong></td>\n<td style=\"text-align: left;\">明确每一步交付什么形态的结果</td>\n<td style=\"text-align: left;\">明确最终要输出文件、图片、文档、台账清单还是提炼观点，并约定好行文格式、结构顺序、版式与配色要求。</td>\n</tr>\n</tbody>\n</table></div>\n<h4>豆包工作的独特优势：飞书数据深度打通</h4>\n<p>在传统 AI 工具中，「准备和整理上下文」往往耗费大量精力；而豆包工作与飞书完成了深度数据打通，能够直接跨场景抓取零散的上下文信息，包括：</p>\n<ul>\n<li>个人历史<strong>对话</strong>与<strong>群聊</strong>记录；</li>\n<li>会议<strong>妙记</strong>与<strong>会议纪要</strong>；</li>\n<li><strong>项目</strong>空间与<strong>云文档</strong>资料；</li>\n<li>若平时有写<strong>日报、周报、月报</strong>的习惯，豆包工作也能直接读取这些沉淀数据用于汇总分析。</li>\n</ul>\n<div class=\"callout\">\n<p><strong>实用小技巧：不会写、语文不好怎么办？</strong>\n无需自己硬啃文字排版。你只需要把「四要素」的要点和想要的最终结果告诉豆包工作，直接让它帮你反推并撰写成一段规范的提示词即可。</p>\n</div>\n<hr />\n<h2 id=\"sec-4\" class=\"db-h2\">二、什么是技能（Skill）：把跑通的方法沉淀为可复用的 SOP</h2>\n<p>学会写单步提示词后，下一个关键跃迁就是将提示词与业务步骤封装为 <strong>Skill（技能）</strong>。</p>\n<h3 id=\"sec-5\" class=\"db-h3\">2.1 Skill 的核心价值：智能体时代的「新人带教手册」</h3>\n<ul>\n<li><strong>本质是工作流（SOP）的封装</strong>：如果把豆包工作看作一位新入职的实习生，没有 Skill 时，每次干活都需要你一步步口述交代、紧盯过程、逐项复检；而有了 Skill，就相当于给实习生配了一本标准的<strong>带教手册（SOP）</strong>，它清楚每一步该依据什么、怎么操作、交付什么，拿到手册就能自己稳定跑完流程。</li>\n<li><strong>高价值的组织过程资产</strong>：在智能体时代，优秀 Skill 的沉淀价值远高于传统静态的经验总结文档。它不仅能沉淀方法论，还能<strong>跨人、跨团队、跨智能体复用</strong>——个人可以用，团队成员可以用，数字员工（工作伙伴）也可以直接学习使用。</li>\n<li><strong>直观文件形态与三段式能力</strong>：在豆包工作技能商城之外，一个封装好的 Skill 在底层直观上就是一个<strong>压缩包</strong>，内部通常包含业务流程正文、补充说明条件、执行模板与校验规则等文件，具备标准的三段式拆解与稳定执行能力。</li>\n<li><strong>长链任务更省 Token 与试错成本</strong>：在面对步骤多、链路长的复杂任务时，直接调用已跑通的 Skill 比人工陪跑摸索、反复返工的试错成本低得多，执行速度更快、Token 消耗也更经济。</li>\n</ul>\n<h3 id=\"sec-6\" class=\"db-h3\">2.2 拆解业务的「四大思考模型」与「拆解四问」</h3>\n<p>在动手封装 Skill 之前，必须先完成最关键的一步：<strong>把「一件事」拆解成清晰的执行链</strong>。</p>\n<h4>原则：一件事不等于一个动作</h4>\n<figure class=\"kf-figure\"><img src=\"../media/videos/obcnj41k12m63h57c4125363_f2.jpg\" alt=\"流程拆解与主模型示例：漏斗模型（采集信息池与清洗核验）\" loading=\"lazy\" referrerpolicy=\"no-referrer\"><figcaption><span class=\"kf-badge\">⏱ 00:21:53</span><span>讲解「一件事不等于一个动作」，以漏斗模型为例演示从大量信息采集清洗到关键结论的拆解逻辑</span></figcaption></figure>\n\n<p>完成一个复杂工作，不能只靠一句指令，必须先明确最终交付物，再倒推出关键节点。如果自身思路不清晰，智能体也无法准确理解每一步如何衔接。拆解时可直接套用以下<strong>四种常用思考模型</strong>（注意：<strong>模型不是互斥的，一个长链 Skill 往往会组合使用多种模型</strong>）：</p>\n<ol>\n<li><strong>漏斗模型（信息提炼）</strong>：适合行业简报、竞对情报、用户反馈归纳等从海量信息中提炼关键结论的场景。\n   - <strong>第 1 步（采集）</strong>：尽可能广泛地搜集与企业、岗位、个人相关的信息，建立信息资源池。\n   - <strong>第 2 步（清洗）</strong>：去除重复数据、核验信息来源稳定性，筛除无效噪声。\n   - <strong>第 3 步（筛选与归类）</strong>：判断哪些数据真实影响当前业务、具体影响哪个方向。\n   - <strong>第 4 步（提炼结论）</strong>：沉淀出几条可直接复用的核心观点或关键结论。</li>\n<li><strong>流程模型（线性作业）</strong>：适合标准流水线式操作，按顺序逐一明确每一步的具体动作。</li>\n<li><strong>分支模型（条件分流）</strong>：适合数据完整性校验、材料合规性审查、达标与未达标两路分化处理等场景（例如：达成目标走「成果提炼」分支，未达成目标走「问题分析与改进计划」分支）。</li>\n<li><strong>闭环模型（PDCA 校检）</strong>：形成「生成 -&gt; 质检 -&gt; 结果校验 -&gt; 修正反馈」的封闭循环，常用于交付前的反向核查与下一周期的方向调整。</li>\n</ol>\n<h4>流水线「拆解四问」：确保每一步可衔接、可验收</h4>\n<p>就像工厂流水线上的 A、B、C、D 四个工位——A 岗加工原始物料交出 1/3 成品给 B 岗，B 岗加工后交给 C 岗，C 岗再交给 D 岗分装。拆解业务步骤时，每一个节点都必须回答清楚以下四个问题：</p>\n<ol>\n<li><strong>输入材料是什么？</strong>——这一步能给 AI 什么素材，材料从哪里来？</li>\n<li><strong>做什么动作？</strong>——拿到材料后，这一步具体要执行计算、清洗、对照还是撰写？</li>\n<li><strong>验收标准是什么？</strong>——做到什么程度才算合格、可以交给下一步？（尤其是数据分析和做 PPT 场景，必须先带着跑通并验收每一步）</li>\n<li><strong>输出什么产出物？</strong>——交付的文件或文本是传给下一环节，还是直接交付给个人？</li>\n</ol>\n<p>这「拆解四问」与前文的「提示词四要素」分工不同但作用完全一致，相互融合即可构成严谨的 Skill 执行链。</p>\n<hr />\n<h2 id=\"sec-7\" class=\"db-h2\">三、全流程实战：行政岗位「半年工作总结」从 0 到 1 跑通与封装</h2>\n<p>为了让大家真正掌握封装方法，课程以职场高频刚需场景——<strong>「行政专员半年工作总结」</strong>为例，演示如何从零散数据起步，分 5 步带着豆包工作跑通全流程，并最终封装成一个可复用的 Skill。</p>\n<h3 id=\"sec-8\" class=\"db-h3\">3.1 业务场景与上下文准备</h3>\n<ul>\n<li><strong>背景设定</strong>：小林是一名行政专员，主要负责会务支持、办公保障、流程优化等日常事务。年中时，部门负责人要求其提交一份半年工作总结，内容需涵盖<strong>目标完成情况、工作改善成效以及存在的问题</strong>。</li>\n<li><strong>素材准备</strong>：讲师提前整理了 6 份相对零散的基础材料（包括 1~6 月工作台账数据、各月工作要求、岗位职责说明书、半年度考核目标等）。在实际工作中，除了手动上传文件，也可以直接让豆包工作去飞书对话、群聊、会议妙记、项目空间或日报/周报/月报中自动搜集整理。</li>\n</ul>\n<h3 id=\"sec-9\" class=\"db-h3\">3.2 五步流水线分步实操</h3>\n<p>在传统习惯中，很多人会直接要求「根据这些文件帮我写一份半年总结 PPT」。但在规范的 Skill 搭建流程中，需要将其拆解为 <strong>5 个独立可验收的步骤</strong>：</p>\n<h4>第一步：整理事实（摸清「干了什么」）</h4>\n<ul>\n<li><strong>角色定位</strong>：行政工作资料整理助手。</li>\n<li><strong>输入材料</strong>：上传的 6 份零散基础材料（1~6 月数据、工作要求、岗位职责等）。</li>\n<li><strong>核心动作与要求</strong>：先梳理读取到的材料清单，明确列出每份材料的名称、用途、覆盖时间与读取情况；随后按月份汇总核心工作事项，并严格标注每一项数据的来源文件，严禁遗漏或混编。</li>\n<li><strong>产出物与验收</strong>：输出一份结构化的<strong>「事实清单 / 素材清单」</strong>（包含各月原始台账与分布任务）。</li>\n<li><em>查看技巧</em>：对于重要或长链路任务，建议点击<strong>右侧产出物</strong>逐行核对细节精度；若任务较轻量，直接阅读<strong>左侧摘要</strong>即可快速确认方向与数据无误。</li>\n</ul>\n<h4>第二步：对照目标（评估「做得怎么样」）</h4>\n<ul>\n<li><strong>角色定位</strong>：行政绩效数据核验助手。</li>\n<li><strong>输入材料</strong>：「岗位职责与半年度目标」+ 第一步产出的「事实清单」。</li>\n<li><strong>核心动作与要求</strong>：从原始明细数据中逐项复算各项指标的实际完成率，明确给出计算口径与分子分母数值；要求所有百分比数值<strong>保留一位小数</strong>。</li>\n<li><strong>产出物与验收</strong>：输出一份带计算工具、计算方式与口径说明的<strong>「目标完成对照表」</strong>。</li>\n<li><em>实操示例</em>：<ul>\n<li><strong>会议支持完成率</strong>：目标 100%，核验分子分母后复算结果 100%，展示值 100.0%，距目标差距 0.0%（<strong>达标</strong>）；</li>\n<li>另两项指标分别呈现「正 0.45%」（超额完成，属于工作亮点与优势）与「负 1.9%」（未达标，属于待改进短板）；</li>\n<li>同样涵盖会前准备合格率、工单闭环率等核心职责指标的明细核验。</li>\n</ul>\n</li>\n</ul>\n<h4>第三步：提炼成果（运用分支模型转化个人价值）</h4>\n<ul>\n<li><strong>输入材料</strong>：第一步的「事实清单」+ 第二步的「目标完成对照表」。</li>\n<li><strong>核心动作（分支模型）</strong>：单纯罗列数据只是流水账，只有把数据转化为业务结论才是个人价值。依据第二步的达标差距自动分流：</li>\n<li><strong>达标/超额分支</strong>：提炼项目背景、关键举措、工作改善与个人贡献，形成亮点成果；</li>\n<li><strong>未达标分支</strong>：深入归因问题所在，明确下半年的改进路径与优化动作。</li>\n<li><strong>产出物与验收</strong>：输出<strong>「结果与改进提纲」</strong>，明确给出总体价值判断（例如：三项核心指标两项达标、一项未达标，整体表现稳健），并在左侧摘要与右侧明细中清晰列出各项目成果与问题清单。</li>\n</ul>\n<h4>第四步：生成报告（按规范格式与边界输出成稿）</h4>\n<ul>\n<li><strong>输入材料</strong>：前三步沉淀的「事实清单」「目标完成对照表」「结果与改进提纲」。</li>\n<li><strong>核心动作与要求</strong>：严格按照预设的行文格式撰写正文——依次为<strong>「总体结论 -&gt; 目标完成情况 -&gt; 关键结果与本人贡献 -&gt; 下半年改进计划与方向」</strong>。要求图文表结合、逻辑清晰、段落分明、行文规范（类似做好 PPT 时需事先明确配色、版式与结构）。</li>\n<li><strong>边界约束</strong>：针对原始材料中未覆盖、存在缺失的部分，<strong>单独附一份「数据缺口清单」</strong>，绝不自行编造结论。</li>\n<li><strong>产出物与验收</strong>：生成<strong>「小林行政岗位上半年工作总结完整稿」</strong>，经人工确认符合要求后即可直接投入使用。目前豆包工作已支持与 Word、云文档及电子表格等办公载体打通，可直接进一步生成或编辑对应格式文档。</li>\n</ul>\n<h4>第五步：把跑通的方法封装为 Skill</h4>\n<p>当 1~4 步在本次任务中彻底跑通且产出令人满意后，如果明年、下季度或每个月都需要写总结，绝不需要每次重新一步步调教。此时只需对豆包工作发起封装指令：</p>\n<ul>\n<li><strong>角色定位</strong>：工作流程设计助手。</li>\n<li><strong>核心封装要求（务必写明）</strong>：\n  1. 完整保留上述 <strong>5 步执行顺序</strong>；\n  2. 固化每一步的 <strong>4 要素提示词</strong>、每步验收标准与数据来源引用规则；\n  3. 保留核心指标的计算口径与人工确认边界（如数据缺口由人工复核、报告不擅自代发等）；\n  4. <strong>核心铁律</strong>：在任何新周期调用该技能时，必须<strong>重新读取新材料、重新计算数据，绝不沿用旧周期的数值或结果</strong>。</li>\n</ul>\n<div class=\"callout\">\n<p><strong>关键认知：Skill 封装的是「过程」，不是「结果」</strong>\n如果只把旧总结发给别人，那叫分享成品文件；而 Skill 封装的是「清洗、核验、提炼与成稿的方法论」。无论下次调用时给它 1 个素材还是 10 个素材，它都能用同一套高质量标准跑出全新的合规报告。</p>\n</div>\n<hr />\n<h2 id=\"sec-10\" class=\"db-h2\">四、豆包工作技能商城入口、创建模式与选型标准</h2>\n<p>掌握了底层逻辑后，下面梳理在豆包工作界面中创建、管理与筛选 Skill 的完整操作路径。</p>\n<h3 id=\"sec-11\" class=\"db-h3\">4.1 技能商城入口与三大功能分区</h3>\n<p>进入豆包工作后，点击左侧导航栏第 4 个入口<strong>「插件·技能」</strong>，在页面右上角将视角切换至<strong>「技能」</strong>，即可看到技能商城的三大分区：</p>\n<ol>\n<li><strong>豆包推荐</strong>：官方预先整理封装好的优质技能，点击「安装」即可直接学习并调用。</li>\n<li><strong>企业提供</strong>：企业或团队评估某个自研 Skill 具有普遍复用价值后，可由后台管理员上传至此区域，同组织架构下的所有成员均可直接搜索调用。</li>\n<li><strong>管理 -&gt; 个人</strong>：集中管理你个人创建或安装的全部技能，支持随时<strong>开启/关闭</strong>启用状态，也支持对已有技能进行<strong>版本升级</strong>。</li>\n</ol>\n<h3 id=\"sec-12\" class=\"db-h3\">4.2 三种创建模式与两种实操路线对比</h3>\n<p>在技能页面右上角点击<strong>「添加」</strong>，系统提供三种创建模式：</p>\n<ol>\n<li><strong>与豆包对话创建新技能（新手首选，最推荐）</strong>：容错率最高。像第三章案例那样，先在对话中带着豆包工作一步步跑通每个环节、实时把控每步产出，确认无误后再收口封装。</li>\n<li><strong>上传技能</strong>：直接上传他人分享或自己导出的标准 Skill 压缩包，豆包工作会立即读取学习（课程中讲师即把封装好的「述职报告生成」技能上传至此，供大家一键安装体验）。</li>\n<li><strong>录制技能</strong>：由人从头到尾操作一遍、AI 旁观录制并学习。</li>\n</ol>\n<figure class=\"kf-figure\"><img src=\"../media/videos/obcnj41k12m63h57c4125363_f3.jpg\" alt=\"两种 Skill 创建方式对比：零基础逐步跑通与使用《Skill 设计模板》直接编写\" loading=\"lazy\" referrerpolicy=\"no-referrer\"><figcaption><span class=\"kf-badge\">⏱ 00:52:06</span><span>对比两种 Skill 创建路径，展示《Skill 设计模板》中的目标、输入、步骤、规则、边界与复用测试清单</span></figcaption></figure>\n\n<p>结合自身熟练度，在日常开发中可以这样选择编写路线：</p>\n<div class=\"table-wrap\"><table class=\"md-table\">\n<thead>\n<tr>\n<th style=\"text-align: left;\">适用人群</th>\n<th style=\"text-align: left;\">推荐创建方式</th>\n<th style=\"text-align: left;\">核心操作要点与优势</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: left;\"><strong>零基础 / 首次搭建</strong></td>\n<td style=\"text-align: left;\"><strong>与豆包对话，分步跑通后封装</strong></td>\n<td style=\"text-align: left;\">严格按「拆解 -&gt; 写提示词 -&gt; 分步验证 -&gt; 封装」执行，边做边验收，容错率最高、最稳妥。</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>有基础 / 已熟练</strong></td>\n<td style=\"text-align: left;\"><strong>使用《Skill 设计模板》直接编写</strong></td>\n<td style=\"text-align: left;\">在模板中一次性写清：任务目标与产出物、输入材料、执行步骤（输入/动作/输出/验收）、每步规则（四要素）、人工确认边界与复用测试要求，填完直接生成 Skill。</td>\n</tr>\n</tbody>\n</table></div>\n<h3 id=\"sec-13\" class=\"db-h3\">4.3 并非所有事都该做成 Skill：任务三步判断法</h3>\n<p>如果一个任务只需要一两步就能搞定，或者做完这一次这辈子都不会再做第二次，完全没必要大费周章封装成 Skill，直接写一段提示词跑完即可。决定封装前，先用<strong>三个问题</strong>做一遍筛选：</p>\n<ol>\n<li><strong>会反复出现吗？</strong>——是否属于周期性、高频次的重复工作（如周报/月报/述职总结、定期数据分析等）。</li>\n<li><strong>有可沉淀的方法吗？</strong>——整个操作流程、逻辑口径与格式标准能否被清晰地描述出来。</li>\n<li><strong>沉淀后能降本增效吗？</strong>——封装复用后，能否真实减少重复交代提示词、降低返工率或消除统计口径差异。</li>\n</ol>\n<hr />\n<h2 id=\"sec-14\" class=\"db-h2\">五、Skill 的安装、三大调用方式与高阶演进</h2>\n<h3 id=\"sec-15\" class=\"db-h3\">5.1 课程福利技能安装演示（以「述职报告生成」为例）</h3>\n<p>讲师已将第三章跑通的方法论封装为「述职报告生成」技能并上架商城，安装步骤如下：</p>\n<ol>\n<li>点击豆包工作左侧导航栏第 4 项<strong>「插件·技能」</strong>；</li>\n<li>顶部/右上角切换到<strong>「技能」</strong>标签页，进入<strong>「豆包推荐」</strong>；</li>\n<li>在右上角搜索框输入关键词<strong>「述职」</strong>，找到<strong>「述职报告生成」</strong>；</li>\n<li>点击右侧的<strong>「安装」</strong>按钮；安装完成后，按钮会自动变为<strong>「在对话中使用」</strong>。</li>\n</ol>\n<h3 id=\"sec-16\" class=\"db-h3\">5.2 现场调用 Skill 的三种方式</h3>\n<p>技能安装或创建好之后，在实际对话中有三种快捷挂载方式：</p>\n<ol>\n<li><strong>详情页直达</strong>：在技能商城点击该技能右侧的<strong>「在对话中使用」</strong>，进入对话界面后，输入框内会出现一个<strong>蓝色的技能名称标签</strong>，表示已成功挂载该 Skill。</li>\n<li><strong>对话框「技能」菜单调取</strong>：在聊天输入框下方点击<strong>「技能」</strong>图标，从列表中选择目标技能；若列表较长，直接输入关键词（如「述职」）检索选中即可。</li>\n<li><strong>键盘 <code>/</code> 快捷指令呼出</strong>：在对话输入框中直接按下键盘上的斜线键 <strong><code>/</code></strong>（即 <code>Shift</code> 左侧的问号/斜线键），会立即弹出快捷技能面板，输入关键词检索并选中即可完成调用。</li>\n</ol>\n<p>挂载好 Skill 后，只需把本次的散落材料（周报、项目文档、台账等）直接发给豆包工作，它就会自动按照既定 SOP 跑完所有步骤。</p>\n<h3 id=\"sec-17\" class=\"db-h3\">5.3 团队共享、数字员工联动与 Workflow 演进</h3>\n<ul>\n<li><strong>团队共享</strong>：个人沉淀出的优质 Skill，可提交给企业后台管理员上传至「企业提供」组织技能库，让全团队成员使用同一套高标准工作流。</li>\n<li><strong>赋能数字员工（工作伙伴）</strong>：进入<strong>「工作伙伴」</strong>，在左侧导航栏第 4 项<strong>「知识与能力 -&gt; 技能插件」</strong>中，同样可以通过技能市场或本地上传的方式，让数字员工学习「述职报告生成」等技能，使你的专属工作伙伴也具备该项业务能力。</li>\n<li><strong>向自动化工作流（Workflow）与 OPC 演进</strong>：</li>\n<li><strong>第一层：提示词（Prompt）</strong>——学会用「四要素」把单步任务说清楚，让 AI 听懂人话；</li>\n<li><strong>第二层：技能（Skill）</strong>——把跑通的多步操作封装成固定 SOP，实现单任务的可复用交付；</li>\n<li><strong>第三层：自动化工作流（Workflow）</strong>——在如今常被提及的 <strong>OPC（一人公司 / 一人团队）</strong> 概念中，核心正是通过自动化触发器将<strong>多个 Skill</strong> 串联起来，把事前素材收集、事中分析处理、事后汇报分发打通为一条完整的自动化业务链。</li>\n</ul>\n<hr />\n<h2 id=\"sec-18\" class=\"db-h2\">六、高频实战 Q&amp;A 答疑汇总</h2>\n<p>课程最后，讲师针对学员在实战中遇到的常见困惑进行了集中解答：</p>\n<figure class=\"kf-figure\"><img src=\"../media/videos/obcnj41k12m63h57c4125363_f4.jpg\" alt=\"课程 Q&amp;A：什么任务值得做成 Skill、拆不细怎么办及提示词与 Skill 的关系\" loading=\"lazy\" referrerpolicy=\"no-referrer\"><figcaption><span class=\"kf-badge\">⏱ 00:58:32</span><span>讲师解答 Skill 选型三维度、拆解粒度把控方法，以及提示词编写与业务流程拆解的协同关系</span></figcaption></figure>\n\n<h3 id=\"sec-19\" class=\"db-h3\">Q1：创建 Skill 的几种方式如何选择？录制模式好用吗？</h3>\n<ul>\n<li><strong>回答</strong>：零基础或对每步结果要求精准的场景，强烈建议选择<strong>「与豆包对话逐步跑通后封装」</strong>；非常熟练且流程明确时可直接套用《Skill 设计模板》。至于「视频录制模式」或直接文本编写，只要你能够精准把控每一个步骤之间的衔接细节，同样可以使用且效果不错；但一旦中间某个衔接节点出现断档或偏差，往往需要整个流程重跑，因此对个人把控力要求更高。</li>\n</ul>\n<h3 id=\"sec-20\" class=\"db-h3\">Q2：什么样的任务才值得做成 Skill？</h3>\n<ul>\n<li><strong>回答</strong>：核心看三个维度——<strong>是否反复出现、是否有可沉淀的方法、复用后能否减少重复交代或返工</strong>（流程、格式或标准中有相对固定的一项即可作为起点）。同时，动手前也可以先搜一搜技能商城里是否已有现成 Skill 可直接满足需求。</li>\n</ul>\n<h3 id=\"sec-21\" class=\"db-h3\">Q3：步骤拆不细怎么办？</h3>\n<ul>\n<li><strong>回答</strong>：遵循「你说，豆包干」的新工作习惯。先把最终交付目标和粗略步骤告诉豆包工作，让 AI 协助检查并细化每一步的输入、动作、输出和验收条件。但要注意两个原则：第一，<strong>拆到能执行、能验收、能衔接即可，并非越碎越好</strong>；第二，人依然要承担核心把关责任——业务顺序、证据可靠性、验收标准与最终责任必须由人判断，不能把 AI 的拆解结果直接当作标准答案。</li>\n</ul>\n<h3 id=\"sec-22\" class=\"db-h3\">Q4：提示词是编写 Skill 的基础能力吗？</h3>\n<ul>\n<li><strong>回答</strong>：是，但不是全部。提示词解决的是「每一步怎么向 AI 交代清楚」，而业务拆解解决的是「整件事按什么顺序和口径完成」。只有经过实际执行、验收与修正后的方法才适合沉淀为 Skill。另外，即便是调用别人写好的现成 Skill，使用者依然需要交代清楚本次的输入材料、沟通对象、具体要求与交付格式（只是不必重写整套方法论）。</li>\n</ul>\n<h3 id=\"sec-23\" class=\"db-h3\">Q5：为什么自己做的 Skill 分享给同事后，执行结果和自己跑的不太一样？</h3>\n<ul>\n<li><strong>回答</strong>：这是<strong>必然现象</strong>，因为 Skill 封装的是「操作流程」，而不是「固定结果」。出现差异通常有两个原因：\n  1. <strong>输入上下文不同</strong>：同事提供给 Skill 的原始素材、背景信息与你自己测试时的上下文存在差异，结果自然会随之变化。\n  2. <strong>封装链路存在遗漏</strong>：建议在封装完成后进行二次复测。如果在相同上下文下二次复测效果就与第一次不同，说明某一步的关键衔接点存在约束遗漏。例如，讲师曾遇到一个长链 Skill，第二步原本需要输出「结构化文本」，但提示词里漏提了产出物形式，结果 AI 输出成了「观点摘要」，直接导致后续长链环节全部跑偏。</li>\n</ul>\n<h3 id=\"sec-24\" class=\"db-h3\">Q6：如何建设个人或团队的资料信息库与技能库？</h3>\n<ul>\n<li><strong>回答</strong>：如果目标是建设共享的 Skill 技能库，最直接的方式是由企业后台管理员审核并上传至团队/企业端共享，也可以将导出的 Skill 压缩包自行归档保存；如果是业务背景与事实资料库，则需结合飞书云文档、多维表格或资料库等载体与 Skill 联动使用。</li>\n</ul>\n<h3 id=\"sec-25\" class=\"db-h3\">Q7：Skill 装得越来越多，会不会让 AI 处理变慢、额度（Token）消耗变多？</h3>\n<figure class=\"kf-figure\"><img src=\"../media/videos/obcnj41k12m63h57c4125363_f5.jpg\" alt=\"豆包工作对话界面输入斜线 / 快捷唤起并调用「述职报告生成」Skill\" loading=\"lazy\" referrerpolicy=\"no-referrer\"><figcaption><span class=\"kf-badge\">⏱ 01:02:50</span><span>现场演示在豆包工作输入框键入「/」检索并挂载已安装技能，说明仅在显式调用时才会生效并消耗额度</span></figcaption></figure>\n\n<ul>\n<li><strong>回答</strong>：<strong>不会。</strong> 在豆包工作中，「已安装技能」与「本次调用技能」是完全隔离的。如果你没有在对话中显式调用某个 Skill（例如不挂载「述职报告生成」），即便账号里装了再多技能，AI 也不会去加载它们，而是按常规对话流程从头执行；<strong>只有当你主动调用某一个特定 Skill 时，才会有且仅有这一个技能介入本次任务</strong>。不仅不会额外增加耗时与额度消耗，在处理长链任务时，因为省去了大量摸索与返工试错，调用 Skill 反而会<strong>显著降低时间成本与额度消耗</strong>。</li>\n</ul>"}]</script>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+  <script>
+    (function(){
+      const lessons=JSON.parse(document.getElementById('doubao-episodes-data').textContent);
+      const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const summaryEl=document.getElementById('ai-summary-panel');
+      const outlineEl=document.getElementById('section-outline');
+      const bodyEl=document.getElementById('transcript-body');
+      const titleEl=document.getElementById('transcript-title');
+      const segSearch=document.getElementById('seg-search');
+      const segCount=document.getElementById('seg-count');
+      let curIdx=0;
+
+      function renderSummary(l){
+        const comp=l.companionUrl?`<a class="dl-btn" href="${esc(l.companionUrl)}" target="_blank" rel="noopener noreferrer">📄 ${esc(l.companionTitle)}</a>`:'';
+        summaryEl.innerHTML=`
+          <span class="section-kicker" style="margin-bottom:4px">VIDEO OVERVIEW · 视频图文内容导读</span>
+          <h2 style="margin:0 0 8px;font-size:21px">${esc(l.title)}</h2>
+          <p style="margin:0;font-size:15px;color:#40413d;line-height:1.9">${esc(l.summary)}</p>
+          <div class="tag-row" style="margin-top:14px;margin-bottom:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            ${l.durationLabel?`<span class="pill pill-course">🎬 原视频 ${esc(l.durationLabel)}</span>`:''}
+            <span class="pill">🖼️ ${l.frameCount} 张高清关键帧图解</span>
+            <span class="pill">📝 约 ${(l.charCount||0).toLocaleString()} 字精编全文</span>
+            ${comp}
+          </div>
+        `;
+      }
+
+      function highlightBody(htmlStr, query){
+        const q=query.trim();
+        if(!q) return {html:htmlStr, hits:0};
+        const tmp=document.createElement('div');
+        tmp.innerHTML=htmlStr;
+        const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+        let hits=0;
+        const walker=document.createTreeWalker(tmp,NodeFilter.SHOW_TEXT,null);
+        const nodes=[];
+        let n;
+        while((n=walker.nextNode())){
+          if(n.parentElement&&n.parentElement.closest('script,style,button')) continue;
+          if(re.test(n.nodeValue)){ re.lastIndex=0; nodes.push(n); }
+        }
+        for(const node of nodes){
+          const span=document.createElement('span');
+          span.innerHTML=esc(node.nodeValue).replace(re,m=>{hits++;return `<mark>${m}</mark>`;});
+          node.parentNode.replaceChild(span,node);
+        }
+        return {html:tmp.innerHTML, hits};
+      }
+
+      function renderBody(){
+        const l=lessons[curIdx];
+        const q=segSearch.value||'';
+        if(!q.trim()){
+          bodyEl.innerHTML=l.bodyHtml;
+          segCount.textContent=`共 ${l.outline.length} 个小节 · 约 ${(l.charCount||0).toLocaleString()} 字 · ${l.frameCount} 张图解`;
+        }else{
+          const res=highlightBody(l.bodyHtml,q);
+          bodyEl.innerHTML=res.html;
+          segCount.textContent=res.hits?`匹配到 ${res.hits} 处关键词`:'未找到匹配关键词';
+          const firstMark=bodyEl.querySelector('mark');
+          if(firstMark) firstMark.scrollIntoView({behavior:'smooth',block:'center'});
+        }
+      }
+
+      function selectLesson(i, updateHash){
+        curIdx=Math.max(0,Math.min(i,lessons.length-1));
+        const l=lessons[curIdx];
+        titleEl.textContent=l.title;
+        outlineEl.innerHTML=l.outline.map(o=>
+          `<a class="outline-link" href="#${esc(o.id)}" style="padding-left:${o.level===2?11:22}px">${esc(o.title)}</a>`
+        ).join('');
+        document.querySelectorAll('.lesson-btn[data-idx]').forEach(b=>b.classList.toggle('active',Number(b.dataset.idx)===curIdx));
+        renderSummary(l);
+        renderBody();
+        if(updateHash&&lessons.length>1){
+          history.replaceState(null,'','#ep-'+(curIdx+1));
+        }
+      }
+
+      document.querySelectorAll('.lesson-btn[data-idx]').forEach(b=>b.addEventListener('click',()=>{
+        segSearch.value='';
+        selectLesson(Number(b.dataset.idx),true);
+        window.scrollTo({top:0,behavior:'smooth'});
+      }));
+      segSearch.addEventListener('input',renderBody);
+
+      const hm=(location.hash||'').match(/^#ep-(\d+)$/);
+      const initIdx=hm?Math.max(0,Math.min(parseInt(hm[1],10)-1,lessons.length-1)):0;
+      selectLesson(initIdx,false);
+    })();
+  </script>
+</body>
+</html>

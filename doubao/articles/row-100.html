@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>为 AI 同事接入企业内网 · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-5">阶段 05 · AI 同事 · 打造 7×24h 企业数字员工</a><span class="sep">/</span>
+          <span>为 AI 同事接入企业内网</span>
+        </div>
+        <h1>为 AI 同事接入企业内网</h1>
+        <p class="detail-sub">*版本要求：豆包工作 V2.39.7 及以上版本。 豆包工作 AI 同事（以下简称“AI 同事”）可以通过多种方式接入企业内网，企业 IT 人员和 AI 同事管理员可以基于使用场景选择合适的接入方式。 **接入方式 *适合场景 *任务执行环境 *前提条件 *网络代理 *需要在 AI</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">官方文档</span>
+          <span class="pill pill-article">图文教程 · 约 2,294 字 · 8 张配图</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第三层 · 组织协同与实战应用层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">5.5 企业内网、身份认证与权限治理</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 57 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (5)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">一、功能简介</a><a class="outline-link" href="#sec-2" style="padding-left:11px">二、操作流程</a><a class="outline-link" href="#sec-3" style="padding-left:22px">1. 企业 IT 人员部署代理集群</a><a class="outline-link" href="#sec-4" style="padding-left:22px">2. AI 同事管理员配置网络代理并安装插件</a><a class="outline-link" href="#sec-5" style="padding-left:11px">三、异常现象处理说明</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (6 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link active" href="row-100.html"><span class="sib-badge">01</span><span>为 AI 同事接入企业内网</span></a>
+<a class="db-sibling-link" href="row-101.html"><span class="sib-badge">02</span><span>为 AI 同事接入企业身份认证（校验 JWT）</span></a>
+<a class="db-sibling-link" href="row-102.html"><span class="sib-badge">03</span><span>为 AI 同事接入企业身份认证（换取访问凭证）</span></a>
+<a class="db-sibling-link" href="row-103.html"><span class="sib-badge">04</span><span>为 AI 同事配置管理员和协作范围</span></a>
+<a class="db-sibling-link" href="row-107.html"><span class="sib-badge">05</span><span>管理 AI 同事的安全隐私设置</span></a>
+<a class="db-sibling-link" href="row-110.html"><span class="sib-badge">06</span><span>配置 AI 同事创建权限进行集中管理</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第三层 · 组织协同与实战应用层 · 阶段 05</strong> — 5.5 企业内网、身份认证与权限治理（Excel 第 100 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-16">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <h2 id="sec-1" class="sec-title">一、功能简介</h2>
+<p>版本要求：豆包工作 V2.39.7 及以上版本。
+豆包工作 AI 同事（以下简称“AI 同事”）可以通过多种方式接入企业内网，企业 IT 人员和 AI 同事管理员可以基于使用场景选择合适的接入方式。</p>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>接入方式</th>
+<th>适合场景</th>
+<th>任务执行环境</th>
+<th>前提条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网络代理</td>
+<td>需要在 AI 同事中使用 MCP 插件且插件需要调用内网接口，例如内网 CRM、工单系统、内网 MCP 服务等。有关插件的具体信息请参考<a href="row-097.html">管理 AI 同事的插件和技能</a>。</td>
+<td>云端，调用请求经过代理进入内网</td>
+<td>部署 <strong>AnyCross</strong> 代理集群，并配置需要访问的域名或 IP 网段。</td>
+</tr>
+<tr>
+<td>内网设备</td>
+<td>AI 同事在指定设备上执行命令或读写文件，需要使用该设备上登录的账号、安装的工具，并通过该设备连接内网。例如，查询内网数据、处理内部文件、排查系统问题等。</td>
+<td>指定设备</td>
+<td>在指定设备上安装并运行 AI 同事和本地智能体的连接器 ai-coworker CLI。</td>
+</tr>
+<tr>
+<td>本地智能体</td>
+<td>将任务交给本地设备上安装的编程智能体（Trae、Claude Code、Codex）。例如，在已有项目中修改代码、运行测试，或使用本地工具完成其他命令行任务。</td>
+<td>运行相关编程工具的设备</td>
+<td>在本地设备上安装并登录本地的编程智能体，安装并运行 AI 同事和本地智能体的连接器 ai-coworker CLI。</td>
+</tr>
+</tbody>
+</table></div>
+<p>本文介绍如何通过网络代理方式接入内网。有关通过内网设备或本地智能体接入内网的具体信息，请参考<a href="row-098.html">管理 AI 同事的设备</a>、<a href="row-099.html">管理 AI 同事的协作智能体</a>。</p>
+<h2 id="sec-2" class="sec-title">二、操作流程</h2>
+<p>AI 同事通过网络代理接入企业内网时，需要企业 IT 人员先在内网部署代理并将其添加到 AnyCross 代理集群，然后由 AI 同事的管理员为 AI 同事配置网络代理。配置成功后，在 AI 同事中调用 MCP 插件时，调用请求经由网络代理进入企业内网。</p>
+<h3 id="sec-3" class="sub-title sub-sub">1. 企业 IT 人员部署代理集群</h3>
+<ol>
+<li>在既能访问相关内网服务，又能出站访问所需公网服务的服务器上部署代理。该代理会在后续步骤中被添加到 AnyCross 代理集群。有关部署代理的具体信息，请参考<strong>部署本地代理服务（Linux）</strong>或<strong>部署本地代理服务（Windows）</strong>。</li>
+<li>登录 <strong>AnyCross 控制台</strong>，在 本地代理服务 中添加代理集群，在集群的 使用渠道 中勾选 豆包工作 AI 同事。你也可以更新已有代理集群的使用渠道配置。
+<img alt="" src="../media/article-images/98af26009ce5.jpg" loading="lazy"></li>
+</ol>
+<figure class="kf-figure"><img alt="" src="../media/article-images/7fca566fde9f.jpg" loading="lazy" class="shot"></figure>
+<ol start="3">
+<li>
+<p>在 Anycross 集群中添加事先部署的代理。集群中需要至少有一台代理在线，生产环境中建议至少添加两台代理实现容灾与备份。
+<img alt="" src="../media/article-images/70ec80af45ec.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>点击该代理集群，在右上角点击 分享，在弹窗中点击 添加协作者，将 AI 同事的管理员添加为集群的协作者并至少授予“可使用”权限，以便管理员能够完成后续的相关配置。
+<img alt="" src="../media/article-images/6e5ffb38073f.jpg" loading="lazy"></p>
+</li>
+</ol>
+<figure class="kf-figure"><img alt="" src="../media/article-images/9c8a26a296b2.jpg" loading="lazy" class="shot"></figure>
+<h3 id="sec-4" class="sub-title sub-sub">2. AI 同事管理员配置网络代理并安装插件</h3>
+<p>操作前说明：企业需要先在<strong>企业管理后台</strong>创建 MCP 插件，仅内网可访问的 MCP 插件需要在创建插件时将网络要求设置为 仅内网可用。具体信息请参考<strong>什么是插件</strong>。</p>
+<ol>
+<li>
+<p>打开豆包工作客户端，在左侧导航栏点击 AI 同事 查看自己有管理权限的所有 AI 同事。点击目标 AI 同事进入其管理页面。
+<img alt="" src="../media/article-images/492ca70b0fce.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>在 能力 &gt; 企业集成 标签页下点击 访问企业内网 右侧的 配置。
+<img alt="" src="../media/article-images/f514e7b77004.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>参考下述说明填写网络代理配置，点击 保存。
+代理集群：选择你有权使用的在线集群，离线集群不可选。每个 AI 同事只能绑定一个代理集群。
+内网域名 和 IP 网段：至少填写一项，在右侧点击 图标可添加多个域名或网段。域名支持精确匹配或通配符，例如 crm.example.com、<em>.example.com。IP 网段使用 IPv4 CIDR，例如 192.168.0.0/24。
+<img alt="" src="../media/article-images/d31bcc541bfa.jpg" loading="lazy">
+管理员配置网络代理时，请注意：
+AI 同事如果只需连接企业内网，则配置网络代理即可。如需通过企业身份认证换取访问凭证时，还需配置企业身份认证，具体信息请参考<a href="row-101.html">为 AI 同事接入企业身份认证</a>。
+填写域名和网段时，确保覆盖了 MCP 插件需要访问的所有地址，同时避免放行无关地址。例如，MCP 服务只需访问 https://mcp.crm.example.com/mcp，则填写 mcp.crm.example.com 域名，无需使用通配符放行</em>.crm.example.com 下的所有子域名。
+在 AI 同事中使用“仅内网可用”的 MCP 插件时，访问请求只能通过代理进入内网。如果未命中预先配置的内网域名或 IP 网段，或代理不可用，请求会失败，不会退回公网访问。</p>
+</li>
+<li>
+<p>在 能力 &gt; 插件 标签页下添加相关的 MCP 插件，具体信息请参考<a href="row-097.html">管理 AI 同事的插件和技能</a>。安装成功后，用户即可通过安装的 MCP 插件访问企业内网的资源。</p>
+</li>
+</ol>
+<h2 id="sec-5" class="sec-title">三、异常现象处理说明</h2>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>现象</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>配置网络代理时可选的代理集群列表为空</td>
+<td>需要企业 IT 人员先在 Anycross 平台部署代理集群并将 AI 同事管理员添加为集群的协作者，具体信息请参考本文“企业 IT 人员部署代理集群”章节。</td>
+</tr>
+<tr>
+<td>安装插件时提示“暂无可用的网络代理”</td>
+<td>- 如果是因为当前的 AI 同事未配置网络代理，请参考本文“AI 同事管理员配置网络代理并安装插件”配置网络代理。<br>- 如果是因为代理集群离线或不可访问，需由企业 IT 人员进行排查。</td>
+</tr>
+<tr>
+<td>插件需访问的目标地址未命中网络代理中设置的访问规则</td>
+<td>访问规则需覆盖插件实际访问的完整域名或 IP，需在网络代理设置中填写完整的域名或 IP 网段。</td>
+</tr>
+<tr>
+<td>已经配置网络代理但调用还是超时</td>
+<td>检查代理服务器能否访问目标服务、解析目标域名，再检查配置网络代理时填写的域名或 IP 是否覆盖实际需要访问的地址。需要访问内网的请求只能经由代理进入内网。</td>
+</tr>
+<tr>
+<td>官方插件访问不了内网</td>
+<td>官方插件在创建时应设置为公网可用。插件需要访问内网服务时由企业创建自建插件，网络要求选“仅内网可用”。</td>
+</tr>
+<tr>
+<td>进行企业身份认证时网络连接不通</td>
+<td>如果企业身份认证服务部署在内网，则配置网络代理时需添加该服务的域名。</td>
+</tr>
+</tbody>
+</table></div>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-099.html"><span>← 上一课 · 第 56 / 115 课</span><strong>管理 AI 同事的协作智能体</strong></a><a class="db-pager-card next" href="row-101.html"><span>下一课 · 第 58 / 115 课 →</span><strong>为 AI 同事接入企业身份认证（校验 JWT）</strong></a></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

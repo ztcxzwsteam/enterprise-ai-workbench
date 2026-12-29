@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>为 AI 同事接入企业身份认证（校验 JWT） · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-5">阶段 05 · AI 同事 · 打造 7×24h 企业数字员工</a><span class="sep">/</span>
+          <span>为 AI 同事接入企业身份认证（校验 JWT）</span>
+        </div>
+        <h1>为 AI 同事接入企业身份认证（校验 JWT）</h1>
+        <p class="detail-sub">*版本要求：豆包工作 V2.39.7 及以上版本。 当豆包工作 AI 同事（以下简称“AI 同事”）调用企业服务时，企业需要识别这次调用来自哪个智能体、由哪位企业成员发起，并按自己的权限规则判断对应的访问权限。因此，你需要为 AI 同事接入企业身份认证。 接入企业身份认证有两种方式：</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">官方文档</span>
+          <span class="pill pill-article">图文教程 · 约 4,185 字 · 2 张配图</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第三层 · 组织协同与实战应用层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">5.5 企业内网、身份认证与权限治理</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 58 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (5)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">一、功能简介</a><a class="outline-link" href="#sec-2" style="padding-left:11px">二、操作流程</a><a class="outline-link" href="#sec-3" style="padding-left:11px">三、JWT 字段说明</a><a class="outline-link" href="#sec-4" style="padding-left:11px">四、异常情况处理说明</a><a class="outline-link" href="#sec-5" style="padding-left:11px">五、常见问题</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (6 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link" href="row-100.html"><span class="sib-badge">01</span><span>为 AI 同事接入企业内网</span></a>
+<a class="db-sibling-link active" href="row-101.html"><span class="sib-badge">02</span><span>为 AI 同事接入企业身份认证（校验 JWT）</span></a>
+<a class="db-sibling-link" href="row-102.html"><span class="sib-badge">03</span><span>为 AI 同事接入企业身份认证（换取访问凭证）</span></a>
+<a class="db-sibling-link" href="row-103.html"><span class="sib-badge">04</span><span>为 AI 同事配置管理员和协作范围</span></a>
+<a class="db-sibling-link" href="row-107.html"><span class="sib-badge">05</span><span>管理 AI 同事的安全隐私设置</span></a>
+<a class="db-sibling-link" href="row-110.html"><span class="sib-badge">06</span><span>配置 AI 同事创建权限进行集中管理</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第三层 · 组织协同与实战应用层 · 阶段 05</strong> — 5.5 企业内网、身份认证与权限治理（Excel 第 101 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-16">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <h2 id="sec-1" class="sec-title">一、功能简介</h2>
+<p>版本要求：豆包工作 V2.39.7 及以上版本。
+当豆包工作 AI 同事（以下简称“AI 同事”）调用企业服务时，企业需要识别这次调用来自哪个智能体、由哪位企业成员发起，并按自己的权限规则判断对应的访问权限。因此，你需要为 AI 同事接入企业身份认证。
+接入企业身份认证有两种方式：直接校验 JWT 或<a href="row-102.html">通过 JWT 换取访问凭证</a>。通过校验 JWT 的方式为 AI 同事接入企业身份认证时，需先由 AI 同事的管理员获取 JWT 校验信息并将其发送给企业服务的开发者，然后由企业服务的开发者根据校验信息，对服务调用请求中携带的 JWT 进行身份校验。</p>
+<h2 id="sec-2" class="sec-title">二、操作流程</h2>
+<p>操作前说明：已经在 AI 同事中安装了需要访问的插件服务，或者已经添加需要运行本地工具的<a href="row-098.html">设备</a>。如果需要访问的服务部署在企业内网，则还需事先配置允许 AI 同事访问企业内网。具体信息请参考<a href="row-100.html">查看企业内网接入指南</a>。</p>
+<ol>
+<li>管理员打开豆包工作客户端，在左侧导航栏点击 AI 同事 查看自己有管理权限的所有 AI 同事。点击目标 AI 同事进入其管理页面。</li>
+<li>管理员在 能力 &gt; 企业集成 标签页下，点击 查看 JWT 校验信息，在弹窗中点击 复制全部。
+<img alt="" src="../media/article-images/f54e55c2583c.jpg" loading="lazy"></li>
+</ol>
+<figure class="kf-figure"><img alt="" src="../media/article-images/47a39a4c9603.jpg" loading="lazy" class="shot"></figure>
+<ol start="3">
+<li>管理员将 Issuer、Subject 前缀、智能体标识和公钥获取地址发送给对应企业服务的开发者，并按插件或设备的类型告知开发者预期的 aud。aud 取值对照表如下。</li>
+</ol>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>载体</th>
+<th>JWT 投递方式</th>
+<th>前提条件</th>
+<th>aud 取值</th>
+<th>典型场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MCP 插件</td>
+<td>请求头 X-Tag-Identity-Token</td>
+<td>无，默认会在请求头中携带 JWT。</td>
+<td>插件登记的 MCP Server URL（含路径）。</td>
+<td>平台侧调用企业 MCP 服务。</td>
+</tr>
+<tr>
+<td>CLI 插件</td>
+<td>平台启动 CLI 插件时注入 TAG_IDENTITY，插件按企业接口约定携带 JWT。</td>
+<td>企业需加入 CLI JWT 内测范围，请求头才会携带 JWT。</td>
+<td>插件 ID。可在 AI 同事管理页面的 能力 &gt; 插件 标签页查看。</td>
+<td>沙箱中的 CLI 插件调用企业接口。</td>
+</tr>
+<tr>
+<td>本地设备</td>
+<td>平台随任务下发 JWT。设备启动本地工具时注入 TAG_IDENTITY，工具按企业接口约定携带 JWT。</td>
+<td>企业需加入设备功能的内测范围并将客户端升级到指定版本，请求头才会携带 JWT。</td>
+<td>设备 ID。可在 AI 同事管理页面的 能力 &gt; 设备 标签页查看。</td>
+<td>AxonTag、设备直连等在员工电脑或设备上执行的指令。</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="4">
+<li>企业服务的开发者访问管理员提供的公钥获取地址，读取公钥集合（JWKS），用 JWT 头部中的 kid 找到对应公钥。</li>
+<li>使用该公钥验证 JWT 信息，并根据验证结果判断是否允许相关的调用请求。
+MCP 和 CLI 插件校验流程
+验证签名：按 JWT 头部中的 kid 从可信 JWKS 选取公钥，用 RS256 进行签名校验。
+逐项校验签发方、用途、接收方和时间：iss 必须为 https://ai.feishu.cn，头部 typ 必须为 tag-identity+jwt。aud 必须与接入的插件或设备的预期值完全一致。当前时间须已到 nbf 且早于 exp。任一项不通过则拒绝请求。
+核对租户和智能体：使用 sub 核对受信租户和智能体。维护白名单时，使用管理员提供的完整智能体标识。
+映射账号并检查权限：用 lark_user_id 映射企业账号，再检查该账号能否访问目标资源。如果业务要求提供员工身份，则缺少员工 ID 或映射失败时直接拒绝请求。
+防止重放：企业服务可结合 (iss, aud, jti) 和业务请求标识，识别重复请求，并以本次收到的 JWT 为准检查签名和有效期。
+本地设备校验流程（内测中）：本地设备下发的 JWT 身份主要用于传递调用链路上下文，不建议直接作为企业接口登录身份使用。
+设备执行请求前先校验 JWT：设备用内置平台公钥进行签名校验，要求 aud 等于本机设备 ID，且当前时间已到 nbf、早于 exp。如果任何一项不通过，则设备直接拒绝执行。
+企业服务继续验证实际访问权限。同一系统账号下的其他进程可能读到环境变量。企业服务应保留已有认证方式，并校验收到的身份 JWT 和业务权限。
+检查是否在内测范围，客户端版本是否符合要求。设备发送调用请求时默认不会携带 JWT。企业需加入本地设备下发 JWT 功能的内测范围（仅支持 Linux 客户端），并将设备上的 ai-coworker CLI 更新到 V0.2.69 或更高版本。
+（可选）如果设置了以某位员工身份运行的定时任务，仍然可以在 JWT 中携带该员工的 ID。企业服务按照接收到的身份和相关权限规则处理请求。
+注：
+找不到对应公钥时可先刷新公钥集合，如果仍找不到则拒绝请求。
+排查签名失败时，先核对 iss 和公钥获取地址，再按 kid 从最新的 JWKS 读取公钥。
+验证接入结果：你可以使用下列场景测试平台调用企业服务时，相关服务能否正确识别调用者身份以及无权限的请求是否会被拒绝。使用方式二时还需同时确认换取到的凭证可用于调用 MCP 服务。</li>
+</ol>
+<ul>
+<li>在群聊或单聊中，让 AI 同事用已接入的插件查询一条有权限的数据，确认能够返回结果。</li>
+<li>在企业服务端核对收到的 JWT 是否通过签名校验，aud、智能体、员工及会话是否与本次调用一致。若用方式二，还需分别检查换凭证请求和 MCP 请求。</li>
+<li>由一位企业成员配置并触发定时任务。核对 lark_user_attended=false、lark_chat_type=none，并检查员工 ID 是否对应任务委托人。</li>
+<li>请一位无权访问该资源的员工执行同一查询，确认企业服务应该拒绝访问，并且 AI 同事会向该员工反馈失败原因。</li>
+</ul>
+<h2 id="sec-3" class="sec-title">三、JWT 字段说明</h2>
+<p>下表适用于 MCP 插件、CLI 插件和本地设备。员工字段描述本次调用代表的企业员工，数字员工和会话分别有自己的字段。</p>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>字段</th>
+<th>含义和用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JWT 头部 alg / kid / typ</td>
+<td>签名算法固定为 RS256。kid 对应公钥集合中的密钥。typ 固定为 tag-identity+jwt。</td>
+</tr>
+<tr>
+<td>iss</td>
+<td>服务调用平台签发方，固定为 https://ai.feishu.cn。</td>
+</tr>
+<tr>
+<td>sub</td>
+<td>智能体完整标识，格式为 wimse://ai.feishu.cn/tenant/&lt;租户号&gt;/agent/&lt;智能体标识&gt;。校验时匹配租户和智能体。</td>
+</tr>
+<tr>
+<td>aud</td>
+<td>令牌的接收方。MCP 插件取 MCP Server URL（含路径），CLI 插件取插件 ID，本地设备取设备 ID。</td>
+</tr>
+<tr>
+<td>iat / nbf / exp</td>
+<td>iat 是签发时间，nbf 为签发时间前 60 秒。exp 取签发后 5 分钟与任务上下文到期时间中的较早值。</td>
+</tr>
+<tr>
+<td>jti</td>
+<td>每次签发 JWT 时生成的随机标识。企业服务可结合业务请求标识排查重复请求。</td>
+</tr>
+<tr>
+<td>lark_user_id / lark_user_email</td>
+<td>本次调用所代表的企业成员在企业内的用户 ID 和工作邮箱。没有可归属员工时，两项都省略；有员工时，工作邮箱仍为选填。企业可用用户 ID 映射账号。</td>
+</tr>
+<tr>
+<td>lark_user_attended</td>
+<td>企业成员直接发起调用时为 true。定时任务等非成员直接发起的调用为 false。没有可归属员工时为 false。</td>
+</tr>
+<tr>
+<td>lark_agent_id / lark_agent_email</td>
+<td>智能体已绑定数字员工时，可携带该数字员工在租户内的用户 ID 和邮箱。这两个字段对应通讯录账号。</td>
+</tr>
+<tr>
+<td>claw_token</td>
+<td>智能体标识，与 sub 的最后一段一致。需要授权或配置白名单时使用完整 sub。</td>
+</tr>
+<tr>
+<td>lark_chat_type</td>
+<td>调用来源，每次调用时都会携带此字段。p2p 表示单聊，group 表示群聊，none 表示非对话调用，例如定时任务。</td>
+</tr>
+<tr>
+<td>lark_chat_id</td>
+<td>lark_chat_type 为 p2p 或 group 时，携带对应会话 ID。为 none 时省略。</td>
+</tr>
+</tbody>
+</table></div>
+<p>示例场景：一位员工在群聊中触发 MCP 插件，智能体已绑定数字员工。
+JWT 头部（Header）</p>
+<div class="copy-card"><pre class="code-block"><code class="language-json">{
+  &quot;alg&quot;: &quot;RS256&quot;,
+  &quot;kid&quot;: &quot;&lt;JWKS 中的公钥标识&gt;&quot;,
+  &quot;typ&quot;: &quot;tag-identity+jwt&quot;
+}
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>JWT 载荷（Payload）</p>
+<div class="copy-card"><pre class="code-block"><code class="language-json">{
+  &quot;iss&quot;: &quot;https://ai.feishu.cn&quot;,
+  &quot;sub&quot;: &quot;wimse://ai.feishu.cn/tenant/&lt;租户号&gt;/agent/&lt;智能体标识&gt;&quot;,
+  &quot;aud&quot;: &quot;https://mcp.example.com/orders&quot;,
+  &quot;iat&quot;: 1750000000,
+  &quot;nbf&quot;: 1749999940,
+  &quot;exp&quot;: 1750000180,
+  &quot;jti&quot;: &quot;&lt;随机标识&gt;&quot;,
+  &quot;lark_user_id&quot;: &quot;&lt;发起员工在租户内的用户 ID&gt;&quot;,
+  &quot;lark_user_email&quot;: &quot;employee@example.com&quot;,
+  &quot;lark_user_attended&quot;: true,
+  &quot;lark_agent_id&quot;: &quot;&lt;数字员工在租户内的用户 ID&gt;&quot;,
+  &quot;lark_agent_email&quot;: &quot;digital.employee@example.com&quot;,
+  &quot;claw_token&quot;: &quot;&lt;智能体标识&gt;&quot;,
+  &quot;lark_chat_type&quot;: &quot;group&quot;, // 群聊: group，私聊: p2p，非对话场景：none
+  &quot;lark_chat_id&quot;: &quot;&lt;群聊 ID&gt;&quot;
+}
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<h2 id="sec-4" class="sec-title">四、异常情况处理说明</h2>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>添加企业身份服务时，验证失败。</td>
+<td>检查 Endpoint 地址、公钥配置、账号映射和网络（身份服务在内网时检查内网规则）。修改配置不影响线上旧版本。</td>
+</tr>
+<tr>
+<td>出现错误提示“企业身份服务暂不可用，获取访问凭证失败”。</td>
+<td>换取凭证的请求超时或服务不可用，平台会通知管理员；同一故障合并提醒，首次立即通知，持续未恢复在 1 小时、6 小时再提醒。</td>
+</tr>
+<tr>
+<td>企业拒绝（invalid_grant / invalid_scope）</td>
+<td>授权或配置问题，需管理员修正，平台不会自动修改 Scope 或换凭证。</td>
+</tr>
+<tr>
+<td>业务服务返回 403</td>
+<td>业务权限拒绝，直接反馈用户，平台不会重新换取凭证或提权。</td>
+</tr>
+<tr>
+<td>写入类操作执行中超时</td>
+<td>不要用新获取的凭证重试写入操作；恢复后先查询结果或交人工确认，避免重复创建请求。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec-5" class="sec-title">五、常见问题</h2>
+<p>问：在豆包工作 AI 同事中接入企业身份认证后，员工还要登录企业系统进行授权吗？
+答：不需要。使用 JWT 校验身份时，使用 JWT 解析出来的上下文信息进行身份认证。使用企业身份换取访问凭证时，企业身份服务根据 JWT 映射员工账号并签发凭证。
+问：在豆包工作 AI 同事中接入企业身份认证时，企业需要为智能体单独创建账号吗？
+答：取决于企业的权限规则。以员工身份进行的调用请求通常映射到员工账号。若企业允许智能体以独立身份执行任务，可为其配置单独的服务账号和权限。
+问：在豆包工作 AI 同事中接入企业身份认证时，为什么 MCP 插件请求没有携带 X-Tag-Identity-Token 请求头？
+答：插件认证类型选择“自托管”时，不支持下发 X-Tag-Identity-Token 请求头，其他类型均支持。</p>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-100.html"><span>← 上一课 · 第 57 / 115 课</span><strong>为 AI 同事接入企业内网</strong></a><a class="db-pager-card next" href="row-102.html"><span>下一课 · 第 59 / 115 课 →</span><strong>为 AI 同事接入企业身份认证（换取访问凭证）</strong></a></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

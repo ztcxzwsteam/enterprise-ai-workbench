@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>豆包工作安全白皮书 · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-8">阶段 08 · 企业管理、安全合规与订阅治理</a><span class="sep">/</span>
+          <span>豆包工作安全白皮书</span>
+        </div>
+        <h1>豆包工作安全白皮书</h1>
+        <p class="detail-sub">前言 豆包工作是一款面向企业和组织提供的人工智能产品，帮助组织成员在工作场景中使用人工智能能力，提高信息获取、内容创作、知识处理和协作效率。用户目前可以通过飞书账号使用豆包工作服务，组织可以对相关成员的加入、删除、权限及可使用的服务进行管理。 豆包工作以“智能协同、安全可信”为核心理念，通过工作任务</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">官方文档</span>
+          <span class="pill pill-article">图文教程 · 约 14,090 字</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第四层 · 开发者与企业治理层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">8.5 安全合规与隐私保护白皮书</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 106 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (59)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">1. 前言</a><a class="outline-link" href="#sec-2" style="padding-left:11px">2. 核心安全承诺</a><a class="outline-link" href="#sec-3" style="padding-left:11px">3. 安全治理与组织</a><a class="outline-link" href="#sec-4" style="padding-left:22px">3.1 安全团队及职能</a><a class="outline-link" href="#sec-5" style="padding-left:22px">3.2 安全治理体系</a><a class="outline-link" href="#sec-6" style="padding-left:11px">4. 合规与认证</a><a class="outline-link" href="#sec-7" style="padding-left:11px">5. 人员安全</a><a class="outline-link" href="#sec-8" style="padding-left:22px">5.1 人力资源管理流程</a><a class="outline-link" href="#sec-9" style="padding-left:22px">5.2 安全培训与意识</a><a class="outline-link" href="#sec-10" style="padding-left:22px">5.3 终端安全管控</a><a class="outline-link" href="#sec-11" style="padding-left:11px">6. Agent 安全架构</a><a class="outline-link" href="#sec-12" style="padding-left:22px">6.1 租户隔离模型</a><a class="outline-link" href="#sec-13" style="padding-left:22px">6.2 身份认证与访问控制</a><a class="outline-link" href="#sec-14" style="padding-left:22px">6.3 Agent 与工作任务安全</a><a class="outline-link" href="#sec-15" style="padding-left:11px">7. 数据安全与隐私保护</a><a class="outline-link" href="#sec-16" style="padding-left:22px">7.1 数据传输安全</a><a class="outline-link" href="#sec-17" style="padding-left:22px">7.2 数据存储安全</a><a class="outline-link" href="#sec-18" style="padding-left:22px">7.3 数据使用安全</a><a class="outline-link" href="#sec-19" style="padding-left:22px">7.4 数据销毁</a><a class="outline-link" href="#sec-20" style="padding-left:22px">7.5 数据安全检测</a><a class="outline-link" href="#sec-21" style="padding-left:22px">7.6 数据生命周期管理</a><a class="outline-link" href="#sec-22" style="padding-left:11px">8. AI 模型安全</a><a class="outline-link" href="#sec-23" style="padding-left:22px">8.1 模型安全治理</a><a class="outline-link" href="#sec-24" style="padding-left:22px">8.2 内容安全防护</a><a class="outline-link" href="#sec-25" style="padding-left:22px">8.3 大模型攻击防护</a><a class="outline-link" href="#sec-26" style="padding-left:22px">8.4 MCP 与工具调用安全</a><a class="outline-link" href="#sec-27" style="padding-left:11px">9. 客户端安全</a><a class="outline-link" href="#sec-28" style="padding-left:22px">9.1 客户端运行环境安全</a><a class="outline-link" href="#sec-29" style="padding-left:22px">9.2 客户端数据安全</a><a class="outline-link" href="#sec-30" style="padding-left:22px">9.3 客户端安全漏洞防护</a><a class="outline-link" href="#sec-31" style="padding-left:22px">9.4 产品安全特性</a><a class="outline-link" href="#sec-32" style="padding-left:11px">10. 网络安全</a><a class="outline-link" href="#sec-33" style="padding-left:22px">10.1 网络访问控制</a><a class="outline-link" href="#sec-34" style="padding-left:22px">10.2 网络防火墙与 DDoS 防御</a><a class="outline-link" href="#sec-35" style="padding-left:22px">10.3 网络传输加密</a><a class="outline-link" href="#sec-36" style="padding-left:11px">11. 服务器与基础设施安全</a><a class="outline-link" href="#sec-37" style="padding-left:22px">11.1 服务器访问控制</a><a class="outline-link" href="#sec-38" style="padding-left:22px">11.2 漏洞扫描与入侵检测</a><a class="outline-link" href="#sec-39" style="padding-left:22px">11.3 容器与云原生安全</a><a class="outline-link" href="#sec-40" style="padding-left:22px">11.4 异常检测</a><a class="outline-link" href="#sec-41" style="padding-left:11px">12. 物理安全</a><a class="outline-link" href="#sec-42" style="padding-left:22px">12.1 数据中心物理防护</a><a class="outline-link" href="#sec-43" style="padding-left:22px">12.2 数据中心巡检与硬件管理</a><a class="outline-link" href="#sec-44" style="padding-left:11px">13. 应用安全与安全开发生命周期</a><a class="outline-link" href="#sec-45" style="padding-left:22px">13.1 安全开发流程（SDLC）</a><a class="outline-link" href="#sec-46" style="padding-left:22px">13.2 供应链安全</a><a class="outline-link" href="#sec-47" style="padding-left:22px">13.3 漏洞管理</a><a class="outline-link" href="#sec-48" style="padding-left:11px">14. 业务连续性与灾难恢复</a><a class="outline-link" href="#sec-49" style="padding-left:22px">14.1 备份与灾难恢复</a><a class="outline-link" href="#sec-50" style="padding-left:22px">14.2 业务连续性保障</a><a class="outline-link" href="#sec-51" style="padding-left:22px">14.3 应急演练</a><a class="outline-link" href="#sec-52" style="padding-left:11px">15. 变更管理</a><a class="outline-link" href="#sec-53" style="padding-left:22px">15.1 程序变更</a><a class="outline-link" href="#sec-54" style="padding-left:22px">15.2 源代码控制</a><a class="outline-link" href="#sec-55" style="padding-left:22px">15.3 变更监控</a><a class="outline-link" href="#sec-56" style="padding-left:11px">16. 安全事件响应</a><a class="outline-link" href="#sec-57" style="padding-left:11px">17. 安全责任共担模型</a><a class="outline-link" href="#sec-58" style="padding-left:11px">18. 总结</a><a class="outline-link" href="#sec-59" style="padding-left:11px">19. 修订记录</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (4 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link" href="row-054.html"><span class="sib-badge">01</span><span>管理员快速认识安全合规功能</span></a>
+<a class="db-sibling-link" href="row-055.html"><span class="sib-badge">02</span><span>管理员设置截屏录屏保护</span></a>
+<a class="db-sibling-link active" href="row-071.html"><span class="sib-badge">03</span><span>豆包工作安全白皮书</span></a>
+<a class="db-sibling-link" href="row-072.html"><span class="sib-badge">04</span><span>豆包工作隐私保护白皮书</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第四层 · 开发者与企业治理层 · 阶段 08</strong> — 8.5 安全合规与隐私保护白皮书（Excel 第 71 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-27">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <h2 id="sec-1" class="sec-title">1. 前言</h2>
+<p>豆包工作是一款面向企业和组织提供的人工智能产品，帮助组织成员在工作场景中使用人工智能能力，提高信息获取、内容创作、知识处理和协作效率。用户目前可以通过飞书账号使用豆包工作服务，组织可以对相关成员的加入、删除、权限及可使用的服务进行管理。
+豆包工作以“智能协同、安全可信”为核心理念，通过工作任务等 AI Agent 能力，帮助企业实现办公流程的自动化与智能化。Agent 能够理解用户意图、操作计算机界面、调用工具和跨应用完成复杂工作流；工作任务能力支持企业将重复性工作流程交给 AI 自主执行。同时，豆包工作可与飞书等企业办公系统连接，用户只能通过豆包工作访问其本身具有访问权限的数据，AI 能力本身不会扩大用户原有的数据访问权限。
+我们深知，企业在引入 AI Agent 时，数据安全、隐私保护和合规性是首要考量。豆包工作采用业界领先的安全技术和管理手段，对产品、用户数据进行全生命周期的安全保障，从物理基础设施到应用层、从 AI 模型到 Agent 执行环境，构建了全方位、多层次的安全防护体系。
+本白皮书旨在向企业客户全面阐述豆包工作的安全架构、技术能力、管理措施和合规资质，帮助客户深入了解我们如何保障企业数据安全与业务连续性。</p>
+<h2 id="sec-2" class="sec-title">2. 核心安全承诺</h2>
+<p>豆包工作高度重视企业数据安全，以“最小必要、可控可审计”为核心安全原则，为企业提供 AI 办公 Agent 安全保障：</p>
+<ol>
+<li>企业数据不用于模型训练：豆包工作遵循企业级安全与合规管控标准，实现个人与企业数据完全隔离；未经客户授权，企业数据不用于模型训练。</li>
+<li>租户级数据隔离：不同企业的数据在存储、传输和处理环节实现严格的逻辑隔离，企业数据仅企业授权人员可访问，防止跨企业数据泄露。</li>
+<li>Agent 行为可控可审计：Agent 和工作任务的操作均在企业授权范围内执行，支持细粒度权限控制、操作审批和审计日志，确保 Agent 行为可追溯。</li>
+<li>数据最小化与限期清理：AI 推理过程中临时调用的数据仅在处理所需的短时间内保留，处理完成后在有限期限内删除或匿名化处理；仅在法律法规要求或经客户授权的情况下保留必要数据。</li>
+<li>全链路加密保护：Prompt/Response 数据在传输过程中采用加密保护，并在存储等环节配套相应安全控制措施，以保障数据安全。</li>
+</ol>
+<h2 id="sec-3" class="sec-title">3. 安全治理与组织</h2>
+<h3 id="sec-4" class="sub-title sub-sub">3.1 安全团队及职能</h3>
+<p>我们建立了完善的安全组织体系，将用户业务和数据的安全保护列为最高优先级工作。安全团队由专职的安全管理、合规、业务安全、数据安全、AI 安全、应急响应、安全工具开发等团队构成，工作内容包括：</p>
+<ul>
+<li>产品设计安全评估与威胁建模</li>
+<li>代码安全审查与自动化安全测试</li>
+<li>漏洞扫描、渗透测试与红蓝对抗</li>
+<li>威胁情报、入侵检测与应急响应</li>
+<li>AI 模型安全与内容安全治理</li>
+<li>数据安全与隐私保护</li>
+<li>安全合规认证与审计</li>
+</ul>
+<h3 id="sec-5" class="sub-title sub-sub">3.2 安全治理体系</h3>
+<p>我们建立了完善的信息安全管理体系，制定了覆盖物理安全、人员安全、网络安全、主机安全、应用安全、数据安全、AI 安全等领域的安全策略和管理制度。安全治理遵循“事前预防、事中监控、事后复盘”的原则，将安全要求融入产品研发、运营和服务的全生命周期。
+公司定期执行内部审计以检查内部控制体系的运行情况，涵盖安全策略执行、权限管理、变更控制、应急响应等关键控制领域，并将结果汇总在内部审计报告中，发现异常由审计团队和相关负责团队沟通并跟进整改。</p>
+<h2 id="sec-6" class="sec-title">4. 合规与认证</h2>
+<p>我们高度重视产品的合规性，由安全合规部专职负责，积极对标国内和国际最高标准合规性要求。目前豆包工作的运营主体北京春田知韵科技有限公司（“春田知韵”）已建立并通过 ISO 27001、ISO 27701 和 ISO 42001 相关管理体系认证。2026 年 8 月 21 日，豆包工作获取了两项中国信通院可信安全认证，分别为办公智能体能力和云端 OpenClaw 基线能力，其中可信安全-办公智能体能力评估为首批认证，这标志着我们在信息安全、隐私保护、人工智能管理等方面达到了更规范化、更标准化的水平。
+ISO 27001 信息安全管理体系：ISO 27001 是被业界广泛认可的信息安全管理领域国际权威认证。我们已建立并通过 ISO 27001 信息安全管理体系认证，体现了公司在信息安全管理方面按照国际标准建立相关管理机制和控制措施的能力。
+ISO 27701 隐私信息管理体系：ISO 27701 是 ISO 27001 的隐私信息管理扩展标准，用于规范个人可识别信息（PII）的处理和隐私保护。通过 ISO 27701 认证，体现了公司在隐私保护和个人数据安全管理方面的持续投入。
+ISO 42001 人工智能管理体系认证：ISO 42001 是人工智能管理体系的国际权威认证，涵盖了从数据质量控制、算法优化、风险防范到全生命周期监测等多个方面，强调 AI 的伦理责任和可解释性，确保 AI 系统的透明度、安全性和可靠性。此项认证表明公司在人工智能治理领域的管理体系、技术应用与产品功能均已达到国际认可的标准。
+中国信通院可信安全 - 互联网智能体治理 办公智能体能力认证：由中国信通院开展，针对办公类 AI 智能体的功能能力、安全防护和治理能力进行综合评估，验证其在办公场景下的安全性、可靠性和应用能力。
+中国信通院可信安全 - 云端 OpenClaw 基线能力认证：由中国信通院开展，针对云端 OpenClaw 类智能体的安全与可信能力进行评估，重点关注业务质量、用户权益、安全防护、Skills 可信及开源合规等方面。</p>
+<h2 id="sec-7" class="sec-title">5. 人员安全</h2>
+<h3 id="sec-8" class="sub-title sub-sub">5.1 人力资源管理流程</h3>
+<p>我们建立了安全的人力资源管理流程：</p>
+<ul>
+<li>新员工的聘任须经过人力资源专员和岗位需求部门主管的审批，招聘流程与结果记录在人力资源系统中；</li>
+<li>新员工录用前，人力资源部根据岗位重要性并在国家法律法规允许的情况下对员工进行背景调查；</li>
+<li>新员工须签订劳动合同和保密协议，规范员工在信息安全方面的责任和义务；</li>
+<li>法务部根据法律法规变化和业务需要，适时对员工保密协议和第三方保密协议的法律条款进行审阅并在需要时更新；</li>
+<li>员工离职须由本人或部门领导在人力资源系统中发起申请，经人力资源部、相关职能部门审核后方可正式离职，离职前注销其所有账号并归还所有硬件和软件资产。</li>
+</ul>
+<h3 id="sec-9" class="sub-title sub-sub">5.2 安全培训与意识</h3>
+<p>我们建立了完善的信息安全培训及意识提升体系，每年制定并实施培训计划，持续提升全员信息安全意识、降低安全风险：</p>
+<ul>
+<li>全体员工（含新入职员工）须完成信息安全必修培训，可接触敏感信息的员工（研发、测试、数据等）还须完成研发安全必修培训；</li>
+<li>必修培训内容涵盖信息安全制度与法律法规、各类安全技术与安全配置要求、员工信息安全职责及违规后果、典型安全事件案例等；</li>
+<li>公司根据各业务部门实际需求，结合业务场景，组织定制化信息安全培训；</li>
+<li>公司定期开展信息安全月、ByteCTF（夺旗赛）等信息安全活动，多维度提升员工安全技能和意识；</li>
+<li>公司通过多种渠道向员工传递安全理念，如制作安全意识宣传资料并经线上、线下渠道触达全体员工。</li>
+</ul>
+<h3 id="sec-10" class="sub-title sub-sub">5.3 终端安全管控</h3>
+<p>我们制定了完善的员工终端安全管控策略并默认对所有终端进行部署，员工个人无法删除或修改安全配置：</p>
+<ul>
+<li>员工电脑终端均安装防病毒软件，通过后端安全配置使员工无法自行关闭、卸载或修改配置；</li>
+<li>防病毒软件开启病毒库实时更新，在文件操作或进程运行时进行病毒扫描；</li>
+<li>对员工办公设备磁盘采用全盘加密保护数据和文件安全；</li>
+<li>员工离职时需归还办公设备，信息技术部采用密码学粉碎（Cryptographic Erasure）等技术对设备数据进行安全擦除，通过销毁加密密钥使数据不可解密，确保数据无法被恢复。</li>
+</ul>
+<h2 id="sec-11" class="sec-title">6. Agent 安全架构</h2>
+<h3 id="sec-12" class="sub-title sub-sub">6.1 租户隔离模型</h3>
+<p>豆包工作采用多租户架构，多个企业客户共享同一套应用和基础设施，同时确保各租户之间的数据和行为有效隔离：</p>
+<ul>
+<li>逻辑隔离：不同租户的数据在存储和访问层面实现逻辑隔离，确保数据访问严格限定在租户范围内；</li>
+<li>租户上下文管理：每个用户请求均绑定其租户身份上下文，确保所有操作受租户范围限制；</li>
+<li>权限模型：基于租户的权限分配机制，确保跨租户访问受到严格限制，采用默认拒绝（Deny By Default）策略；</li>
+<li>加密存储：租户数据静态加密存储，支持一租一密，不同租户使用的主密钥相互隔离；</li>
+<li>安全测试：对每个需求进行渗透测试，验证租户隔离的安全性。
+对于与飞书等企业系统连接的数据，豆包工作遵循相应的用户身份和内容访问权限。用户只能通过豆包工作访问其本身具有访问权限的数据，AI 能力本身不会扩大用户原有的数据访问权限。系统在处理用户请求时按照用户身份、组织关系和权限进行访问控制，避免模型因为用户提出请求而绕过既有的数据权限边界。</li>
+</ul>
+<h3 id="sec-13" class="sub-title sub-sub">6.2 身份认证与访问控制</h3>
+<p>6.2.1 认证机制</p>
+<ul>
+<li>账号登录：用户可通过豆包账号和飞书账号使用豆包工作服务，依托成熟的身份认证体系，支持多因素验证保障账号安全；</li>
+<li>多因素认证（MFA）：支持密码加动态验证码、Passkey（FIDO）等多因素验证，未识别设备登录将触发额外验证；</li>
+<li>OAuth 2.0 授权：第三方应用接入采用 OAuth 2.0 协议，支持授权码模式、PKCE 模式和设备码模式，防止令牌泄露、重定向攻击和跨站请求伪造；</li>
+<li>
+<p>账号隔离：员工个人账号与租户员工账号严格隔离，个人账号无法访问任何企业数据。
+6.2.2 访问控制</p>
+</li>
+<li>
+<p>端侧准入：基于 IP 与设备因子实施条件访问，通过策略中心统一下发设备管控策略，仅授信设备可登录使用。</p>
+</li>
+<li>资源管控：继承飞书统一密级与权限体系，支持云文档、表格、演示等资源的密级权限管控；叠加数字水印、DLP 数据防泄漏与外发管控。</li>
+<li>运行时管控：Agent 支持本地沙箱隔离执行与命令执行管控，高危操作可配置二次确认，沙箱操作与网络外发全程留痕。</li>
+<li>审计追溯：全链路行为审计，覆盖用户操作、AI 调用与沙箱执行日志，确保所有访问行为可追溯、可审计。</li>
+</ul>
+<h3 id="sec-14" class="sub-title sub-sub">6.3 Agent 与工作任务安全</h3>
+<p>豆包企业围绕 Agent 执行工作任务的全过程建立安全控制。任务可在本地电脑、云电脑上运行；针对 Agent 执行能力，我们构建了以下安全防护机制：
+6.3.1 权限与授权控制</p>
+<ul>
+<li>用户授权与工具权限：管理员可按工具及其关键参数配置允许、阻止或询问，覆盖命令执行、沙箱权限和文件路径等场景。</li>
+<li>最小权限原则：企业可按最小权限原则配置 Agent 可调用的工具及参数范围。对于删除命令、系统关键目录写入、以及 SSH 或 Shell 配置修改等高风险操作，可按规则直接阻止或转为用户确认。</li>
+<li>高危操作拦截：对于文件删除、对外分享、数据上传、系统配置修改等高危操作，Agent 会暂停并请求用户确认，经用户审批后方可执行。</li>
+<li>
+<p>企业资源访问：Agent 访问企业资源时，根据企业策略执行阻止、身份验证、审批或用户确认；未满足相应条件时不继续访问。
+6.3.2 运行环境隔离</p>
+</li>
+<li>
+<p>沙箱执行环境：Agent 默认在隔离的沙箱环境中运行，用户可根据任务需要自行配置开放给 Agent 操作的目录；</p>
+</li>
+<li>
+<p>会话隔离：每个 Agent 任务运行在独立的会话中，任务间资源和数据隔离，任务结束后会话环境在有限期限内销毁。
+6.3.3 内容、网络与本地操作防护</p>
+</li>
+<li>
+<p>输入输出管控：企业管理员可对 Agent 的文本输入和输出配置内容匹配规则，并选择允许、记录或阻断。</p>
+</li>
+<li>网络外发控制：对于已接入管控的网络访问链路，企业管理员可按域名或 IP 配置出站连接策略，并记录策略命中结果。</li>
+<li>URL 安全检测：阻断 Agent 访问高危链接（钓鱼、欺诈、不合规）以及企业自定义的 URL 黑名单。</li>
+<li>企业策略继承：工作任务调用工具、访问企业资源、生成文本或连接外部网络时，继承企业配置的 Tool Call、访问控制、内容安全和网络外发策略。</li>
+<li>本地操作与实时干预：确需操作用户主桌面时，客户端展示授权提示和持续可见的控制状态。用户可拒绝授权，通过键鼠介入停止控制。</li>
+<li>操作留痕与审计：Agent 访问平台企业资源时，相关调用以实际授权用户身份记录；策略日志和行为审计可记录触发人、访问对象、命中策略及处置结果，供企业管理员查询和追踪。</li>
+<li>风险行为识别：行为审计可识别高频读取、文件外发、对外分享和删除等风险行为，为后续调查和处置提供依据。</li>
+</ul>
+<h2 id="sec-15" class="sec-title">7. 数据安全与隐私保护</h2>
+<p>豆包工作将企业客户在使用服务过程中提供或产生的数据分为以下类型，仅根据企业实际启用的功能处理提供相应服务所需要的数据：</p>
+<ul>
+<li>账号及组织信息：包括用户身份、组织关系、账号信息、权限配置以及与账号安全相关的信息；</li>
+<li>企业用户输入数据：包括用户向豆包工作输入的文字、图片、音频、文件、指令以及其他由客户主动提供的数据；</li>
+<li>AI 生成数据：包括豆包工作根据用户请求生成的文字、图片、文件或其他输出内容；</li>
+<li>企业内容数据：根据企业实际启用的功能，包括企业上传或授权访问的文件、文档、知识资料及其他企业内容；</li>
+<li>使用及安全日志：为保障服务稳定运行、账号安全、排查故障及应对安全风险，处理必要的设备 ID、操作及服务日志信息。
+企业客户对其上传、提供以及通过豆包工作处理的企业数据继续享有相应权利，豆包工作不会仅因为提供人工智能服务而取得客户企业数据的所有权。
+豆包工作对数据具有完整的生命周期管理，从数据的创建、存储、传输、使用到销毁都有明确的流程和技术保障。</li>
+</ul>
+<h3 id="sec-16" class="sub-title sub-sub">7.1 数据传输安全</h3>
+<ul>
+<li>全链路加密：客户端与服务端、服务端与模型服务间的所有数据均采用 TLS 协议进行传输加密，实时音视频通信采用 DTLS/TLS 加密，保障数据在传输过程中不被窃取或篡改；</li>
+<li>应用层会话加密：我们建立了应用层会话数据加密机制，对核心消息链路的会话数据实施端到端加密保护，保证会话数据只能在正确身份的安全环境内被解密，极大地保护了用户数据在传输过程中的安全性和隐私性；</li>
+<li>内网 mTLS：服务内部组件间通信支持 mTLS 双向认证，跨 VPC 通信使用 Private Link，确保内部链路安全；</li>
+<li>签名验证：通过签名验证检查数据请求的合法性，通过用户身份和权限校验限制非授权数据访问。</li>
+</ul>
+<h3 id="sec-17" class="sub-title sub-sub">7.2 数据存储安全</h3>
+<ul>
+<li>信封加密：采用信封加密机制，使用数据加密密钥（DEK）加密实际数据，使用密钥加密密钥（KEK）加密 DEK，密钥由密钥管理系统（KMS）统一管理；</li>
+<li>密钥管理：KMS 系统负责密钥的创建、存储、分发、使用、更新、删除等全生命周期管理，根密钥使用硬件级安全能力妥善保存；</li>
+<li>租户密钥隔离：不同租户使用的主密钥不同且相互隔离；</li>
+<li>客户自带密钥（BYOK）：支持客户将自有密钥材料导入密钥管理服务，用于数据加密，客户对密钥拥有所有权和控制权，可自主进行密钥轮换与吊销；</li>
+<li>国密算法支持：支持 AES-256、SM4 等加密算法，满足不同合规要求；</li>
+<li>在线存储加密：我们对 KV 存储、关系型数据库、消息队列、搜索引擎等多种在线存储建立了透明加密机制，保护用户数据在存储环节的安全性和隐私性；</li>
+<li>日志数据安全：对 Trace 等日志数据实施加密存储，对服务端和客户端日志中的敏感数据持续推进加密与脱敏治理，消除日志环节的数据泄露风险；</li>
+<li>离线数据脱敏：对离线数仓中的会话数据实施假名化和脱敏处理，确保数据分析场景下的用户隐私安全；</li>
+<li>数据存储位置：对于目前在中国大陆提供的豆包工作服务，相关数据按照适用法律法规及服务部署安排存储在中国大陆境内。我们仅在实现相关处理目的所必要的期限内保留个人信息和企业数据，并根据数据类型、客户配置、服务需要、合同约定以及适用法律要求确定具体保留期限。</li>
+</ul>
+<h3 id="sec-18" class="sub-title sub-sub">7.3 数据使用安全</h3>
+<ul>
+<li>严格权限隔离：用户数据的访问进行严格权限隔离，用户之间在没有授权的情况下无法互相访问数据，数据访问必须通过数据所有者显式授权；</li>
+<li>运维权限收敛：研发无法直接通过日志等查看用户数据，排障场景仅用户、租户授权后可访问线上日志，员工所有操作均被严格限制和审计；</li>
+<li>可信数据访问代理：针对沙箱外部服务（如 KMS），只能通过安全代理访问，叠加严格权限检查和访问请求检查，防止数据被发送到外部；</li>
+<li>智能脱敏：对个人身份信息、商业秘密等敏感数据进行离线自动识别和脱敏处理，覆盖手机号、身份证号、银行卡号、内部文档片段等场景；</li>
+<li>数字水印：支持水印功能，对敏感文档和界面添加用户标识水印，起到泄密溯源和威慑作用；</li>
+<li>敏感数据访问授权：对敏感数据的解密访问实施用户主动授权机制，确保每次明文数据访问都经过显式审批，极大地防止了内部人员越权访问用户数据；</li>
+<li>服务接口鉴权：对服务间接口实施严格鉴权，对外部服务调用敏感接口实施审批管控，确保数据仅在授权范围内流转；</li>
+<li>测试环境管控：接口测试平台仅允许使用测试账号，禁止测试环境直接访问线上敏感数据，从流程上杜绝测试环节的数据泄露风险。</li>
+</ul>
+<h3 id="sec-19" class="sub-title sub-sub">7.4 数据销毁</h3>
+<ul>
+<li>个人账号可通过客户端进行账号注销或提出个人信息删除需求，接收到申请后对相关数据进行删除或匿名化处理；</li>
+<li>企业终止合作时，根据法律法规要求对账户相关数据以删除、匿名化等方式进行处理；</li>
+<li>AI 推理过程中的临时数据（包括代码片段、上下文信息、界面内容等）仅在处理所需的短时间内保留，处理完成后在有限期限内从内存与临时存储中删除，不长期留存；</li>
+<li>上下文缓存数据支持配置过期时间（TTL），到期自动销毁，用户也可手动删除；</li>
+<li>数据删除及匿名化技术手段符合行业通行标准及法律法规要求，原则上不可逆。
+此外，我们尊重用户根据适用个人信息保护法律享有的权利，用户可以依法请求查阅、复制、更正、补充、删除个人信息，撤回相关授权，注销账号，或对个人信息处理提出咨询或投诉。对于豆包工作用户，由于相关数据可能受到所在企业组织的统一管理，部分请求可能需要首先通过企业管理员处理。</li>
+</ul>
+<h3 id="sec-20" class="sub-title sub-sub">7.5 数据安全检测</h3>
+<p>线上环境所有服务器的登录行为、操作行为、安全基线文件变更、访问权限变更和数据访问行为都会被记录。安全团队通过建立用户行为画像和异常行为模型，实现异常行为的识别、分析和关联，自动化实时检测各种异常数据访问行为，如非法访问、恶意数据爬取、登录异常、权限升级等，并进行告警或阻断。
+我们对敏感数据访问、解密操作、SQL 执行等关键操作实施全面审计，通过安全审计看板实现持续监控和异常发现。同时，在软件开发流程中自动检测代码变更中的增量数据安全风险并推动修复，从源头防范新增数据安全问题上线。</p>
+<h3 id="sec-21" class="sub-title sub-sub">7.6 数据生命周期管理</h3>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>数据类型</th>
+<th>用途</th>
+<th>存储位置</th>
+<th>保留策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>企业文档数据</td>
+<td>文档存储、协作与 AI 处理</td>
+<td>企业租户专属存储，加密落盘</td>
+<td>租户自行管理生命周期</td>
+</tr>
+<tr>
+<td>对话与 Prompt</td>
+<td>当次 AI 交互与结果生成</td>
+<td>推理链路临时内存，会话历史可选本地存储</td>
+<td>服务端在有限期限内删除；本地按配置自动清理</td>
+</tr>
+<tr>
+<td>Agent 操作数据</td>
+<td>任务理解与操作执行</td>
+<td>Agent 执行沙箱临时存储</td>
+<td>任务完成后在有限期限内自动删除，不持久化留存</td>
+</tr>
+<tr>
+<td>工作任务数据</td>
+<td>任务执行与结果交付</td>
+<td>任务沙箱临时环境</td>
+<td>任务结束后临时数据清理，结果按企业配置保留</td>
+</tr>
+<tr>
+<td>企业配置</td>
+<td>成员管理、权限策略、Agent 配置</td>
+<td>企业租户专属存储</td>
+<td>订阅有效期间保留，支持导出和删除</td>
+</tr>
+<tr>
+<td>审计日志</td>
+<td>安全审计、合规追踪、问题排查</td>
+<td>企业租户专属日志存储</td>
+<td>按法规要求保留，支持 OpenAPI 拉取和导出</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec-22" class="sec-title">8. AI 模型安全</h2>
+<h3 id="sec-23" class="sub-title sub-sub">8.1 模型安全治理</h3>
+<p>豆包工作使用的豆包大模型在训练和运营全流程中遵循严格的安全治理要求：</p>
+<ul>
+<li>训练数据合规：基于国家标准《GB/T 45652 生成式人工智能预训练和优化训练数据安全规范》对训练数据来源进行审核，涉及个人身份或敏感属性的内容默认脱敏与去标识化；</li>
+<li>安全对齐：通过监督微调（SFT）和人类反馈强化学习（RLHF）优化模型指令跟随与安全对齐能力，对诱导生成恶意代码、虚假信息的指令触发拒绝生成机制；</li>
+<li>红队评测：蓝军攻击团队与审核标注团队协同，依据国家标准《网络安全技术 生成式人工智能服务安全基本要求》定制多套题库验证模型安全性，问题即时回灌训练与策略；</li>
+<li>模型巡检：定期对模型进行安全巡检，保障模型安全稳定运行。
+第三方模型说明：豆包工作默认使用自主研发的豆包大模型提供 AI 服务。除非企业客户主动启用或明确选择第三方模型能力，我们不会将企业客户的输入数据发送给第三方模型提供商。对于受委托处理数据的服务提供方，我们通过合同及安全管理措施明确其数据处理目的、范围、安全义务和保密要求。</li>
+</ul>
+<h3 id="sec-24" class="sub-title sub-sub">8.2 内容安全防护</h3>
+<p>豆包工作构建了全模态内容审核体系，对用户输入和 AI 输出实现双向闭环审核：</p>
+<ul>
+<li>输入审核：实时拦截恶意提问、违规指令、敏感诉求、提示词注入等风险输入，避免模型响应不当触发合规问题；</li>
+<li>输出审核：对模型生成的文本、创作内容、数据分析结论等进行后置校验，修正输出偏差、过滤风险内容；</li>
+<li>全模态覆盖：支持文本、图片、音视频等多模态内容的安全检测；</li>
+<li>动态迭代：审核模型依托持续学习机制，实时适配新型风险话术和规避手段，保持审核准确率；</li>
+<li>审核日志：记录审核日志（内容原文、审核结果、处置动作、时间戳等），支持风险内容溯源和问题复盘。</li>
+</ul>
+<h3 id="sec-25" class="sub-title sub-sub">8.3 大模型攻击防护</h3>
+<p>针对 OWASP LLM Top 10 等大模型安全风险，豆包工作提供多层次攻击防护能力：</p>
+<ul>
+<li>提示词注入防护：通过计算提示词困惑度识别对抗性文本，结合字符级、词级扰动技术消除恶意语义，集成密码学解码、多语言翻译还原功能，有效防御模板填充、代码注入、遗传算法生成等主流攻击手段；</li>
+<li>算力消耗防护：评估提示词对模型的算力消耗程度，以不同档位提供防护策略，防止恶意请求导致算力资源被剧烈消耗；</li>
+<li>模型滥用防护：通过梯度、Logit 分析技术监测模型异常响应倾向，防止模型被用于生成有害内容；</li>
+<li>敏感信息防护：建立敏感信息识别与过滤规则，覆盖个人隐私、商业秘密、合规禁忌三类核心场景，输入阶段拦截含敏感信息的提示，输出阶段通过实体脱敏、语义改写消除泄露风险；</li>
+<li>间接提示词注入防护：针对 RAG 检索内容、第三方工具返回结果等外部数据源，进行注入检测和过滤，防止恶意内容通过外部数据间接攻击 Agent。</li>
+</ul>
+<h3 id="sec-26" class="sub-title sub-sub">8.4 MCP 与工具调用安全</h3>
+<p>当 Agent 通过 MCP（Model Context Protocol）或 Function Calling 调用外部工具时，豆包工作提供全生命周期安全保障：</p>
+<ul>
+<li>认证鉴权：支持 OAuth 和 API Key 的方式授权，凭据加密存储，确保访问凭据安全可控。</li>
+<li>运行时防护：集成 Agent 运行时安全防护，覆盖认证鉴权、防御提示词注入、敏感操作需用户确认等，保护用户数据与 Agent 行为安全。</li>
+</ul>
+<h2 id="sec-27" class="sec-title">9. 客户端安全</h2>
+<h3 id="sec-28" class="sub-title sub-sub">9.1 客户端运行环境安全</h3>
+<p>豆包工作客户端对运行环境进行严格检测，包括 root 检测、越狱检测、调试检测、注入检测等，保证客户端运行在可信任环境中，防止程序被破解或被恶意软件利用。</p>
+<h3 id="sec-29" class="sub-title sub-sub">9.2 客户端数据安全</h3>
+<ul>
+<li>采用操作系统自带安全机制进行 APP 之间的权限隔离；</li>
+<li>客户端本地信息均加密存储，集成自研数据安全方案，提供系统级加密能力以及数据与设备唯一绑定功能，即使攻击者窃取加密数据也无法在其他设备解密使用；</li>
+<li>客户端与服务器之间的全链路通信采用 HTTPS/WSS 加密；</li>
+<li>支持移动端文件加密、截屏录屏保护等功能。</li>
+</ul>
+<h3 id="sec-30" class="sub-title sub-sub">9.3 客户端安全漏洞防护</h3>
+<p>我们设有专职安全漏洞挖掘团队，对 Android、iOS、Windows、macOS 等客户端进行安全评估和漏洞挖掘，同时对使用的第三方组件（库、SDK）进行漏洞检测。尽可能发现应用程序存在的漏洞，保证客户端的安全。定期邀请外部专业第三方安全公司进行安全渗透测试并及时跟进问题修复。此外，我们通过漏洞赏金（Bug Bounty）计划，鼓励外部安全研究人员和白帽社区提交客户端安全漏洞，并对有效漏洞报告给予奖励。</p>
+<h3 id="sec-31" class="sub-title sub-sub">9.4 产品安全特性</h3>
+<p>除上述安全机制外，豆包工作在产品层面还提供以下安全特性，帮助企业管理员进行安全管控：</p>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>能力维度</th>
+<th>具体功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>账号安全</td>
+<td>双因素验证、SSO 认证、异常登录检测、暴力登录防御</td>
+</tr>
+<tr>
+<td>访问安全</td>
+<td>条件访问控制，限制仅在可信环境下登录；限制切换租户，禁止在企业可信环境登录无关租户</td>
+</tr>
+<tr>
+<td>数据安全</td>
+<td>密级标签、文件操作权限、自研 DLP、移动端文件加密、截屏录屏保护、自定义水印</td>
+</tr>
+<tr>
+<td>审计日志</td>
+<td>操作日志记录，支持泄密溯源</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec-32" class="sec-title">10. 网络安全</h2>
+<h3 id="sec-33" class="sub-title sub-sub">10.1 网络访问控制</h3>
+<p>我们采用访问控制列表（ACL）进行网络隔离，内部划分访客网、办公网、开发测试网、生产网等不同网络区域。员工在公司网络边界外须通过 VPN 连接访问内部资源。访问日志定期留存并进行审计，发现并追溯违规操作记录。
+员工访问内部资源需要进行身份验证，确认身份后默认仅有最小权限。新权限获取须经相关负责人员审批并记录，权限具有有效期，到期自动回收。员工对线上服务的操作需通过堡垒机进行，操作日志定期留存并审计。</p>
+<h3 id="sec-34" class="sub-title sub-sub">10.2 网络防火墙与 DDoS 防御</h3>
+<ul>
+<li>使用网络防火墙针对常见网络安全漏洞攻击进行拦截，仅授权安全工程师可统一配置防护规则；</li>
+<li>通过 CDN、动态加速提供网络接入访问，通过负载均衡访问后端服务；</li>
+<li>部署业界领先的防 DDoS 服务，有效防御流量型、连接型攻击；</li>
+<li>Web 应用流量经过 WAF（Web 应用防火墙）进行攻击检测和验证，恶意请求实时阻断。</li>
+</ul>
+<h3 id="sec-35" class="sub-title sub-sub">10.3 网络传输加密</h3>
+<p>产品在内外网均采用 HTTPS、WSS 进行加密传输，保证传输过程安全，信息不会被中间人篡改或窃取。内部服务间通信也采用加密和双向认证机制，保障内部链路安全。</p>
+<h2 id="sec-36" class="sec-title">11. 服务器与基础设施安全</h2>
+<h3 id="sec-37" class="sub-title sub-sub">11.1 服务器访问控制</h3>
+<p>定期对服务器资产进行扫描，及时关闭非必要端口及服务，保障对外权限最小化。安全人员定期进行弱口令检测，督促提升密码复杂度。所有服务器访问必须通过堡垒机进行操作并审计，通过白名单控制业务服务访问来源。</p>
+<h3 id="sec-38" class="sub-title sub-sub">11.2 漏洞扫描与入侵检测</h3>
+<ul>
+<li>采用自动化漏洞扫描工具定期进行服务器漏洞检测，安全人员确认后第一时间通告修复，运维人员定期进行系统补丁更新；</li>
+<li>物理服务器全面部署 HIDS（主机入侵检测系统），实时监控文件基线变更、异常进程、主动异常外连、木马后门等异常行为；</li>
+<li>客户端流量经过 WAF 进行攻击检测和验证；</li>
+<li>部署 NTA（网络流量分析）系统，通过全流量检测发现高级入侵攻击行为。</li>
+</ul>
+<h3 id="sec-39" class="sub-title sub-sub">11.3 容器与云原生安全</h3>
+<ul>
+<li>容器沙箱隔离：采用基于安全虚拟化的容器沙箱技术（vefass，基于 Kata Containers），增强容器隔离性，增加容器逃逸难度；</li>
+<li>用户网络隔离：不同用户的容器实例之间采用网络隔离，不能直接通信。</li>
+</ul>
+<h3 id="sec-40" class="sub-title sub-sub">11.4 异常检测</h3>
+<p>安全团队基于 AI 能力对服务器产生的主机日志和 HIDS 采集数据进行多维度安全分析，建立异常检测模型，及时发现风险操作、异常进程、恶意网络连接等异常行为并响应。安全团队密切跟踪安全态势和最新攻击手法，不断迭代安全算法模型。</p>
+<h2 id="sec-41" class="sec-title">12. 物理安全</h2>
+<p>我们采用安全可靠的数据中心基础设施为客户提供稳定的服务，制定了数据中心安全管理制度，明确规定机房访问管理、机房环境安全等要求。</p>
+<h3 id="sec-42" class="sub-title sub-sub">12.1 数据中心物理防护</h3>
+<ul>
+<li>数据中心由专业人员进行日常维护，设有 7×24 小时监控；</li>
+<li>数据中心和服务器机房的进入均经过严格审核；</li>
+<li>托管服务商提供电源、暖通空调、火灾探测、灭火等服务，确保合适的温度、湿度和电源保障；</li>
+<li>托管服务商定期提供运营报告，包括环境运营数据、指标、维护汇总和数据中心事件。</li>
+</ul>
+<h3 id="sec-43" class="sub-title sub-sub">12.2 数据中心巡检与硬件管理</h3>
+<ul>
+<li>定期进行数据中心巡检，对托管服务提供商进行审查，监控安全性和运营标准；</li>
+<li>巡检覆盖基础建设环境管理、人员访问和权限管理及资产安全管理等，出具巡检报告并督促异常处理；</li>
+<li>存储介质退役或处置前，通过密码学粉碎（Cryptographic Erasure）销毁加密密钥使数据不可解密，遵循国家相关标准和行业最佳实践进行规范处置。</li>
+</ul>
+<h2 id="sec-44" class="sec-title">13. 应用安全与安全开发生命周期</h2>
+<h3 id="sec-45" class="sub-title sub-sub">13.1 安全开发流程（SDLC）</h3>
+<p>在产品迭代的整个生命周期中融入安全能力控制，包括产品需求、技术方案设计、研发、测试上线。
+安全漏洞源头控制安全隐患，建立了覆盖全生命周期的安全开发流程：</p>
+<ul>
+<li>需求评审：产品经理对需求进行描述，安全团队补充安全要求并和产品经理达成一致；</li>
+<li>技术评审：研发在技术文档中体现功能架构设计，安全团队参与评估风险，并给出安全解决方案；</li>
+<li>代码安全：研发合码时白盒代码安全扫描工具自动扫描，发现高危安全问题拦截上线，例如 RCE 漏洞、SQL 注入漏洞；</li>
+<li>镜像安全：CI/CD 流程触发镜像构建时，镜像安全扫描工具检查高危组件漏洞、恶意代码、硬编码等；</li>
+<li>安全测试：黑盒自动化工具进行安全用例自动化安全验证，安全团队进行业务逻辑类漏洞人工测试；</li>
+<li>上线管控：新增接口上线前进行安全测试，上线后持续定期测试和安全梳理，确保高危问题收敛。</li>
+</ul>
+<h3 id="sec-46" class="sub-title sub-sub">13.2 供应链安全</h3>
+<ul>
+<li>对第三方服务提供商和合作伙伴进行评估和尽职调查，确保符合安全与合规要求；</li>
+<li>合同中包含信息安全与隐私保护条款，必要时进行审计；</li>
+<li>第三方组件引用优先稳定版本或官网推荐版本；</li>
+<li>已使用组件出现安全风险时立即应急响应，采用官方推荐安全版本或打补丁；</li>
+<li>Agent 调用的 Skills 会进行代码安全、提示词注入检测、恶意行为检测等安全扫描。</li>
+</ul>
+<h3 id="sec-47" class="sub-title sub-sub">13.3 漏洞管理</h3>
+<p>豆包工作通过多种手段监控内外部安全漏洞与威胁情报，及时进行漏洞修复，综合提升安全水位：</p>
+<ul>
+<li>风险挖掘：在 SDLC 流程中，安全团队深度参与产品迭代过程，进行安全风险挖掘；</li>
+<li>安全巡检：通过自动化能力对主机、服务进行定期的安全巡检，自动化识别安全风险；</li>
+<li>安全情报：通过 SRC（漏洞奖励计划）和白帽子保持密切合作，不定期邀请外部公司进行渗透测试，补充安全视角；</li>
+<li>漏洞管理：制定完善的漏洞生命周期管理策略，基于漏洞级别制定修复时限，发现重要漏洞时第一时间组织进行漏洞修复，并进行举一反三识别类似风险。</li>
+</ul>
+<h2 id="sec-48" class="sec-title">14. 业务连续性与灾难恢复</h2>
+<h3 id="sec-49" class="sub-title sub-sub">14.1 备份与灾难恢复</h3>
+<ul>
+<li>业务数据库均有定期快照和备份，数据三地五备份存储；</li>
+<li>全量数据备份每周执行一次，增量备份实时自动进行；</li>
+<li>部署备份执行情况监控机制，备份失败自动告警；</li>
+<li>生产环境数据库部署一主多从机制，数据库部署在不同地点的数据中心；</li>
+<li>不定期抽取备份数据进行恢复性测试，验证备份数据可恢复性。</li>
+</ul>
+<h3 id="sec-50" class="sub-title sub-sub">14.2 业务连续性保障</h3>
+<ul>
+<li>业务系统接入层采用高可用方式接入，后端采用多实例接入保证服务可靠性；</li>
+<li>对流量和故障做细致监控，流量突发或故障时采用降级运行方式保障业务可用性；</li>
+<li>定期执行业务影响分析和风险评估，识别重要业务流程和威胁，定义最大可容忍中断时间、恢复时间目标和最小服务水平等指标。</li>
+</ul>
+<h3 id="sec-51" class="sub-title sub-sub">14.3 应急演练</h3>
+<ul>
+<li>建立了常态化故障演练机制，在受控环境中主动注入服务宕机、网络中断、依赖超时等故障场景，验证系统容灾能力与应急预案的有效性。</li>
+<li>演练遵循“预案准备→故障注入与应急处置→复盘改进”的闭环流程，严格控制影响范围，采用灰度方式逐步扩大演练规模，发现异常立即中止并回滚。</li>
+</ul>
+<h2 id="sec-52" class="sec-title">15. 变更管理</h2>
+<h3 id="sec-53" class="sub-title sub-sub">15.1 程序变更</h3>
+<p>我们制定了完善的程序变更管理规定，明确变更方案制定、变更审批及变更实施等流程。对线上服务稳定性、可用性、安全性造成已知或潜在影响的操作均属于线上变更范围。风险操作须提交操作单并经审批后方可执行。各产品部署独立的开发、测试及生产环境，变更遵守灰度发布上线，经小流量验证后才可正式发布。</p>
+<h3 id="sec-54" class="sub-title sub-sub">15.2 源代码控制</h3>
+<p>研发人员仅可访问和管理其所属团队对应的代码仓库。代码仓库设置负责人，跨团队访问须经部门主管和仓库负责人审批。长期未使用的冗余权限将回收。</p>
+<h3 id="sec-55" class="sub-title sub-sub">15.3 变更监控</h3>
+<p>定期执行内部审计检查内部控制体系运行情况，涵盖变更管理相关控制的执行有效性检查。变更管理过程中存在不兼容职责的分离，包括变更开发、测试、批准、发布及监控。</p>
+<h2 id="sec-56" class="sec-title">16. 安全事件响应</h2>
+<p>豆包工作拥有完善的事件管理流程，执行 7x24 应急响应策略：</p>
+<ul>
+<li>安全事件发生时，安全团队根据安全应急预案迅速对事件做出等级划分并启动应急响应流程，阻止安全事件扩大；</li>
+<li>基于业务场景制定不同类别安全事件的负责团队和应急响应流程，并进行定期演练；</li>
+<li>依托云平台基础设施的安全监测与溯源能力，结合日志审计、威胁情报等手段，及时感知和追溯数据可疑泄漏点；</li>
+<li>安全事件处理完成后进行复盘，包括事件原因、处理过程及结果、主要负责人及后续跟进措施，保障事件闭环；</li>
+<li>当安全事件对用户或客户造成影响时，按照事件处理流程及时通知用户、客户或其他相关方，并根据法律法规要求向监管机构报告。</li>
+</ul>
+<h2 id="sec-57" class="sec-title">17. 安全责任共担模型</h2>
+<p>豆包工作采用安全责任共担模型。豆包工作负责云端平台、服务端及客户端产品的安全建设与运营；客户负责自身账号与成员管理、终端设备（PC、移动端）安全、企业网络、数据授权策略、自行配置的模型与工具，以及内部 AI 使用规范的管理。</p>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>安全域</th>
+<th>豆包工作责任</th>
+<th>客户责任</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础设施安全</td>
+<td>维护云端服务、集群、网络、监控、容量、漏洞修复和基础安全配置</td>
+<td>在专属部署场景下提供网络、账号、资源等基础设施前置条件</td>
+</tr>
+<tr>
+<td>身份与账号</td>
+<td>提供企业成员管理、SSO、MFA、授权、管理控制台等能力</td>
+<td>妥善保管账号，管理成员生命周期，及时回收离职/转岗员工权限，避免共用账号，配置身份与登录策略</td>
+</tr>
+<tr>
+<td>终端安全</td>
+<td>提供安装包完整性校验、传输加密、本地数据加密、截屏保护等客户端安全能力</td>
+<td>管理 PC 端和移动端设备安全，包括操作系统补丁、防病毒、设备管控（MDM）、屏幕保护、丢失设备处置等</td>
+</tr>
+<tr>
+<td>企业网络</td>
+<td>提供 TLS 加密传输、WAF、DDoS 防护等网络安全能力</td>
+<td>管理企业网络出入口、防火墙、代理配置、终端 DLP/EDR 等网络安全措施</td>
+</tr>
+<tr>
+<td>Agent 安全</td>
+<td>提供 Agent 沙箱、权限控制、操作审批、高危拦截、审计日志等能力</td>
+<td>配置 Agent 操作范围和黑白名单，制定企业内部 Agent 使用规范，审核 Agent 行为</td>
+</tr>
+<tr>
+<td>数据安全</td>
+<td>提供传输加密、存储加密、租户隔离、脱敏、密钥管理等能力</td>
+<td>管理数据访问权限，配置密级标签和数据护栏，管理上传的企业内容与知识，定期审查数据授权</td>
+</tr>
+<tr>
+<td>AI 模型安全</td>
+<td>对内置模型进行安全对齐、内容审核、攻击防护，保障模型安全合规</td>
+<td>对自行启用或配置的第三方模型、自定义模型平台的数据处理规则和安全责任进行评估与管理</td>
+</tr>
+<tr>
+<td>工具与集成</td>
+<td>提供 MCP/Skills 准入、工具权限管控、OAuth 授权等安全能力</td>
+<td>审核允许接入的 MCP Server、Skills 和外部工具，配置工具权限</td>
+</tr>
+<tr>
+<td>审计与合规</td>
+<td>提供审计日志、操作记录、日志导出能力，配合安全事件响应</td>
+<td>定期审查使用日志、管理员操作和异常行为，保存满足监管要求的审计证据</td>
+</tr>
+</tbody>
+</table></div>
+<p>企业人工智能的安全不仅依赖于平台的技术能力，也需要企业内部建立适当的 AI 治理制度。我们建议企业客户结合自身业务特点：</p>
+<ul>
+<li>根据数据敏感程度制定 AI 使用规则；</li>
+<li>明确员工不得向 AI 服务输入的数据类型；</li>
+<li>对商业秘密、个人敏感信息等实施适当管理；</li>
+<li>根据员工职责配置 AI 功能和数据访问权限；</li>
+<li>定期审查企业 AI 使用情况；</li>
+<li>对员工开展 AI、隐私和信息安全培训；</li>
+<li>对 AI 生成的重要内容进行适当的人工审核。</li>
+</ul>
+<h2 id="sec-58" class="sec-title">18. 总结</h2>
+<p>豆包工作作为新一代 AI 办公 Agent 平台，始终将安全作为产品的基石。我们从 Agent 安全架构、数据全生命周期保护、AI 模型安全、基础设施安全等多个维度构建了纵深防御体系，并通过权威合规认证验证安全能力。
+豆包工作支持客户长期的业务发展需求和 IT 战略，愿意长期投入，在充分理解客户数据安全和隐私保护诉求的基础上，持续深化 AI 安全研究，不断完善 Agent 安全管控能力，通过多种安全合规解决方案向客户提供相关能力，助力客户应对开放和复杂化的网络环境带来的安全挑战，以及日趋严格的全球化数据合规和隐私保护要求。
+由于产品和技术持续发展，部分功能和安全措施可能随产品版本发生变化。具体功能、服务范围及双方权利义务以客户实际使用的产品版本及双方有效协议为准。如您对本白皮书内容有任何疑问或需要更多安全信息，请联系豆包工作安全团队。</p>
+<h2 id="sec-59" class="sec-title">19. 修订记录</h2>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>修订内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026 年 9 月 14 日</td>
+<td>首次发布</td>
+</tr>
+</tbody>
+</table></div>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-055.html"><span>← 上一课 · 第 105 / 115 课</span><strong>管理员设置截屏录屏保护</strong></a><a class="db-pager-card next" href="row-072.html"><span>下一课 · 第 107 / 115 课 →</span><strong>豆包工作隐私保护白皮书</strong></a></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

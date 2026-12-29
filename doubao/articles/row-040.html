@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>快速上手豆包 CLI · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-7">阶段 07 · 开发者生态与终端效率</a><span class="sep">/</span>
+          <span>快速上手豆包 CLI</span>
+        </div>
+        <h1>快速上手豆包 CLI</h1>
+        <p class="detail-sub">豆包 CLI 是一款命令行工具，既可以在电脑终端中直接使用，也可以由 Agent 调用，让你使用豆包的能力完成代码分析、文件处理和自动化任务等工作。 本文介绍如何手动在终端中安装豆包 CLI，或让 Agent 协助安装，并指导你完成登录、快速开始任务。 二、操作流程 在终端中使用 *说</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">官方文档</span>
+          <span class="pill pill-article">图文教程 · 约 1,171 字 · 3 张配图</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第四层 · 开发者与企业治理层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">7.1 豆包 CLI 终端 AI 助手</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 80 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (4)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">一、功能简介</a><a class="outline-link" href="#sec-2" style="padding-left:11px">二、操作流程</a><a class="outline-link" href="#sec-3" style="padding-left:22px">在终端中使用</a><a class="outline-link" href="#sec-4" style="padding-left:22px">在 Agent 中使用</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (5 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link" href="row-039.html"><span class="sib-badge">01</span><span>豆包 CLI - 终端 AI 助手与快速上手指南</span></a>
+<a class="db-sibling-link active" href="row-040.html"><span class="sib-badge">02</span><span>快速上手豆包 CLI</span></a>
+<a class="db-sibling-link" href="row-041.html"><span class="sib-badge">03</span><span>在终端中使用豆包 CLI</span></a>
+<a class="db-sibling-link" href="row-042.html"><span class="sib-badge">04</span><span>豆包 CLI 命令参考</span></a>
+<a class="db-sibling-link" href="row-043.html"><span class="sib-badge">05</span><span>豆包 CLI 功能更新日志</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第四层 · 开发者与企业治理层 · 阶段 07</strong> — 7.1 豆包 CLI 终端 AI 助手（Excel 第 40 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-21">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <h2 id="sec-1" class="sec-title">一、功能简介</h2>
+<p>豆包 CLI 是一款命令行工具，既可以在电脑终端中直接使用，也可以由 Agent 调用，让你使用豆包的能力完成代码分析、文件处理和自动化任务等工作。
+本文介绍如何手动在终端中安装豆包 CLI，或让 Agent 协助安装，并指导你完成登录、快速开始任务。</p>
+<h2 id="sec-2" class="sec-title">二、操作流程</h2>
+<h3 id="sec-3" class="sub-title sub-sub">在终端中使用</h3>
+<p>说明：本章节仅介绍终端中使用豆包 CLI 的基础操作，具体信息请参考<a href="row-041.html">在终端中使用豆包 CLI</a>。
+安装豆包 CLI</p>
+<ol>
+<li>根据电脑系统环境打开终端，然后执行安装命令。
+Windows 系统：同时按住 Win + R 键，在弹出的窗口中输入 powershell 或 cmd 后按 回车 键。
+macOS 系统：同时按住 Command + 空格 键，在打开的聚焦搜索中输入 终端 或 Terminal 后按 回车 键。
+Linux 系统：同时按住按 Ctrl + Alt + T 键，即可打开终端。</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">npm install -g '@bytedance/doubao-cli' --registry=https://registry.npmjs.org/
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<ol start="2">
+<li>安装完成后，在终端执行以下命令，验证是否安装成功。如果终端正常输出版本信息，则说明安装成功；如果提示命令不存在或报错，请重新安装后再试。</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">doubao --version
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>登录和退出豆包账号</p>
+<ol>
+<li>安装完成后，在终端执行以下命令。</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">doubao login 
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<ol start="2">
+<li>
+<p>使用豆包或飞书移动端扫描界面弹出的二维码，按照界面指引完成授权登录。
+注：如果二维码失效，在终端中执行登录命令，即可重新获取二维码。</p>
+</li>
+<li>
+<p>如需退出当前账号，可以在终端执行以下命令。</p>
+</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">doubao logout
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>开启你的第一个任务
+你可以在交互模式下使用自然语言对话，或通过非交互模式直接提交命令，开始第一个任务。</p>
+<ul>
+<li>交互模式：在终端中执行以下命令，在交互窗口的输入框中直接输入指令，例如“查看当前时间”。</li>
+</ul>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">doubao
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<figure class="kf-figure"><img alt="" src="../media/article-images/a4a9c3f9898a.jpg" loading="lazy" class="shot"></figure>
+<ul>
+<li>非交互模式：在终端中执行以下命令，并将 &lt;prompt&gt; 替换成你要交给豆包的真实指令，例如“统计本地文件夹数量”。</li>
+</ul>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">doubao -p &quot;&lt;prompt&gt;&quot;
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<figure class="kf-figure"><img alt="" src="../media/article-images/86872a46c7e5.jpg" loading="lazy" class="shot"></figure>
+<h3 id="sec-4" class="sub-title sub-sub">在 Agent 中使用</h3>
+<p>安装豆包 CLI</p>
+<ol>
+<li>将以下内容发送给你的 AI Agent 工具。</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-text">帮我安装豆包 CLI：https://www.doubao.com/work/docs/zh-cn/articles/247733152152-install-cli-agent.md
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<ol start="2">
+<li>
+<p>Agent 会自动返回安装结果。如果安装失败，可以让 Agent 重新安装。
+登录和退出豆包账号</p>
+</li>
+<li>
+<p>安装完成后，界面会弹出登录二维码。使用豆包或飞书移动端扫描二维码，然后按照界面指引完成授权登录。
+注：如果二维码失效，你可以直接给 Agent 发送 登录豆包账号，即可重新获取二维码。</p>
+</li>
+<li>
+<p>如需退出当前账号，可以直接给 Agent 发送 退出当前账号。
+开启你的第一个任务
+直接给 Agent 发送指令，即可让豆包为你执行任务。例如：</p>
+</li>
+</ol>
+<div class="copy-card"><pre class="code-block"><code class="language-text">使用豆包 CLI 帮我整理桌面的文件。
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<figure class="kf-figure"><img alt="" src="../media/article-images/808263658408.jpg" loading="lazy" class="shot"></figure>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-039.html"><span>← 上一课 · 第 79 / 115 课</span><strong>豆包 CLI - 终端 AI 助手与快速上手指南</strong></a><a class="db-pager-card next" href="row-041.html"><span>下一课 · 第 81 / 115 课 →</span><strong>在终端中使用豆包 CLI</strong></a></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

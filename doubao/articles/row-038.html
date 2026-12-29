@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doubao Dev CLI 安装与配置 · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-7">阶段 07 · 开发者生态与终端效率</a><span class="sep">/</span>
+          <span>Doubao Dev CLI 安装与配置</span>
+        </div>
+        <h1>Doubao Dev CLI 安装与配置</h1>
+        <p class="detail-sub">Doubao Dev CLI 用于创建、查询、拉取、调试、上传和提审豆包插件与定制工作台。安装 CLI 后，先完成登录，再新建项目或拉取已有项目。</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">开放平台文档</span>
+          <span class="pill pill-article">图文教程 · 约 3,675 字</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第四层 · 开发者与企业治理层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">7.2 豆包开放平台插件与技能开发</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 86 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (15)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">Doubao Dev CLI 安装与配置</a><a class="outline-link" href="#sec-2" style="padding-left:11px">环境要求</a><a class="outline-link" href="#sec-3" style="padding-left:11px">安装 CLI</a><a class="outline-link" href="#sec-4" style="padding-left:11px">登录</a><a class="outline-link" href="#sec-5" style="padding-left:11px">初始化项目</a><a class="outline-link" href="#sec-6" style="padding-left:22px">常见发布渠道说明</a><a class="outline-link" href="#sec-7" style="padding-left:22px">标准协议插件</a><a class="outline-link" href="#sec-8" style="padding-left:22px">豆包小程序插件</a><a class="outline-link" href="#sec-9" style="padding-left:22px">定制工作台</a><a class="outline-link" href="#sec-10" style="padding-left:11px">查询与首次拉取已有项目</a><a class="outline-link" href="#sec-11" style="padding-left:11px">项目目录结构与配置</a><a class="outline-link" href="#sec-12" style="padding-left:11px">常见问题</a><a class="outline-link" href="#sec-13" style="padding-left:22px">登录后仍提示未登录</a><a class="outline-link" href="#sec-14" style="padding-left:22px">App 前端依赖安装失败</a><a class="outline-link" href="#sec-15" style="padding-left:11px">下一步</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (3 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link" href="row-037.html"><span class="sib-badge">01</span><span>什么是技能</span></a>
+<a class="db-sibling-link" href="row-036.html"><span class="sib-badge">02</span><span>快速开始：用豆包开发插件</span></a>
+<a class="db-sibling-link active" href="row-038.html"><span class="sib-badge">03</span><span>Doubao Dev CLI 安装与配置</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第四层 · 开发者与企业治理层 · 阶段 07</strong> — 7.2 豆包开放平台插件与技能开发（Excel 第 38 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-22">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <div class="callout">
+<p>全部文档索引：https://open.doubao.com/llms.txt</p>
+</div>
+<h2 id="sec-1" class="sec-title">Doubao Dev CLI 安装与配置</h2>
+<p>Doubao Dev CLI 用于创建、查询、拉取、调试、上传和提审豆包插件与定制工作台。安装 CLI 后，先完成登录，再新建项目或拉取已有项目。</p>
+<h2 id="sec-2" class="sec-title">环境要求</h2>
+<p>使用 Node.js 22.13.0 或更高版本。创建豆包小程序插件时，如果希望 CLI 自动安装前端依赖，还需安装 <code>pnpm</code>。</p>
+<h2 id="sec-3" class="sec-title">安装 CLI</h2>
+<p>从公开 npm 安装最新稳定版本。安装完成后查看版本和可用命令。</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">npm install -g @doubao-dev/cli --registry=https://registry.npmjs.org
+
+## 确认安装成功
+dbx --version
+dbx --help
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>如果找不到命令，先重新打开终端，再检查 npm 的全局可执行文件目录是否在 <code>PATH</code> 中。</p>
+<p>如果版本与预期不符，检查终端调用的 <code>dbx</code> 是否来自本次安装。</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">command -v dbx
+npm list -g --depth=0
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>后续需要检查或升级 CLI 版本时，可运行：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">dbx update --check
+dbx update
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<h2 id="sec-4" class="sec-title">登录</h2>
+<p>按提示在浏览器完成授权，然后确认当前账号及账号类型（个人账号或企业账号）。</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">dbx auth login
+dbx auth status
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>在脚本或 AI 的非交互终端中，按下面的顺序完成设备授权。</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">dbx auth login --begin
+
+## 在浏览器完成授权后，将 DEVICE_CODE 替换为上一步显示的设备码，再执行下一行
+dbx auth login --complete DEVICE_CODE
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>需要切换账号或清除本地凭据时，运行 <code>dbx auth logout</code>。</p>
+<h2 id="sec-5" class="sec-title">初始化项目</h2>
+<p>在准备存放项目的目录运行初始化命令，交互终端可按提示输入项目名、选择工程形态以及是否初始化 Git：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">dbx init
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>项目名称由 1 至 64 个小写字母、数字、连字符或点号组成，首尾须为字母或数字，且不能包含 <code>--</code> 或 <code>..</code>。CLI 会使用项目名作为目录名，目标目录须不存在或为空。如需自动初始化 Git 仓库，可加 <code>--git</code>。</p>
+<p><strong>一套源码，多渠道上传</strong>：标准协议插件和定制工作台默认创建为<strong>个人工程</strong>（创建时无需指定 <code>--source</code>，也无需先登录）。开发完成后，同一个工程既可以直接 <code>dbx upload</code> 保存到个人账号试用（或通过 <code>dbx share</code> 分享副本给他人），也可以随时运行 <code>dbx upload --source enterprise</code> 上传到企业草稿，或运行 <code>dbx upload --source store</code> 上传到商店草稿（新建工作台不支持商店）。各渠道的平台工程 ID 会分别记录在 <code>project.json</code> 中，互不覆盖。</p>
+<div class="callout">
+<p>如果创建时就显式指定了 <code>--source store</code> 或 <code>--source enterprise</code>（或者使用 <code>--app</code> 创建豆包小程序插件、以及从企业/商店直接 <code>dbx pull</code> 拉取的工程），该工程会固定绑定到对应的单一发布渠道。</p>
+</div>
+<h3 id="sec-6" class="sub-title sub-sub">常见发布渠道说明</h3>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>发布渠道</th>
+<th><code>--source</code> 取值</th>
+<th>适用工程形态</th>
+<th>使用方式与特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>个人版</strong>（默认）</td>
+<td><code>personal</code></td>
+<td>标准协议插件、定制工作台</td>
+<td>保存即生效、免审核；可用 <code>dbx share</code> 生成分享链接供他人创建独立副本；支持 <code>dbx status</code> 和 <code>dbx pull</code> 双向同步（个人工作台支持 <code>dbx dev</code> 本地预览）</td>
+</tr>
+<tr>
+<td><strong>企业专属</strong></td>
+<td><code>enterprise</code></td>
+<td>标准协议插件、定制工作台</td>
+<td>需企业账号具备创建权限；支持 <code>dbx upload --source enterprise</code> 保存企业草稿、<code>dbx audit --source enterprise</code> 提审后在企业内分发（纯企业工程还支持 <code>dbx dev --plugin</code> 与 <code>dbx preview</code>）</td>
+</tr>
+<tr>
+<td><strong>商店发布</strong></td>
+<td><code>store</code></td>
+<td>标准协议插件、豆包小程序插件</td>
+<td>支持 <code>dbx upload --source store</code> 保存商店草稿、<code>dbx audit --source store</code> 提审后向所有豆包用户上架（纯商店工程还支持 <code>dbx dev --plugin</code> 与 <code>dbx preview</code>）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sec-7" class="sub-title sub-sub">标准协议插件</h3>
+<p>适合以 Skill、MCP Server、MCP Apps 或 CLI 连接器提供能力的插件。接入 MCP 时在项目根目录创建 <code>mcp.json</code>；编写业务 Skill 时放在 <code>skills/&lt;名称&gt;/SKILL.md</code>。</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">## 默认创建（可同时上传个人版、企业版或商店版）
+dbx init my-plugin
+cd my-plugin
+
+## 如希望工程固定只发往企业或商店，也可在创建时显式限定
+dbx init my-enterprise-plugin --source enterprise
+dbx init my-store-plugin --source store
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<h3 id="sec-8" class="sub-title sub-sub">豆包小程序插件</h3>
+<p>适合需要豆包原生卡片（Widget）和全屏页面（Full Page）的插件，仅支持商店发布（传 <code>--app</code> 时无需额外传 <code>--source</code>）。前端工程位于 <code>com.doubao/app/</code>，其中 <code>manifest.yaml</code> 描述 App 配置，<code>src/</code> 存放源码。</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">dbx init my-app --app
+cd my-app
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>如果打算稍后手动安装前端依赖，可在初始化时加 <code>--no-install-deps</code>。</p>
+<h3 id="sec-9" class="sub-title sub-sub">定制工作台</h3>
+<p>适合定制豆包工作的工作台界面，支持保存为个人版或上传至企业专属渠道（已有商店工作台沿用原渠道）。创建后编辑 <code>com.doubao/workbench/manifest.json</code> 配置界面与外观主题；需要接入 MCP 时在项目根目录创建 <code>mcp.json</code>，随包声明工作台专用业务 Skill 时放在 <code>skills/&lt;名称&gt;/SKILL.md</code>，也可通过 <code>com.doubao/workbench/preinstall-resources.json</code> 预装已有 Skill 或插件。</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">## 默认创建（可本地预览、保存个人版，也可上传到企业草稿）
+dbx init my-workbench --workbench
+cd my-workbench
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<div class="callout">
+<p><code>--app</code> 与 <code>--workbench</code> 互斥，也可以统一使用 <code>--type plugin|workbench|app</code> 指定工程形态。</p>
+</div>
+<h2 id="sec-10" class="sec-title">查询与首次拉取已有项目</h2>
+<p>如果希望在本地继续开发平台上已有的插件或工作台，可先查询工程 ID，再在空目录拉取源码并自动保留工程绑定：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">## 查询本人创建的插件或工作台（支持 --json）
+dbx list --source personal --type plugin
+dbx list --source enterprise --type workbench --json
+
+## 查询最近使用过的工作台（仅 personal 来源可直接用列表 ID 拉取）
+dbx workbench recent --json
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>拿到 <code>dbx list</code> 返回的工程 ID 后（同一个 <code>id</code> 也可用于 <code>dbx share --id</code> 生成分享链接），在空目录执行 <code>dbx pull</code>：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">## 拉取个人工程
+dbx pull --id &lt;id&gt; --source personal
+
+## 拉取商店或企业工程（默认拉取最新已发布版本，加 --draft 拉取最近创建版本含未发布草稿）
+dbx pull --id &lt;id&gt; --source enterprise
+dbx pull --id &lt;id&gt; --source store --type workbench --draft
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>拉取完成后，如需在本地补充 AI 编程助手开发指引，在项目根目录运行 <code>dbx skills</code>。</p>
+<h2 id="sec-11" class="sec-title">项目目录结构与配置</h2>
+<p>Doubao Dev CLI 通过项目根目录的 <code>project.json</code> 记录工程类型及各发布渠道的绑定 ID（打包上传时自动排除），通过 <code>plugin.json</code> 声明插件身份、展示信息与扩展配置。</p>
+<p>例如，一个默认创建的个人工作台同时保存了个人版和企业版后，<code>project.json</code> 结构如下：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-json">{
+  &quot;publicationType&quot;: &quot;PERSONAL&quot;,
+  &quot;resourceType&quot;: &quot;workbench&quot;,
+  &quot;resourceId&quot;: &quot;123456789&quot;,
+  &quot;bindings&quot;: {
+    &quot;enterprise&quot;: { &quot;abilityId&quot;: &quot;987654321&quot; }
+  }
+}
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>豆包小程序插件目录结构示例如下：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-text">my-app/
+├── project.json                  # 工程配置与各渠道绑定 ID，不上传
+├── plugin.json                   # 插件根清单
+├── AGENTS.md                     # 本地开发助手入口，不上传
+├── .agents/skills/               # 本地开发 Skill，不上传
+├── skills/my-app/SKILL.md        # 示例业务 Skill
+└── com.doubao/app/
+    ├── manifest.yaml             # App 配置
+    ├── package.json              # 前端依赖
+    ├── tools.json                # 端工具配置
+    └── src/                      # 页面、卡片和端工具源码
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>在项目目录中可随时查看工程绑定配置或同步最新开发 Skill：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">## 查看当前工程类型与各渠道已绑定的工程 ID（支持 --json）
+dbx config list
+
+## 已有项目换机器或升级 CLI 后，重新配置本地开发 Skill
+dbx skills
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<h2 id="sec-12" class="sec-title">常见问题</h2>
+<h3 id="sec-13" class="sub-title sub-sub">登录后仍提示未登录</h3>
+<p>先运行 <code>dbx auth status</code> 检查登录是否过期或账号类型是否匹配。使用 CI、容器或远程开发机时，请在实际运行开发命令的用户环境中完成登录。</p>
+<h3 id="sec-14" class="sub-title sub-sub">App 前端依赖安装失败</h3>
+<p>确认 <code>pnpm</code> 和网络可用后，进入应用目录手动安装依赖：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">cd com.doubao/app
+pnpm install
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<h2 id="sec-15" class="sec-title">下一步</h2>
+<p>项目创建或拉取完成后，参照<strong>《本地调试与预览》</strong>运行与验证项目；需要查找完整命令或参数时，见<strong>《CLI 命令总览》</strong>。</p>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-036.html"><span>← 上一课 · 第 85 / 115 课</span><strong>快速开始：用豆包开发插件</strong></a><a class="db-pager-card next" href="row-053.html"><span>下一课 · 第 87 / 115 课 →</span><strong>管理员快速上手企业管理后台</strong></a></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

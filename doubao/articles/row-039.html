@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>豆包 CLI - 终端 AI 助手与快速上手指南 · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-7">阶段 07 · 开发者生态与终端效率</a><span class="sep">/</span>
+          <span>豆包 CLI - 终端 AI 助手与快速上手指南</span>
+        </div>
+        <h1>豆包 CLI - 终端 AI 助手与快速上手指南</h1>
+        <p class="detail-sub">豆包 CLI 是面向开发与效率场景的终端 AI 助手，让你直接用自然语言在熟悉的项目目录与命令行环境中理解代码库、处理本地文件并执行自动化工作流。</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">官方文档</span>
+          <span class="pill pill-article">图文教程 · 约 1,339 字</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第四层 · 开发者与企业治理层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">7.1 豆包 CLI 终端 AI 助手</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 79 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (12)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">一、产品定位：把终端里的任务，交给豆包</a><a class="outline-link" href="#sec-2" style="padding-left:22px">典型交互演示</a><a class="outline-link" href="#sec-3" style="padding-left:11px">二、7 步安装与跑通第一个任务</a><a class="outline-link" href="#sec-4" style="padding-left:22px">第 1 步：准备运行环境</a><a class="outline-link" href="#sec-5" style="padding-left:22px">第 2 步：安装豆包 CLI</a><a class="outline-link" href="#sec-6" style="padding-left:22px">第 3 步：验证安装结果</a><a class="outline-link" href="#sec-7" style="padding-left:22px">第 4 步：扫码登录</a><a class="outline-link" href="#sec-8" style="padding-left:22px">第 5 步：验证登录状态</a><a class="outline-link" href="#sec-9" style="padding-left:22px">第 6 步：进入项目目录并启动交互会话</a><a class="outline-link" href="#sec-10" style="padding-left:22px">第 7 步：发起你的第一个任务</a><a class="outline-link" href="#sec-11" style="padding-left:11px">三、三大典型应用场景</a><a class="outline-link" href="#sec-12" style="padding-left:11px">四、进阶文档导航</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (5 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link active" href="row-039.html"><span class="sib-badge">01</span><span>豆包 CLI - 终端 AI 助手与快速上手指南</span></a>
+<a class="db-sibling-link" href="row-040.html"><span class="sib-badge">02</span><span>快速上手豆包 CLI</span></a>
+<a class="db-sibling-link" href="row-041.html"><span class="sib-badge">03</span><span>在终端中使用豆包 CLI</span></a>
+<a class="db-sibling-link" href="row-042.html"><span class="sib-badge">04</span><span>豆包 CLI 命令参考</span></a>
+<a class="db-sibling-link" href="row-043.html"><span class="sib-badge">05</span><span>豆包 CLI 功能更新日志</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第四层 · 开发者与企业治理层 · 阶段 07</strong> — 7.1 豆包 CLI 终端 AI 助手（Excel 第 39 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-21">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <h2 id="sec-1" class="sec-title">一、产品定位：把终端里的任务，交给豆包</h2>
+<p><strong>豆包 CLI</strong> 是面向开发与效率场景的终端 AI 助手，让你直接用自然语言在熟悉的项目目录与命令行环境中理解代码库、处理本地文件并执行自动化工作流。</p>
+<ul>
+<li><strong>直接说出你的目标</strong>：把复杂需求浓缩为一句话，在终端里交由豆包自主拆解与执行。</li>
+<li><strong>围绕本地环境工作</strong>：深度结合当前目录中的文件、项目约定与本机工具，精准理解任务上下文。</li>
+<li><strong>连接你的工作设备</strong>：支持跨设备联动，从其他终端或移动端远程派发任务给本地 CLI 执行。</li>
+</ul>
+<h3 id="sec-2" class="sub-title sub-sub">典型交互演示</h3>
+<div class="copy-card"><pre class="code-block"><code class="language-text">$ doubao
+model: Auto · High (/model to change)
+directory: ~/my-project
+
+❯ 帮我创建一个每天凌晨 0:00 的任务，定时输出纳斯达克指数。
+
+◇ 查阅相关技能规则
+● 已读取 doubao cron scheduler 技能中的 SKILL.md
+● 已使用定时工具
+◆ 定时任务「纳斯达克指数日报」已创建：
+  - 执行时间：每天凌晨 0:00（Asia/Shanghai）
+  - 任务内容：查询并输出纳斯达克综合指数（IXIC）
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<h2 id="sec-3" class="sec-title">二、7 步安装与跑通第一个任务</h2>
+<h3 id="sec-4" class="sub-title sub-sub">第 1 步：准备运行环境</h3>
+<p>准备 <strong>Node.js 18+</strong>、npm/npx，以及 <code>curl</code>、<code>tar</code> 依赖，在终端确认环境版本与系统架构：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">node --version
+npm --version
+npx --version
+node -p &quot;process.platform + '-' + process.arch&quot;
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<h3 id="sec-5" class="sub-title sub-sub">第 2 步：安装豆包 CLI</h3>
+<p>在终端中通过 npm 全局安装：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">npm install -g '@bytedance/doubao-cli' --registry=https://registry.npmjs.org/
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<h3 id="sec-6" class="sub-title sub-sub">第 3 步：验证安装结果</h3>
+<p>确认版本号与帮助文档正常输出：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">doubao --version
+doubao --help
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<h3 id="sec-7" class="sub-title sub-sub">第 4 步：扫码登录</h3>
+<p>运行登录命令并按提示扫码完成账号授权：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">doubao login
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<h3 id="sec-8" class="sub-title sub-sub">第 5 步：验证登录状态</h3>
+<p>确认当前会话凭证有效（仅生成二维码不足以确认登录成功）：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">doubao auth status --verify
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<h3 id="sec-9" class="sub-title sub-sub">第 6 步：进入项目目录并启动交互会话</h3>
+<div class="copy-card"><pre class="code-block"><code class="language-bash">cd your-project
+doubao
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<h3 id="sec-10" class="sub-title sub-sub">第 7 步：发起你的第一个任务</h3>
+<p>在 CLI 输入区直接描述需求并按 <code>Enter</code> 发送：</p>
+<div class="copy-card"><pre class="code-block"><code class="language-text">介绍一下当前目录的项目结构，说明主要文件的用途。
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<div class="callout">
+<p>💡 <strong>权限提示</strong>：需要读写当前工作目录之外的文件时，按终端界面提示确认授权；随时输入 <code>/permissions</code> 查看当前权限策略。</p>
+</div>
+<h2 id="sec-11" class="sec-title">三、三大典型应用场景</h2>
+<ol>
+<li><strong>整理本地资料，快速提取关键信息</strong>：让豆包批量阅读目录内的 <code>产品说明.md</code>、<code>用户反馈.txt</code>、<code>会议记录.md</code>，自动生成主题摘要、待确认事项与下一步行动建议。</li>
+<li><strong>沿用项目约定，无缝接续历史工作</strong>：通过项目根目录的 <code>AGENTS.md</code> 固化项目结构、工作规范与检查方式；结合 <code>/skills</code> 选择任务技能、<code>/resume</code> 恢复历史会话，减少重复交代背景。</li>
+<li><strong>运行项目检查，定位报错与修复方向</strong>：输入「运行项目检查，帮我定位失败原因」，自动执行 <code>npm test</code> 等测试脚本，梳理通过项与失败边界用例，给出具体修复建议。</li>
+</ol>
+<h2 id="sec-12" class="sec-title">四、进阶文档导航</h2>
+<ul>
+<li>👉 <a href="row-040.html">快速上手豆包 CLI（完整安装与登录指引）</a></li>
+<li>👉 <a href="row-041.html">在终端中使用豆包 CLI（交互与非交互进阶实战）</a></li>
+<li>👉 <a href="row-042.html">豆包 CLI 命令参考（全量命令与参数手册）</a></li>
+<li>👉 <a href="row-043.html">豆包 CLI 功能更新日志</a></li>
+</ul>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-028.html"><span>← 上一课 · 第 78 / 115 课</span><strong>人人「豆」能成高手！真实任务，现场实操！</strong></a><a class="db-pager-card next" href="row-040.html"><span>下一课 · 第 80 / 115 课 →</span><strong>快速上手豆包 CLI</strong></a></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

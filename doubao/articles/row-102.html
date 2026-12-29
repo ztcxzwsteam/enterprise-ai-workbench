@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>为 AI 同事接入企业身份认证（换取访问凭证） · 豆包工作 · Dylan AI Research</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/official-content.css">
+  <link rel="stylesheet" href="../assets/doubao-extra.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">DAR</span><span>Dylan AI Research</span></a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="../../index.html" class="">首页</a>
+      <a href="../../workbuddy.html" class="">WorkBuddy</a>
+      <a href="../../doubao/index.html" class="active">豆包工作</a>
+      <a href="../../qwenwork/index.html" class="">千问办公</a>
+      <a href="../../solutions.html" class="">解决方案库</a>
+      <a href="../../quiz.html" class="">FDE 练习</a>
+    </nav>
+    <a class="header-cta" href="../analysis.html">豆包图谱</a>
+  </div>
+</header>
+  <main>
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">豆包工作专区</a><span class="sep">/</span>
+          <a href="../analysis.html#stage-5">阶段 05 · AI 同事 · 打造 7×24h 企业数字员工</a><span class="sep">/</span>
+          <span>为 AI 同事接入企业身份认证（换取访问凭证）</span>
+        </div>
+        <h1>为 AI 同事接入企业身份认证（换取访问凭证）</h1>
+        <p class="detail-sub">*版本要求：豆包工作 V2.39.7 及以上版本。 当豆包工作 AI 同事（以下简称“AI 同事”）调用企业服务时，企业需要识别这次调用来自哪个智能体、由哪位企业成员发起，并按自己的权限规则判断对应的访问权限。因此，你需要为 AI 同事接入企业身份认证。 接入企业身份认证有两种方式：</p>
+        <div class="detail-meta">
+          <span class="pill pill-practice">官方文档</span>
+          <span class="pill pill-article">图文教程 · 约 6,135 字 · 5 张配图</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第三层 · 组织协同与实战应用层</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">5.5 企业内网、身份认证与权限治理</span>
+          <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">第 59 / 115 课</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="academy-article-html">
+      <div class="academy-article-layout">
+        <aside class="htmlTocContainer">
+          <div>本篇目录 (9)</div>
+          <div class="lesson-list" style="margin-bottom:18px"><a class="outline-link" href="#sec-1" style="padding-left:11px">一、功能简介</a><a class="outline-link" href="#sec-2" style="padding-left:11px">二、操作流程</a><a class="outline-link" href="#sec-3" style="padding-left:11px">三、企业身份服务开发者配置 Token Endpoint 的说明</a><a class="outline-link" href="#sec-4" style="padding-left:22px">1. 接收换取凭证的请求</a><a class="outline-link" href="#sec-5" style="padding-left:22px">2. 企业身份服务开发者校验换取凭证的 JWT</a><a class="outline-link" href="#sec-6" style="padding-left:22px">3. 返回企业访问凭证</a><a class="outline-link" href="#sec-7" style="padding-left:11px">四、JWT 字段说明</a><a class="outline-link" href="#sec-8" style="padding-left:11px">五、异常情况处理说明</a><a class="outline-link" href="#sec-9" style="padding-left:11px">六、常见问题</a></div>
+          <hr class="db-side-divider">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)">同模块课程 (6 篇)</div>
+          <div class="lesson-list"><a class="db-sibling-link" href="row-100.html"><span class="sib-badge">01</span><span>为 AI 同事接入企业内网</span></a>
+<a class="db-sibling-link" href="row-101.html"><span class="sib-badge">02</span><span>为 AI 同事接入企业身份认证（校验 JWT）</span></a>
+<a class="db-sibling-link active" href="row-102.html"><span class="sib-badge">03</span><span>为 AI 同事接入企业身份认证（换取访问凭证）</span></a>
+<a class="db-sibling-link" href="row-103.html"><span class="sib-badge">04</span><span>为 AI 同事配置管理员和协作范围</span></a>
+<a class="db-sibling-link" href="row-107.html"><span class="sib-badge">05</span><span>管理 AI 同事的安全隐私设置</span></a>
+<a class="db-sibling-link" href="row-110.html"><span class="sib-badge">06</span><span>配置 AI 同事创建权限进行集中管理</span></a></div>
+        </aside>
+
+        <div class="htmlContentContainer">
+          <div class="db-context-bar">
+            <div>
+              <strong>第三层 · 组织协同与实战应用层 · 阶段 05</strong> — 5.5 企业内网、身份认证与权限治理（Excel 第 102 行）
+            </div>
+            <div class="db-context-links">
+              
+              <a class="dl-btn" href="../analysis.html#mod-16">返回学习图谱</a>
+            </div>
+          </div>
+          <div class="article-chapter-sec">
+            <section>
+              <h2 id="sec-1" class="sec-title">一、功能简介</h2>
+<p>版本要求：豆包工作 V2.39.7 及以上版本。
+当豆包工作 AI 同事（以下简称“AI 同事”）调用企业服务时，企业需要识别这次调用来自哪个智能体、由哪位企业成员发起，并按自己的权限规则判断对应的访问权限。因此，你需要为 AI 同事接入企业身份认证。
+接入企业身份认证有两种方式：<a href="row-101.html">直接校验 JWT</a> 或通过 JWT 换取访问凭证。通过 JWT 的换取访问凭证时，需先由企业侧提供一个 Token Endpoint（HTTPS 接口），服务调用平台向该接口发送 JWT 以换取企业签发的访问凭证。获取凭证后，AI 同事的管理员为 MCP 插件配置访问凭证，以便后续平台使用该凭证调用 MCP 服务。如果需要调用的服务为 MCP 服务且该服务只认可企业自己签发的访问凭证，则选择此方式。</p>
+<h2 id="sec-2" class="sec-title">二、操作流程</h2>
+<p>操作前说明：</p>
+<ul>
+<li>已经在 AI 同事中安装了需要访问的插件服务，或者已经添加需要运行本地工具的<a href="row-098.html">设备</a>。如果需要访问的服务部署在企业内网，则还需事先配置允许 AI 同事访问企业内网。具体信息请参考<a href="row-100.html">查看企业内网接入指南</a>。</li>
+<li>一个支持 OAuth 并且能够接收企业访问凭证的 MCP 插件。</li>
+<li>一个 HTTPS Token Endpoint，需支持 <strong>JWT Bearer Grant（RFC 7523）</strong>，用于校验调用请求中携带的 JWT 并返回访问凭证。有关 Token Endpoint 的具体信息，请参考下文“企业身份服务开发者配置 Token Endpoint 的说明”。
+具备上述条件后，可参考下方步骤获取访问凭证并将其添加到 AI 同事中的相关插件。</li>
+</ul>
+<ol>
+<li>管理员打开豆包工作客户端，在左侧导航栏点击 AI 同事 查看自己有管理权限的所有 AI 同事。点击目标 AI 同事进入其管理页面。</li>
+<li>
+<p>在 能力 &gt; 企业集成 标签页下，点击 企业身份认证 右侧的 添加。
+<img alt="" src="../media/article-images/e0da041a7aa2.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>按照页面要求填写相关信息。
+名称：必填，填写便于识别的服务名称，例如“集团财务身份服务”。
+Token Endpoint：必填，填写该服务的完整 HTTPS 地址。服务调用平台会向该地址发送 JWT 以换取企业凭证。
+Issuer URL：选填，通常填写企业身份服务公布的 Issuer URL。服务调用平台会将该值作为换取凭证的 JWT 的 Audience。如果留空，则系统会根据 Token Endpoint 自动生成对应 URL。最终值见页面下方 企业侧身份信息 里的 Audience。
+<img alt="" src="../media/article-images/fe9387b0cacc.jpg" loading="lazy"></p>
+</li>
+<li>
+<p>填写完成后，在企业侧身份信息 右侧点击 复制全部，将 Issuer、Audience、公钥获取地址、Subject 前缀和智能体标识发给企业身份服务的开发者，供对方配置校验逻辑。</p>
+</li>
+<li>
+<p>等企业侧完成配置后，点击 验证并保存。平台会尝试向上方所填的 Token Endpoint 地址换取一次凭证。换取成功后，页面显示 已验证 表示配置成功，随后即可在 AI 同事的插件页面中为该插件添加凭证。
+注：
+验证失败时，先检查 Token Endpoint 端点能否访问，以及企业侧是否使用了页面显示的 Audience 和公钥获取地址。
+验证请求中的身份：服务调用平台使用当前操作者和 AI 同事的身份签发验证所需的 JWT。lark_user_attended 为 false，省略 lark_chat_id，验证请求也省略 Scope。</p>
+</li>
+<li>
+<p>切换到 能力 &gt; 插件 标签页，在目标插件右侧点击 三点 图标 &gt; 授权/凭证管理，点击 添加凭证。同一个插件可以配置多项凭证，例如为测试群和生产群分别指定测试、生产凭证。点击 去配置 可以按群指定凭证。
+注：
+实际操作时应选择能够接受企业访问凭证的 MCP 服务，下方截图仅供示意。
+群里指定的凭证失效时，该群会停止调用。请更新该群的凭证后再试。
+未单独指定的群使用插件安装时创建的默认凭证。
+<img alt="" src="../media/article-images/7b9b5f22f10a.jpg" loading="lazy"></p>
+</li>
+</ol>
+<figure class="kf-figure"><img alt="" src="../media/article-images/cc04befc7128.jpg" loading="lazy" class="shot"></figure>
+<ol start="7">
+<li>将 凭证获取方式 设置为 企业身份认证，选择上方验证通过的身份服务，按企业权限规则填写 Scope（选填），点击 保存。如果 Scope 留空，则由企业身份服务按默认策略处理。
+<img alt="" src="../media/article-images/2d30c188573d.jpg" loading="lazy">
+注：平台调用服务时在下表所示的请求头中携带企业访问凭证。在 AI 同事管理页面启用“JWT 身份传递”时，同一个 MCP 请求还会通过 X-Tag-Identity-Token 携带平台身份 JWT，其 aud 取值为插件登记的 MCP Server URL（含路径）。</li>
+</ol>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>传递位置</th>
+<th>配置项</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>请求头</td>
+<td>头名称、值格式（要含 ${access_token}）</td>
+<td>Authorization：Bearer ${access_token}</td>
+</tr>
+</tbody>
+</table></div>
+<p>验证接入结果：你可以使用下列场景测试平台调用企业服务时，相关服务能否正确识别调用者身份以及无权限的请求是否会被拒绝。使用方式二时还需同时确认换取到的凭证可用于调用 MCP 服务。</p>
+<ul>
+<li>在群聊或单聊中，让 AI 同事用已接入的插件查询一条有权限的数据，确认能够返回结果。</li>
+<li>在企业服务端核对收到的 JWT 是否通过签名校验，aud、智能体、员工及会话是否与本次调用一致。若用方式二，还需分别检查换凭证请求和 MCP 请求。</li>
+<li>由一位企业成员配置并触发定时任务。核对 lark_user_attended=false、lark_chat_type=none，并检查员工 ID 是否对应任务委托人。</li>
+<li>请一位无权访问该资源的员工执行同一查询，确认企业服务应该拒绝访问，并且 AI 同事会向该员工反馈失败原因。</li>
+</ul>
+<h2 id="sec-3" class="sec-title">三、企业身份服务开发者配置 Token Endpoint 的说明</h2>
+<p>Token Endpoint 接收到服务调用平台发送的调用请求后，校验请求中携带的 JWT，校验通过后返回企业访问凭证即可。</p>
+<h3 id="sec-4" class="sub-title sub-sub">1. 接收换取凭证的请求</h3>
+<p>服务调用平台按照 RFC 7523 规范发送请求，并在请求体中携带 JWT。请求体示例如下。</p>
+<div class="copy-card"><pre class="code-block"><code class="language-http">POST {Token Endpoint} HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+Accept: application/json
+
+grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer
+&amp;assertion={平台短效 JWT}
+&amp;scope=orders%3Aread
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<ul>
+<li>assertion 字段中携带换取凭证所需的 JWT。</li>
+<li>scope 默认沿用插件配置，可在添加凭证时调整。企业身份服务用请求中的 Scope 决定访问凭证的权限范围。</li>
+<li>平台不发送 client_id 或 client_secret。企业令牌端点需针对本 JWT Bearer Grant（RFC 7523）配置受信平台专用校验策略，不要全局关闭客户端认证；单次换取凭证的超时时间为 10 秒。</li>
+</ul>
+<h3 id="sec-5" class="sub-title sub-sub">2. 企业身份服务开发者校验换取凭证的 JWT</h3>
+<p>企业 Token Endpoint 收到的是用于换凭证的断言。按下列步骤校验签名、标准声明和员工身份。</p>
+<ol>
+<li>验签：从公钥获取地址读取 JWKS，按 Header 中的 kid 选择公钥，并限定算法为 RS256。</li>
+<li>核对签发方、用途、接收方和时间：iss 必须为 https://ai.feishu.cn，头部 typ 必须为 tag-exchange+jwt，当前时间须已到 nbf 且早于 exp。aud 必须与配置页显示的 Audience 完全一致。Issuer URL 留空时，平台根据 Token Endpoint 生成 Audience，去掉首尾空白和 URL 片段（# 后的部分），并将主机名转为小写。</li>
+<li>核对租户和智能体：按 URI 路径段核对 sub 中的租户和智能体。维护白名单时，使用 AI 同事管理员提供的 企业侧身份信息 中的完整智能体标识。</li>
+<li>映射账号并授权：使用换凭证 JWT 中的 lark_user_id 映射企业账号，结合请求的 Scope 和企业权限规则签发访问凭证。映射失败、账号停用或越权时拒绝请求。Scope 为空时按已批准的最小权限策略处理。</li>
+<li>防止重复换取凭证：建议记录已用的 (iss, aud, jti)，保留至该 JWT 过期。
+注：会话与数字员工字段用于识别业务调用，不作为换凭证的必填条件。</li>
+</ol>
+<h3 id="sec-6" class="sub-title sub-sub">3. 返回企业访问凭证</h3>
+<div class="copy-card"><pre class="code-block"><code class="language-json">{
+  &quot;access_token&quot;: &quot;企业访问令牌&quot;,
+  &quot;token_type&quot;: &quot;Bearer&quot;,
+  &quot;expires_in&quot;: 300,
+  &quot;scope&quot;: &quot;orders:read&quot;
+}
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<ul>
+<li>access_token 必填，非空，token_type 为 Bearer；返回的 Scope 应是请求 Scope 的子集。</li>
+<li>如提供 expires_in，须为正数且剩余有效期足以完成请求；不要返回零、负数、无效值或已过期令牌；返回的 scope 不得超出已批准请求范围。</li>
+<li>平台同时检查 HTTP 状态码和响应内容。即使状态码为 200，响应内容不合法也会被拒绝。
+注：平台有可用的企业访问凭证时会复用。发起 MCP 调用时如果没有可用凭证，平台会向 Token Endpoint 请求新凭证。企业返回 expires_in 告知凭证的有效秒数。凭证提前失效或被吊销时，企业 MCP 服务应拒绝该凭证。</li>
+</ul>
+<h2 id="sec-7" class="sec-title">四、JWT 字段说明</h2>
+<p>下表适用于 MCP 插件、CLI 插件和本地设备。员工字段描述本次调用代表的企业员工，数字员工和会话分别有自己的字段。</p>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>字段</th>
+<th>含义和用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JWT 头部 alg / kid / typ</td>
+<td>签名算法固定为 RS256。kid 对应公钥集合中的密钥。typ 固定为 tag-identity+jwt。</td>
+</tr>
+<tr>
+<td>iss</td>
+<td>服务调用平台签发方，固定为 https://ai.feishu.cn。</td>
+</tr>
+<tr>
+<td>sub</td>
+<td>智能体完整标识，格式为 wimse://ai.feishu.cn/tenant/&lt;租户号&gt;/agent/&lt;智能体标识&gt;。校验时匹配租户和智能体。</td>
+</tr>
+<tr>
+<td>aud</td>
+<td>令牌的接收方。MCP 插件取 MCP Server URL（含路径），CLI 插件取插件 ID，本地设备取设备 ID。</td>
+</tr>
+<tr>
+<td>iat / nbf / exp</td>
+<td>iat 是签发时间，nbf 为签发时间前 60 秒。exp 取签发后 5 分钟与任务上下文到期时间中的较早值。</td>
+</tr>
+<tr>
+<td>jti</td>
+<td>每次签发 JWT 时生成的随机标识。企业服务可结合业务请求标识排查重复请求。</td>
+</tr>
+<tr>
+<td>lark_user_id / lark_user_email</td>
+<td>本次调用所代表的企业成员在企业内的用户 ID 和工作邮箱。没有可归属员工时，两项都省略；有员工时，工作邮箱仍为选填。企业可用用户 ID 映射账号。</td>
+</tr>
+<tr>
+<td>lark_user_attended</td>
+<td>企业成员直接发起调用时为 true。定时任务等非成员直接发起的调用为 false。没有可归属员工时为 false。</td>
+</tr>
+<tr>
+<td>lark_agent_id / lark_agent_email</td>
+<td>智能体已绑定数字员工时，可携带该数字员工在租户内的用户 ID 和邮箱。这两个字段对应通讯录账号。</td>
+</tr>
+<tr>
+<td>claw_token</td>
+<td>智能体标识，与 sub 的最后一段一致。需要授权或配置白名单时使用完整 sub。</td>
+</tr>
+<tr>
+<td>lark_chat_type</td>
+<td>调用来源，每次调用时都会携带此字段。p2p 表示单聊，group 表示群聊，none 表示非对话调用，例如定时任务。</td>
+</tr>
+<tr>
+<td>lark_chat_id</td>
+<td>lark_chat_type 为 p2p 或 group 时，携带对应会话 ID。为 none 时省略。</td>
+</tr>
+</tbody>
+</table></div>
+<p>示例场景：一位员工在群聊中触发 MCP 插件，智能体已绑定数字员工。
+JWT 头部（Header）</p>
+<div class="copy-card"><pre class="code-block"><code class="language-json">{
+  &quot;alg&quot;: &quot;RS256&quot;,
+  &quot;kid&quot;: &quot;&lt;JWKS 中的公钥标识&gt;&quot;,
+  &quot;typ&quot;: &quot;tag-identity+jwt&quot;
+}
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<p>JWT 载荷（Payload）</p>
+<div class="copy-card"><pre class="code-block"><code class="language-json">{
+  &quot;iss&quot;: &quot;https://ai.feishu.cn&quot;,
+  &quot;sub&quot;: &quot;wimse://ai.feishu.cn/tenant/&lt;租户号&gt;/agent/&lt;智能体标识&gt;&quot;,
+  &quot;aud&quot;: &quot;https://mcp.example.com/orders&quot;,
+  &quot;iat&quot;: 1750000000,
+  &quot;nbf&quot;: 1749999940,
+  &quot;exp&quot;: 1750000180,
+  &quot;jti&quot;: &quot;&lt;随机标识&gt;&quot;,
+  &quot;lark_user_id&quot;: &quot;&lt;发起员工在租户内的用户 ID&gt;&quot;,
+  &quot;lark_user_email&quot;: &quot;employee@example.com&quot;,
+  &quot;lark_user_attended&quot;: true,
+  &quot;lark_agent_id&quot;: &quot;&lt;数字员工在租户内的用户 ID&gt;&quot;,
+  &quot;lark_agent_email&quot;: &quot;digital.employee@example.com&quot;,
+  &quot;claw_token&quot;: &quot;&lt;智能体标识&gt;&quot;,
+  &quot;lark_chat_type&quot;: &quot;group&quot;, // 群聊: group，私聊: p2p，非对话场景：none
+  &quot;lark_chat_id&quot;: &quot;&lt;群聊 ID&gt;&quot;
+}
+</code><button type="button" class="copy-btn">复制</button></pre></div>
+<h2 id="sec-8" class="sec-title">五、异常情况处理说明</h2>
+<div class="table-wrap"><table class="md-table">
+<thead>
+<tr>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>添加企业身份服务时，验证失败。</td>
+<td>检查 Endpoint 地址、公钥配置、账号映射和网络（身份服务在内网时检查内网规则）。修改配置不影响线上旧版本。</td>
+</tr>
+<tr>
+<td>出现错误提示“企业身份服务暂不可用，获取访问凭证失败”。</td>
+<td>换取凭证的请求超时或服务不可用，平台会通知管理员；同一故障合并提醒，首次立即通知，持续未恢复在 1 小时、6 小时再提醒。</td>
+</tr>
+<tr>
+<td>企业拒绝（invalid_grant / invalid_scope）</td>
+<td>授权或配置问题，需管理员修正，平台不会自动修改 Scope 或换凭证。</td>
+</tr>
+<tr>
+<td>业务服务返回 403</td>
+<td>业务权限拒绝，直接反馈用户，平台不会重新换取凭证或提权。</td>
+</tr>
+<tr>
+<td>写入类操作执行中超时</td>
+<td>不要用新获取的凭证重试写入操作；恢复后先查询结果或交人工确认，避免重复创建请求。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec-9" class="sec-title">六、常见问题</h2>
+<p>问：在豆包工作 AI 同事中接入企业身份认证后，员工还要登录企业系统进行授权吗？
+答：不需要。使用 JWT 校验身份时，使用 JWT 解析出来的上下文信息进行身份认证。使用企业身份换取访问凭证时，企业身份服务根据 JWT 映射员工账号并签发凭证。
+问：在豆包工作 AI 同事中接入企业身份认证时，企业需要为智能体单独创建账号吗？
+答：取决于企业的权限规则。以员工身份进行的调用请求通常映射到员工账号。若企业允许智能体以独立身份执行任务，可为其配置单独的服务账号和权限。
+问：在豆包工作 AI 同事中接入企业身份认证时，可以在不同群里使用不同凭证吗？
+答：可以。在同一个插件中配置多项凭证，再按群指定凭证。未指定的群使用默认凭证。
+问：在豆包工作 AI 同事中接入企业身份认证时，换取凭证时需要向服务调用平台提供企业私钥吗？
+答：企业私钥和长期密钥由企业保管。企业令牌端点只向平台返回访问凭证，用于调用 MCP 服务。
+问：在豆包工作 AI 同事中接入企业身份认证时，修改 Token Endpoint 后什么时候生效？
+答：在修改页面点击 验证并保存 配置，验证通过后新配置即可生效。验证失败时，线上继续使用上一次验证成功的配置。
+问：在豆包工作 AI 同事中接入企业身份认证时，企业身份服务可以部署在内网吗？
+答：可以。按企业内网接入指南配置 Token Endpoint 地址。如果身份服务与 MCP 服务使用不同域名，则需要分别配置。具体信息请参考<a href="row-100.html">查看企业内网接入指南</a>。
+问：在豆包工作 AI 同事中接入企业身份认证时，授权服务器强制要求提供 client_id 和 client_secret 怎么办？
+答：这条链路不发 client_id、client_secret。仅为本 JWT Bearer Grant 配置允许受信平台断言的专用策略，不要全局关闭客户端认证；也可单独部署一个只接收平台 JWT 的端点，再由其和内部授权服务器交互。
+问：在豆包工作 AI 同事中接入企业身份认证时，复制出来的智能体为什么换取凭证失败？
+答：复制出来的智能体拥有新的 sub 标识。如果企业按完整智能体标识设置了白名单，需要将新标识加进去。
+问：在豆包工作 AI 同事中接入企业身份认证时，为什么 MCP 插件请求没有携带 X-Tag-Identity-Token 请求头？
+答：插件认证类型选择“自托管”时，不支持下发 X-Tag-Identity-Token 请求头，其他类型均支持。</p>
+            </section>
+          </div>
+          <nav class="db-pager" aria-label="上一课与下一课"><a class="db-pager-card prev" href="row-101.html"><span>← 上一课 · 第 58 / 115 课</span><strong>为 AI 同事接入企业身份认证（校验 JWT）</strong></a><a class="db-pager-card next" href="row-103.html"><span>下一课 · 第 60 / 115 课 →</span><strong>为 AI 同事配置管理员和协作范围</strong></a></nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="source-label">Dylan AI Research · 豆包工作专区<span style="display:block;margin-top:4px;font-size:12px;color:#9d9d95">内容来源网络，为了避免肖像侵权，故特意为人像打码</span></div>
+    <div class="footer-links">
+      <a href="../../index.html">Dylan AI Research首页</a>
+      <a href="../../workbuddy.html">WorkBuddy 专区</a>
+      <a href="../../doubao/index.html">豆包工作专区</a>
+      <a href="../../qwenwork/index.html">千问办公专区</a>
+      <a href="../../compare.html">三平台对比</a>
+      <a href="../../solutions.html">解决方案库</a>
+      <a href="../../quiz.html">FDE 练习</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+  <div id="wb-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大"><img alt=""></div>
+  <script>
+    (function(){
+      const lb=document.getElementById('wb-lightbox'),lbImg=lb.querySelector('img');
+      document.addEventListener('click',e=>{
+        const shot=e.target.closest('.shot, .kf-figure, .demo-sb-item, .academy-article-html figure img');
+        if(shot){
+          const img=shot.tagName==='IMG'?shot:shot.querySelector('img');
+          if(img&&img.src){lbImg.src=img.src;lbImg.alt=img.alt||'';lb.classList.add('open');}
+        }
+        const copyBtn=e.target.closest('.copy-btn');
+        if(copyBtn){
+          const box=copyBtn.closest('.copy-card, .prompt-box, .code-box, pre')||copyBtn.parentElement;
+          const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
+          const text=(code.innerText||'').replace(/复制$/,'').trim();
+          navigator.clipboard?.writeText(text).then(()=>{
+            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+          });
+        }
+      });
+      lb.addEventListener('click',()=>lb.classList.remove('open'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+    })();
+  </script>
+</body>
+</html>

@@ -3,11 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>企业级 AI 落地，从真实业务工作台出发｜Dylan AI Research</title>
-  <meta name="description" content="系统梳理 WorkBuddy、豆包工作与千问办公三大企业级 AI 工作台的交付标准、行业方案与 FDE 验证闭环。单文件零依赖交互式技术报告。" />
-  <meta property="og:title" content="企业级 AI 落地，从真实业务工作台出发｜Dylan AI Research" />
-  <meta property="og:description" content="三大企业级 AI 工作台实景视图、12 套精选方案检索库、可复制提示词与 5 题 FDE 实战自测。" />
-  <meta property="og:type" content="article" />
+  <title>Dylan AI Research｜企业级 AI 工作台与前沿部署工程师学习平台</title>
+  <meta name="description" content="系统收录腾讯 WorkBuddy、字节豆包工作与阿里千问办公三大官方体系：187 篇课程与指南、80 节长视频精编、836 套实战方案与 152 道认证真题。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -19,37 +16,33 @@
       --border-strong: #cfcbc0;
       --ink: #141413;
       --ink-secondary: #5c5b57;
-      --ink-muted: #73726c;
+      --ink-muted: #6b6a65;
       --accent: #d97757;
       --accent-hover: #c26142;
       --accent-soft: #f7eae4;
+      --accent-ink: #9e4226;
       --sage: #3d6b55;
       --sage-soft: #eaf2ed;
       --rust: #b54738;
       --rust-soft: #f9eae7;
       --slate: #44566c;
       --slate-soft: #edf1f5;
-      --ochre: #9a6b2f;
-      --ochre-soft: #f6efe2;
       --serif: "Newsreader", "Source Serif 4", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, "Liberation Mono", monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      --mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
       --header-h: 64px;
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 14px;
-      --shadow-subtle: 0 1px 2px rgba(20, 20, 19, 0.04);
-      --shadow-card: 0 4px 18px rgba(20, 20, 19, 0.05);
-      --shadow-drawer: -12px 0 40px rgba(20, 20, 19, 0.14);
+      --shadow-stage: 0 20px 52px -20px rgba(20, 20, 19, 0.16), 0 6px 18px -10px rgba(20, 20, 19, 0.06);
+      --shadow-card: 0 6px 20px -12px rgba(20, 20, 19, 0.1);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-page);
+      background: var(--bg-page);
       color: var(--ink);
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
@@ -58,11 +51,10 @@
 
     body {
       margin: 0;
-      padding: 0;
-      background-color: var(--bg-page);
+      background: var(--bg-page);
       color: var(--ink);
-      line-height: 1.75;
       font-size: 15.5px;
+      line-height: 1.72;
       overflow-x: clip;
     }
 
@@ -81,29 +73,23 @@
       }
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img { display: block; max-width: 100%; }
     h1, h2, h3, h4 {
       margin: 0;
       font-family: var(--serif);
       font-weight: 600;
+      letter-spacing: -0.016em;
       color: var(--ink);
-      letter-spacing: -0.015em;
+    }
+    p { margin: 0; }
+
+    .container {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
     }
 
-    p {
-      margin: 0;
-    }
-
-    /* Skip Link */
     .skip-link {
       position: absolute;
       left: -9999px;
@@ -115,11 +101,9 @@
       border-radius: var(--radius-sm);
       font-size: 13px;
     }
-    .skip-link:focus {
-      left: 16px;
-    }
+    .skip-link:focus { left: 16px; }
 
-    /* Reading progress bar */
+    /* Reading Progress Bar */
     .progress-bar {
       position: fixed;
       top: 0;
@@ -131,23 +115,20 @@
       pointer-events: none;
     }
 
-    /* Header */
+    /* Sticky Editorial Header */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
       height: var(--header-h);
       background: rgba(250, 249, 245, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
-      max-width: 1220px;
       height: 100%;
-      margin: 0 auto;
-      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -159,7 +140,7 @@
       align-items: center;
       gap: 10px;
       font-family: var(--serif);
-      font-size: 17px;
+      font-size: 17.5px;
       font-weight: 600;
       color: var(--ink);
       white-space: nowrap;
@@ -191,26 +172,30 @@
     .desktop-nav {
       display: flex;
       align-items: center;
-      gap: 22px;
-    }
-
-    .desktop-nav a {
+      gap: 24px;
       font-size: 13.5px;
       color: var(--ink-secondary);
+    }
+    .desktop-nav a {
       white-space: nowrap;
-      transition: color 0.16s ease;
+      transition: color 0.15s ease;
     }
-
-    .desktop-nav a:hover {
-      color: var(--ink);
-    }
+    .desktop-nav a:hover { color: var(--ink); }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-shrink: 0;
     }
+
+    .nav-ghost {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .nav-ghost:hover { color: var(--ink); }
 
     .btn {
       display: inline-flex;
@@ -219,59 +204,33 @@
       gap: 6px;
       font-size: 13.5px;
       font-weight: 500;
-      padding: 8px 15px;
+      padding: 9px 18px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
       white-space: nowrap;
       line-height: 1.3;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
     }
-
+    .btn:hover { transform: translateY(-1px); }
+    .btn-sm { font-size: 13px; padding: 7px 14px; }
     .btn-primary {
       background: var(--ink);
       color: var(--bg-page);
       border-color: var(--ink);
     }
-    .btn-primary:hover {
-      background: #2b2b29;
-      border-color: #2b2b29;
-    }
-
+    .btn-primary:hover { background: #2c2b28; border-color: #2c2b28; }
     .btn-accent {
       background: var(--accent);
-      color: #ffffff;
+      color: #faf9f5;
       border-color: var(--accent);
     }
-    .btn-accent:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
+    .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
     .btn-outline {
-      background: transparent;
+      background: var(--bg-card);
       color: var(--ink);
       border-color: var(--border-strong);
     }
-    .btn-outline:hover {
-      background: var(--bg-stone);
-      border-color: var(--ink-secondary);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--ink-secondary);
-      border-color: transparent;
-      padding: 6px 10px;
-    }
-    .btn-ghost:hover {
-      color: var(--ink);
-      background: var(--bg-stone);
-    }
-
-    .btn-sm {
-      font-size: 12.5px;
-      padding: 6px 11px;
-    }
+    .btn-outline:hover { background: var(--bg-stone); border-color: var(--ink-secondary); }
 
     .menu-toggle {
       display: none;
@@ -285,10 +244,7 @@
       justify-content: center;
       padding: 0;
     }
-
-    .menu-toggle:hover {
-      background: var(--bg-stone);
-    }
+    .menu-toggle:hover { background: var(--bg-stone); }
 
     /* Mobile Drawer */
     .mobile-drawer {
@@ -299,1634 +255,812 @@
       right: 0;
       background: var(--bg-page);
       border-bottom: 1px solid var(--border-strong);
-      box-shadow: 0 12px 30px rgba(20, 20, 19, 0.1);
+      box-shadow: 0 14px 32px rgba(20, 20, 19, 0.12);
       z-index: 95;
-      padding: 16px 20px 22px;
+      padding: 14px 20px 20px;
     }
-
-    .mobile-drawer.is-open {
-      display: block;
-    }
-
+    .mobile-drawer.is-open { display: block; }
     .mobile-drawer nav {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
-
     .mobile-drawer nav a {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 12px;
+      padding: 11px 10px;
       border-radius: var(--radius-sm);
       font-size: 14.5px;
       color: var(--ink);
-      border-bottom: 1px solid rgba(229, 226, 217, 0.6);
+      border-bottom: 1px solid rgba(229, 226, 217, 0.65);
     }
-
-    .mobile-drawer nav a:last-child {
-      border-bottom: none;
-    }
-
+    .mobile-drawer nav a:last-child { border-bottom: none; }
     .mobile-drawer nav a span.mono-idx {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--ink-muted);
     }
-
-    .mobile-drawer nav a:hover {
-      background: var(--bg-stone);
-    }
-
+    .mobile-drawer nav a:hover { background: var(--bg-stone); }
     .mobile-drawer-actions {
       display: flex;
       gap: 10px;
       margin-top: 14px;
     }
+    .mobile-drawer-actions .btn { flex: 1; }
 
-    .mobile-drawer-actions .btn {
-      flex: 1;
+    /* Hero */
+    .hero {
+      padding: 52px 0 58px;
+      background: radial-gradient(820px 360px at 80% 0%, rgba(217, 119, 87, 0.08), transparent 72%), var(--bg-page);
     }
 
-    /* Main Layout */
-    .page-shell {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 40px 24px 80px;
-      display: grid;
-      grid-template-columns: 220px minmax(0, 1fr);
-      gap: 52px;
-      align-items: start;
-    }
-
-    /* Sticky Left TOC */
-    .toc-rail {
-      position: sticky;
-      top: calc(var(--header-h) + 28px);
-      font-size: 13px;
-    }
-
-    .toc-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .toc-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      border-left: 1px solid var(--border);
-    }
-
-    .toc-list li {
-      margin: 0;
-    }
-
-    .toc-link {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      padding: 6px 0 6px 14px;
-      margin-left: -1px;
-      border-left: 2px solid transparent;
+    .hero-eyebrow-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
       color: var(--ink-secondary);
-      line-height: 1.45;
-      transition: color 0.16s ease, border-color 0.16s ease;
+      margin-bottom: 22px;
+      max-width: 100%;
+      transition: border-color 0.15s ease;
     }
-
-    .toc-link:hover {
-      color: var(--ink);
-    }
-
-    .toc-link.is-active {
-      color: var(--accent-hover);
-      border-left-color: var(--accent);
-      font-weight: 500;
-    }
-
-    .toc-num {
+    .hero-eyebrow-link:hover { border-color: var(--accent); color: var(--ink); }
+    .new-dot {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
       font-family: var(--mono);
       font-size: 11px;
-      color: var(--ink-muted);
+      font-weight: 600;
       flex-shrink: 0;
     }
 
-    .toc-link.is-active .toc-num {
-      color: var(--accent);
-    }
-
-    .toc-tools {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .toc-tool-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 7px 10px;
-      text-align: left;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .toc-tool-btn:hover {
-      background: var(--bg-stone);
-      color: var(--ink);
-      border-color: var(--border-strong);
-    }
-
-    /* Mobile inline TOC */
-    .mobile-toc {
-      display: none;
-      margin-bottom: 24px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--bg-stone);
-      padding: 10px 14px;
-    }
-
-    .mobile-toc summary {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .mobile-toc summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .mobile-toc-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px 12px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .mobile-toc-grid a {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      padding: 3px 0;
-    }
-
-    /* Report Column */
-    .report-main {
-      min-width: 0;
-    }
-
-    .report-section {
-      scroll-margin-top: calc(var(--header-h) + 20px);
-      padding-bottom: 56px;
-      margin-bottom: 56px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .report-section:last-of-type {
-      border-bottom: none;
-      margin-bottom: 16px;
-      padding-bottom: 24px;
-    }
-
-    .section-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-hover);
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-size: clamp(1.5rem, 2.5vw, 2rem);
-      line-height: 1.28;
-      margin-bottom: 12px;
-      text-wrap: balance;
-    }
-
-    .section-lead {
-      font-size: 15.5px;
-      color: var(--ink-secondary);
-      max-width: 720px;
-      margin-bottom: 28px;
-    }
-
-    /* Hero */
-    .hero-eyebrow {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 14px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 16px;
-    }
-
-    .hero-eyebrow .dot-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--accent-hover);
-      background: var(--accent-soft);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 500;
-    }
-
-    .hero-eyebrow .dot-tag::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
     .hero-title {
-      font-size: clamp(1.95rem, 4.1vw, 3.15rem);
-      line-height: 1.22;
-      letter-spacing: -0.02em;
+      font-size: clamp(2rem, 4.4vw, 3.4rem);
+      line-height: 1.2;
+      letter-spacing: -0.024em;
+      max-width: 780px;
       margin-bottom: 18px;
-      max-width: 760px;
       text-wrap: balance;
     }
 
     .hero-abstract {
-      font-size: clamp(15.5px, 1.4vw, 17.5px);
+      font-size: clamp(15.5px, 1.45vw, 17.5px);
       line-height: 1.78;
       color: var(--ink-secondary);
       max-width: 700px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 26px;
-      padding: 14px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--ink-secondary);
-      margin-bottom: 24px;
-    }
-
-    .hero-meta strong {
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    .hero-cta-row {
+    .hero-btns {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 34px;
-    }
-
-    /* Figure Box (Hero Stage) */
-    .figure-frame {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-    }
-
-    .figure-topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      background: var(--bg-stone);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .figure-label {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--ink-secondary);
-      letter-spacing: 0.04em;
-    }
-
-    .figure-tabs {
-      display: inline-flex;
-      background: var(--bg-stone-deep);
-      padding: 3px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      gap: 2px;
-      max-width: 100%;
-    }
-
-    .figure-tab {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      background: transparent;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 5px;
-      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .figure-tab:hover {
-      color: var(--ink);
-    }
-
-    .figure-tab[aria-selected="true"] {
-      background: var(--bg-card);
-      color: var(--ink);
-      box-shadow: 0 1px 3px rgba(20, 20, 19, 0.08);
-    }
-
-    .figure-canvas {
-      padding: 20px;
-      background: #fdfcf9;
-    }
-
-    .figure-canvas svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .figure-caption {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 16px 20px;
-      background: var(--bg-card);
-      border-top: 1px solid var(--border);
-    }
-
-    .figure-caption-text h3 {
-      font-family: var(--sans);
-      font-size: 14.5px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .figure-caption-text p {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-    }
-
-    /* Section 01: 4 Symmetric Metrics */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .metric-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .metric-value {
-      font-family: var(--serif);
-      font-size: 2rem;
-      font-weight: 600;
-      line-height: 1.1;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-    }
-
-    .metric-name {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .metric-note {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      line-height: 1.5;
-    }
-
-    /* Section 02: Three Workbenches */
-    .platform-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .platform-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .platform-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-subtle);
-    }
-
-    .platform-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-      padding: 4px 9px;
-      border-radius: 999px;
-      width: fit-content;
-      margin-bottom: 14px;
-    }
-
-    .platform-badge::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-    }
-
-    .badge-wb { background: var(--slate-soft); color: var(--slate); }
-    .badge-wb::before { background: var(--slate); }
-    .badge-db { background: var(--accent-soft); color: var(--accent-hover); }
-    .badge-db::before { background: var(--accent); }
-    .badge-qw { background: var(--sage-soft); color: var(--sage); }
-    .badge-qw::before { background: var(--sage); }
-    .badge-neutral { background: var(--ochre-soft); color: var(--ochre); }
-    .badge-neutral::before { background: var(--ochre); }
-
-    .platform-card h3 {
-      font-size: 1.32rem;
-      margin-bottom: 8px;
-    }
-
-    .platform-card p.desc {
-      font-size: 14px;
-      color: var(--ink-secondary);
-      line-height: 1.65;
-      margin-bottom: 14px;
-    }
-
-    .platform-points {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 13px;
-      color: var(--ink-secondary);
-    }
-
-    .platform-points li {
-      padding-left: 15px;
-      position: relative;
-      line-height: 1.5;
-    }
-
-    .platform-points li::before {
-      content: "·";
-      position: absolute;
-      left: 3px;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .card-footer-actions {
-      margin-top: auto;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .text-link-btn {
-      background: transparent;
-      border: none;
-      padding: 0;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--accent-hover);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .text-link-btn:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* Section 03: Workbench Delivery Showcase (Warm Stone, Balanced) */
-    .showcase-shell {
-      background: var(--bg-stone);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      display: grid;
-      grid-template-columns: 310px minmax(0, 1fr);
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .showcase-sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .wb-tablist {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .wb-tab {
-      text-align: left;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
-      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .wb-tab:hover {
-      background: var(--bg-card);
-      border-color: var(--border-strong);
-    }
-
-    .wb-tab[aria-selected="true"] {
-      background: var(--bg-card);
-      border-color: var(--accent);
-      box-shadow: 0 2px 10px rgba(217, 119, 87, 0.12);
-    }
-
-    .wb-tab-meta {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .wb-tab[aria-selected="true"] .wb-tab-meta {
-      color: var(--accent-hover);
-    }
-
-    .wb-tab-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 3px;
-    }
-
-    .wb-tab-sub {
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      line-height: 1.45;
-    }
-
-    .showcase-principle {
-      margin-top: auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: var(--radius-md);
-      padding: 14px;
-    }
-
-    .showcase-principle .p-label {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-hover);
-      margin-bottom: 5px;
-    }
-
-    .showcase-principle p {
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-    }
-
-    .showcase-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .wb-visual {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      background: #fdfcf9;
-    }
-
-    .wb-visual svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .spec-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .spec-box {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-    }
-
-    .spec-box-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-      display: block;
-    }
-
-    .spec-box p {
-      font-size: 13px;
-      color: var(--ink);
-      line-height: 1.55;
-    }
-
-    .prompt-preview {
-      background: var(--bg-stone);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-    }
-
-    .prompt-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .prompt-head span {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .prompt-code {
-      font-family: var(--mono);
-      font-size: 12px;
-      line-height: 1.65;
-      color: var(--ink);
-      white-space: pre-wrap;
-      word-break: break-word;
-      margin: 0;
-    }
-
-    .panel-footer {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .panel-footer span {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-
-    /* Section 04: 4-Step Roadmap */
-    .roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .step-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px 18px;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .step-num {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--accent-hover);
-      letter-spacing: 0.07em;
-      margin-bottom: 10px;
-    }
-
-    .step-card h3 {
-      font-family: var(--sans);
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 8px;
-      line-height: 1.4;
-    }
-
-    .step-card p {
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      line-height: 1.6;
-      margin-bottom: 18px;
-    }
-
-    .step-card .step-action {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Section 05: Closed-Loop Solution Directory */
-    .filter-bar {
-      background: var(--bg-stone);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .filter-top-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .search-wrap {
-      position: relative;
-      flex: 1 1 260px;
-      max-width: 380px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 9px 12px 9px 34px;
-      font-size: 13.5px;
-      font-family: inherit;
-      color: var(--ink);
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-    }
-
-    .search-input::placeholder {
-      color: var(--ink-muted);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--ink-muted);
-      pointer-events: none;
-    }
-
-    .filter-count {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink-secondary);
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .pill-group-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-right: 4px;
-    }
-
-    .pill-btn {
-      font-size: 12.5px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--ink-secondary);
-      transition: all 0.14s ease;
-    }
-
-    .pill-btn:hover {
-      border-color: var(--ink-secondary);
-      color: var(--ink);
-    }
-
-    .pill-btn.is-active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--bg-page);
-    }
-
-    .solutions-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .sol-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      text-align: left;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.14s ease;
-    }
-
-    .sol-card:hover {
-      border-color: var(--accent);
-      box-shadow: var(--shadow-card);
-      transform: translateY(-1px);
-    }
-
-    .sol-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .sol-domain {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: var(--ink-muted);
-      background: var(--bg-stone);
-      padding: 3px 8px;
-      border-radius: 4px;
-    }
-
-    .sol-card h3 {
-      font-family: var(--sans);
-      font-size: 14.5px;
-      font-weight: 600;
-      line-height: 1.45;
-      margin-bottom: 6px;
-    }
-
-    .sol-card p {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      line-height: 1.58;
-      margin-bottom: 14px;
-    }
-
-    .sol-card-foot {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-      color: var(--accent-hover);
-      font-weight: 500;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 36px 20px;
-      background: var(--bg-stone);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-md);
-      color: var(--ink-secondary);
-      font-size: 14px;
-    }
-
-    /* Section 06: Comparison Table + FDE Quiz */
-    .table-wrap {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
       margin-bottom: 36px;
     }
 
-    .cmp-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
+    /* Figure 1 Stage (Real product screenshots) */
+    .stage {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-stage);
+      overflow: hidden;
     }
 
-    .cmp-table caption {
-      text-align: left;
-      padding: 14px 18px;
+    .stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
       background: var(--bg-stone);
       border-bottom: 1px solid var(--border);
+    }
+
+    .stage-fig-label {
       font-family: var(--mono);
       font-size: 11.5px;
       color: var(--ink-secondary);
       letter-spacing: 0.03em;
     }
 
-    .cmp-table thead th {
-      text-align: left;
-      padding: 12px 16px;
-      font-weight: 600;
-      color: var(--ink);
-      background: #fdfcf9;
-      border-bottom: 1px solid var(--border);
+    .stage-tabs {
+      display: inline-flex;
+      gap: 3px;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-stone-deep);
+      border: 1px solid var(--border);
+      max-width: 100%;
     }
 
-    .cmp-table tbody th[scope="row"] {
-      text-align: left;
-      padding: 14px 16px;
-      font-weight: 600;
-      color: var(--ink);
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-      width: 150px;
-      background: rgba(243, 241, 234, 0.35);
-    }
-
-    .cmp-table tbody td {
-      padding: 14px 16px;
+    .stage-tab {
+      border: 0;
+      background: transparent;
+      padding: 6px 13px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
       color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .stage-tab:hover { color: var(--ink); }
+    .stage-tab[aria-selected="true"] {
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(20, 20, 19, 0.09);
+    }
+
+    .stage-body {
+      background: var(--bg-stone);
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+    .stage-body img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: opacity 0.2s ease;
+    }
+
+    .stage-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .stage-caption strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .stage-caption span {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+    .stage-caption-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      border-bottom: 1.5px solid var(--accent);
+      padding-bottom: 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .stage-caption-link:hover { color: var(--ink); }
+
+    /* Trust / Metrics Strip */
+    .trust-strip {
+      background: var(--bg-card);
+      border-block: 1px solid var(--border);
+      padding: 26px 0;
+    }
+    .trust-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+    .trust-metrics {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tm {
+      padding-left: 14px;
+      border-left: 2px solid var(--border);
+    }
+    .tm:first-child { border-left-color: var(--accent); }
+    .tm b {
+      display: block;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .tm span {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* Bands */
+    .band {
+      padding: 72px 0;
+      scroll-margin-top: calc(var(--header-h) + 12px);
       border-bottom: 1px solid var(--border);
-      vertical-align: top;
-      line-height: 1.58;
+    }
+    .band-white { background: var(--bg-card); }
+    .band-warm { background: var(--bg-stone); }
+
+    .band-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+    .band-kicker {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      margin-bottom: 8px;
+    }
+    .band-head h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      line-height: 1.24;
+    }
+    .band-head p {
+      margin-top: 10px;
+      font-size: 15px;
+      color: var(--ink-secondary);
+      max-width: 650px;
+    }
+    .band-more {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      border-bottom: 1.5px solid var(--accent);
+      padding-bottom: 2px;
+      white-space: nowrap;
+    }
+    .band-more:hover { color: var(--ink); }
+
+    /* Band 1: 3 Academies */
+    .acad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .acad-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .acad-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+    .acad-media {
+      aspect-ratio: 16 / 10;
+      background: var(--bg-stone-deep);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .acad-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .acad-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .acad-vendor {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .acad-vendor i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-wb { background: var(--slate); }
+    .dot-db { background: var(--accent); }
+    .dot-qw { background: var(--sage); }
+
+    .acad-card h3 {
+      font-size: 1.32rem;
+      margin-bottom: 8px;
+    }
+    .acad-card p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.68;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+    .acad-foot {
+      margin-top: auto;
+      padding-top: 13px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .acad-foot span { color: var(--ink-muted); font-family: var(--mono); font-size: 11.5px; }
+    .acad-foot strong { color: var(--accent-ink); font-weight: 600; white-space: nowrap; }
+
+    /* Band 2: Warm-Stone Delivery Showcase (NO dark void!) */
+    .wb-grid {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .wb-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wb-item {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .wb-item:hover { background: var(--bg-card); border-color: var(--border-strong); }
+    .wb-item[aria-selected="true"] {
+      background: var(--bg-card);
+      border-color: var(--accent);
+      box-shadow: 0 2px 12px rgba(217, 119, 87, 0.14);
+    }
+    .wb-item small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .wb-item[aria-selected="true"] small { color: var(--accent-ink); }
+    .wb-item strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
     }
 
-    .cmp-table tbody tr:last-child th,
-    .cmp-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Quiz Card */
-    .quiz-card {
+    .wb-principle {
+      margin-top: auto;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-subtle);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .wb-principle span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      margin-bottom: 6px;
+    }
+    .wb-principle p {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.62;
     }
 
-    .quiz-header {
+    .wb-preview {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+    }
+    .wb-shot {
+      aspect-ratio: 16 / 9;
+      background: var(--bg-stone-deep);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .wb-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .wb-detail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding: 18px 20px;
+      background: var(--bg-page);
+    }
+    .wb-detail > div {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .wb-detail h4 {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+    .wb-detail p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    .wb-action {
+      margin-top: auto;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
+      font-size: 13px;
     }
-
-    .quiz-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink-secondary);
+    .wb-action span { color: var(--ink-secondary); }
+    .wb-action a {
+      color: var(--accent-ink);
+      font-weight: 600;
+      white-space: nowrap;
+      border-bottom: 1.5px solid var(--accent);
+      padding-bottom: 1px;
     }
+    .wb-action a:hover { color: var(--ink); }
 
-    .quiz-dots {
-      display: flex;
-      gap: 6px;
+    /* Band 3: 4-Step Learning Path (Aligned bottom links) */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
     }
-
-    .quiz-dot {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-page);
-      color: var(--ink-secondary);
-      font-family: var(--mono);
-      font-size: 11px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-    }
-
-    .quiz-dot.is-current {
-      border-color: var(--ink);
-      background: var(--ink);
-      color: var(--bg-page);
-    }
-
-    .quiz-dot.is-correct {
-      border-color: var(--sage);
-      background: var(--sage-soft);
-      color: var(--sage);
-    }
-
-    .quiz-dot.is-wrong {
-      border-color: var(--rust);
-      background: var(--rust-soft);
-      color: var(--rust);
-    }
-
-    .quiz-stem {
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      line-height: 1.48;
-      color: var(--ink);
-      margin-bottom: 16px;
-    }
-
-    .quiz-options {
+    .step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--ink);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      margin-bottom: 16px;
+      height: 100%;
     }
-
-    .quiz-opt {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      width: 100%;
-      text-align: left;
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      font-size: 14px;
-      color: var(--ink);
-      line-height: 1.55;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
-    }
-
-    .quiz-opt:hover:not(:disabled) {
-      background: var(--bg-stone);
-      border-color: var(--border-strong);
-    }
-
-    .quiz-opt:disabled {
-      cursor: default;
-    }
-
-    .quiz-opt-key {
+    .step:first-child { border-top-color: var(--accent); }
+    .s-num {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
+      color: var(--accent-hover);
+      display: block;
+      margin-bottom: 10px;
     }
-
-    .quiz-opt.is-correct {
-      background: var(--sage-soft);
-      border-color: var(--sage);
-      color: #214031;
+    .step h3 {
+      font-family: var(--sans);
+      font-size: 16.5px;
+      font-weight: 650;
+      margin-bottom: 8px;
+      line-height: 1.4;
     }
-    .quiz-opt.is-correct .quiz-opt-key {
-      background: var(--sage);
-      border-color: var(--sage);
-      color: #fff;
-    }
-
-    .quiz-opt.is-wrong {
-      background: var(--rust-soft);
-      border-color: var(--rust);
-      color: #6b241b;
-    }
-    .quiz-opt.is-wrong .quiz-opt-key {
-      background: var(--rust);
-      border-color: var(--rust);
-      color: #fff;
-    }
-
-    .quiz-rationale {
-      background: var(--bg-stone);
-      border-left: 3px solid var(--sage);
-      border-radius: var(--radius-sm);
-      padding: 13px 16px;
+    .step p {
       font-size: 13.5px;
+      line-height: 1.68;
       color: var(--ink-secondary);
-      line-height: 1.65;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
-
-    .quiz-rationale.is-wrong-note {
-      border-left-color: var(--rust);
-    }
-
-    .quiz-rationale strong {
-      color: var(--ink);
-    }
-
-    .quiz-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .step-foot {
+      margin-top: auto;
       padding-top: 12px;
       border-top: 1px solid var(--border);
     }
+    .step-foot a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-ink);
+    }
+    .step-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-    .quiz-nav-group {
+    /* Band 4: Compare + Live Quiz */
+    .bento-2 {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .bento-panel {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 32px;
       display: flex;
-      gap: 8px;
+      flex-direction: column;
+    }
+    .bento-panel.accent {
+      background: var(--bg-stone);
+      border-color: var(--border-strong);
+    }
+    .bento-panel h3 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+    .bento-panel > p {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 20px;
+      line-height: 1.65;
     }
 
-    /* Section 07: Colophon / About */
+    .cmp-mini {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+    }
+    .cmp-mini caption {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      padding-bottom: 8px;
+    }
+    .cmp-mini th[scope="row"] {
+      text-align: left;
+      width: 112px;
+      padding: 14px 12px 14px 0;
+      border-top: 1px solid var(--border);
+      font-weight: 650;
+      font-size: 14px;
+      color: var(--ink);
+      vertical-align: top;
+    }
+    .cmp-mini td {
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      vertical-align: top;
+    }
+    .cmp-mini tr:last-child th,
+    .cmp-mini tr:last-child td {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-foot {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Live Quiz */
+    .q-text {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .q-opt {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .q-opt:hover:not(:disabled) { border-color: var(--ink); background: #fdfcf9; }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: var(--sage-soft); border-color: var(--sage); color: #214031; font-weight: 600; }
+    .q-opt.wrong { background: var(--rust-soft); border-color: var(--rust); color: #6b241b; }
+    .q-why {
+      display: none;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border-left: 3px solid var(--sage);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+    }
+    .q-why.show { display: block; }
+    .q-why strong { color: var(--ink); }
+
+    /* Band 5: Editorial Colophon */
     .colophon-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
       gap: 24px;
       align-items: stretch;
     }
-
     .colophon-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 24px;
+      padding: 26px 28px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-
-    .colophon-card h3 {
-      font-size: 1.25rem;
+    .colophon-card h2 {
+      font-size: clamp(1.4rem, 2.3vw, 1.85rem);
     }
-
     .colophon-card p {
-      font-size: 14px;
+      font-size: 14.5px;
+      line-height: 1.75;
       color: var(--ink-secondary);
-      line-height: 1.7;
     }
-
-    .colophon-meta-list {
+    .colophon-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+    .colophon-facts span::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 7px;
+      vertical-align: 2px;
+    }
+    .colophon-list {
       list-style: none;
       margin: 0;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       font-size: 13.5px;
     }
-
-    .colophon-meta-list li {
+    .colophon-list li {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 8px;
+      padding-bottom: 9px;
       border-bottom: 1px solid var(--border);
     }
+    .colophon-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .colophon-list .k { font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted); }
+    .colophon-list .v { font-weight: 500; color: var(--ink); text-align: right; }
 
-    .colophon-meta-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .colophon-meta-list span.k {
-      color: var(--ink-muted);
-      font-family: var(--mono);
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
-    .colophon-meta-list span.v {
-      color: var(--ink);
-      text-align: right;
-      font-weight: 500;
-    }
-
-    /* Footer */
+    /* Footer (Warm Stone Editorial) */
     .site-footer {
       background: var(--bg-stone-deep);
+      color: var(--ink-secondary);
+      padding: 56px 0 36px;
       border-top: 1px solid var(--border);
-      padding: 40px 24px 32px;
     }
-
-    .footer-inner {
-      max-width: 1220px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 28px;
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.45fr repeat(3, minmax(0, 1fr));
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border-strong);
     }
-
-    .footer-brand p {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      max-width: 380px;
-      margin-top: 10px;
-      line-height: 1.65;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 20px;
-      font-size: 13px;
+    .foot-desc {
+      margin-top: 12px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      max-width: 310px;
       color: var(--ink-secondary);
     }
-
-    .footer-links a:hover {
+    .foot-col h4 {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 650;
       color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      margin-bottom: 12px;
     }
-
-    .footer-bottom {
-      max-width: 1220px;
-      margin: 24px auto 0;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-strong);
+    .foot-col a {
+      display: block;
+      padding: 4px 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .foot-col a:hover { color: var(--accent-ink); }
+    .foot-bottom {
+      padding-top: 20px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
       font-size: 12.5px;
       color: var(--ink-muted);
     }
+    .foot-bottom a { color: var(--ink); font-weight: 500; }
+    .foot-bottom a:hover { color: var(--accent-ink); }
 
-    /* Detail Drawer Modal */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 20, 19, 0.36);
-      backdrop-filter: blur(2px);
-      z-index: 180;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.2s ease, visibility 0.2s ease;
-    }
-
-    .drawer-backdrop.is-open {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .detail-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: min(620px, 100vw);
-      height: 100vh;
-      height: 100dvh;
-      background: var(--bg-page);
-      border-left: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-drawer);
-      z-index: 190;
-      display: flex;
-      flex-direction: column;
-      transform: translateX(100%);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .detail-drawer.is-open {
-      transform: translateX(0);
-    }
-
-    .drawer-header {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-card);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .drawer-kicker {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--accent-hover);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 4px;
-    }
-
-    .drawer-title {
-      font-family: var(--serif);
-      font-size: 1.38rem;
-      line-height: 1.3;
-    }
-
-    .drawer-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg-page);
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .drawer-close:hover {
-      background: var(--bg-stone);
-    }
-
-    .drawer-body {
-      padding: 22px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      flex: 1;
-    }
-
-    .drawer-section-title {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-    }
-
-    .drawer-text {
-      font-size: 14.5px;
-      color: var(--ink-secondary);
-      line-height: 1.72;
-    }
-
-    .drawer-list {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 14px;
-      color: var(--ink);
-      line-height: 1.6;
-    }
-
-    .drawer-footer {
-      padding: 14px 22px;
-      border-top: 1px solid var(--border);
-      background: var(--bg-card);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--ink);
-      color: var(--bg-page);
-      font-size: 13px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(20, 20, 19, 0.22);
-      z-index: 250;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .toast.is-show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 1080px) {
-      .page-shell {
-        grid-template-columns: 1fr;
-        gap: 0;
-        padding-top: 24px;
-      }
-      .toc-rail {
-        display: none;
-      }
-      .mobile-toc {
-        display: block;
-      }
-      .roadmap-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .solutions-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .showcase-shell {
+    @media (max-width: 980px) {
+      .desktop-nav, .nav-ghost, .header-actions .btn-desktop-only, .brand-sub { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .acad-grid, .steps, .bento-2, .wb-grid, .colophon-grid, .foot-grid {
         grid-template-columns: 1fr;
       }
-      .showcase-principle {
-        margin-top: 4px;
-      }
+      .wb-detail { grid-template-columns: 1fr; }
+      .wb-principle { margin-top: 4px; }
+      .trust-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 960px) {
-      .desktop-nav,
-      .header-actions .btn-desktop-only {
-        display: none;
-      }
-      .menu-toggle {
-        display: inline-flex;
-      }
-      .brand-sub {
-        display: none;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .page-shell {
-        padding: 20px 16px 56px;
-      }
-      .header-inner {
-        padding: 0 16px;
-      }
-      .metrics-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-      .platform-grid,
-      .solutions-grid,
-      .roadmap-grid,
-      .spec-grid,
-      .colophon-grid {
-        grid-template-columns: 1fr;
-      }
-      .figure-topbar {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .figure-tabs {
-        width: 100%;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-      .figure-tab {
-        flex: 0 0 auto;
-        font-size: 12px;
-        padding: 6px 10px;
-      }
-      .figure-canvas {
-        padding: 12px;
-      }
-      .figure-caption {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 14px 16px;
-      }
-      .showcase-shell {
-        padding: 14px;
-      }
-      .showcase-panel {
-        padding: 14px;
-      }
-      .hero-title {
-        font-size: 1.82rem;
-        line-height: 1.28;
-      }
-
-      /* Stacked comparison table on mobile */
-      .cmp-table thead {
-        display: none;
-      }
-      .cmp-table,
-      .cmp-table tbody,
-      .cmp-table tr,
-      .cmp-table th,
-      .cmp-table td {
-        display: block;
-        width: 100% !important;
-      }
-      .cmp-table tbody tr {
-        border-bottom: 1px solid var(--border-strong);
-        padding: 12px 14px;
-      }
-      .cmp-table tbody tr:last-child {
-        border-bottom: none;
-      }
-      .cmp-table tbody th[scope="row"] {
-        background: transparent;
-        border-bottom: none;
-        padding: 0 0 8px;
-        font-size: 14px;
-        color: var(--accent-hover);
-      }
-      .cmp-table tbody td {
-        border-bottom: none;
-        padding: 5px 0;
-        display: grid;
-        grid-template-columns: 82px minmax(0, 1fr);
-        gap: 10px;
-        font-size: 13px;
-      }
-      .cmp-table tbody td::before {
-        content: attr(data-label);
-        font-family: var(--mono);
-        font-size: 11px;
-        color: var(--ink-muted);
-        padding-top: 2px;
-      }
-    }
-
-    @media print {
-      .site-header,
-      .toc-rail,
-      .mobile-toc,
-      .progress-bar,
-      .drawer-backdrop,
-      .detail-drawer,
-      .toast,
-      .filter-bar,
-      .btn,
-      .menu-toggle {
-        display: none !important;
-      }
-      .page-shell {
-        display: block;
-        max-width: 100%;
-        padding: 0;
-      }
-      body {
-        background: #fff;
-      }
-      .report-section {
-        break-inside: avoid-page;
-      }
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 32px); }
+      .hero { padding: 34px 0 42px; }
+      .hero-title { font-size: 1.85rem; line-height: 1.26; }
+      .band { padding: 48px 0; }
+      .stage-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .stage-tabs { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .stage-tab { flex: 0 0 auto; font-size: 12px; padding: 6px 10px; }
+      .stage-caption { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 16px; }
+      .trust-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .tm:last-child { grid-column: 1 / -1; }
+      .bento-panel { padding: 22px 18px; }
+      .cmp-mini th[scope="row"],
+      .cmp-mini td { display: block; width: 100%; border-top: none; padding: 3px 0; }
+      .cmp-mini tr { display: block; border-top: 1px solid var(--border); padding: 12px 0; }
+      .cmp-mini tr:last-child { border-bottom: 1px solid var(--border); }
     }
   </style>
 </head>
@@ -1934,10 +1068,9 @@
   <a href="#main-content" class="skip-link">跳至正文内容</a>
   <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
 
-  <!-- Sticky Editorial Header -->
   <header class="site-header">
-    <div class="header-inner">
-      <a href="#top" class="brand" aria-label="Dylan AI Research 首页">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Dylan AI Research 首页">
         <span class="brand-mark" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
             <path d="M5 19L12 5l7 14" stroke="#D97757" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1945,20 +1078,20 @@
           </svg>
         </span>
         <span>Dylan AI Research</span>
-        <span class="brand-sub">Field Report</span>
+        <span class="brand-sub">Field Portal</span>
       </a>
 
       <nav class="desktop-nav" aria-label="主导航">
-        <a href="#overview">报告概览</a>
-        <a href="#academies">三大工作台</a>
-        <a href="#workbench">实战拆解</a>
-        <a href="#solutions">方案检索库</a>
-        <a href="#compare">选型对照</a>
-        <a href="#quiz">FDE 自测</a>
+        <a href="#academies">三大专区</a>
+        <a href="#workbench">实战演示</a>
+        <a href="#roadmap">学习路径</a>
+        <a href="solutions.html?platform=all">解决方案库</a>
+        <a href="compare.html">选型对照</a>
       </nav>
 
       <div class="header-actions">
-        <a href="#quiz" class="btn btn-primary btn-sm btn-desktop-only">开始 FDE 自测</a>
+        <a class="nav-ghost" href="quiz.html">FDE 认证题库</a>
+        <a class="btn btn-primary btn-sm btn-desktop-only" href="solutions.html?platform=all">开始学习 →</a>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="打开导航菜单">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -1970,1364 +1103,346 @@
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <nav aria-label="移动端导航">
-      <a href="#overview"><span>报告概览与实景视图</span><span class="mono-idx">00</span></a>
-      <a href="#metrics"><span>核心观测指标</span><span class="mono-idx">01</span></a>
-      <a href="#academies"><span>三大官方工作台体系</span><span class="mono-idx">02</span></a>
-      <a href="#workbench"><span>实战交付标准与拆解</span><span class="mono-idx">03</span></a>
-      <a href="#roadmap"><span>四步落地研究框架</span><span class="mono-idx">04</span></a>
-      <a href="#solutions"><span>跨平台精选方案库</span><span class="mono-idx">05</span></a>
-      <a href="#compare"><span>选型对照与 FDE 自测</span><span class="mono-idx">06</span></a>
-      <a href="#about"><span>出版说明与版本</span><span class="mono-idx">07</span></a>
+      <a href="#academies"><span>三大官方专区</span><span class="mono-idx">01</span></a>
+      <a href="#workbench"><span>实战交付演示</span><span class="mono-idx">02</span></a>
+      <a href="#roadmap"><span>四步学习路径</span><span class="mono-idx">03</span></a>
+      <a href="solutions.html?platform=all"><span>全部 836 套解决方案</span><span class="mono-idx">↗</span></a>
+      <a href="compare.html"><span>三平台选型对照</span><span class="mono-idx">↗</span></a>
+      <a href="quiz.html"><span>FDE 认证题库（152 题）</span><span class="mono-idx">↗</span></a>
     </nav>
     <div class="mobile-drawer-actions">
-      <a href="#solutions" class="btn btn-outline btn-sm">检索方案库</a>
-      <a href="#quiz" class="btn btn-primary btn-sm">开始自测</a>
+      <a class="btn btn-outline btn-sm" href="compare.html">选型对照</a>
+      <a class="btn btn-primary btn-sm" href="solutions.html?platform=all">开始学习</a>
     </div>
   </div>
 
-  <!-- Main Two-Column Shell -->
-  <div class="page-shell">
-    <!-- Left Sticky TOC -->
-    <aside class="toc-rail" aria-label="报告目录">
-      <span class="toc-label">On This Page · 目录</span>
-      <ul class="toc-list" id="toc-list">
-        <li><a class="toc-link is-active" href="#overview"><span class="toc-num">00</span><span>报告概览与视图</span></a></li>
-        <li><a class="toc-link" href="#metrics"><span class="toc-num">01</span><span>核心观测指标</span></a></li>
-        <li><a class="toc-link" href="#academies"><span class="toc-num">02</span><span>三大工作台体系</span></a></li>
-        <li><a class="toc-link" href="#workbench"><span class="toc-num">03</span><span>实战交付拆解</span></a></li>
-        <li><a class="toc-link" href="#roadmap"><span class="toc-num">04</span><span>四步落地框架</span></a></li>
-        <li><a class="toc-link" href="#solutions"><span class="toc-num">05</span><span>跨平台方案库</span></a></li>
-        <li><a class="toc-link" href="#compare"><span class="toc-num">06</span><span>选型矩阵与自测</span></a></li>
-        <li><a class="toc-link" href="#about"><span class="toc-num">07</span><span>出版与离线说明</span></a></li>
-      </ul>
-
-      <div class="toc-tools">
-        <button type="button" class="toc-tool-btn" id="btn-copy-url">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>复制分享链接</span>
-        </button>
-        <button type="button" class="toc-tool-btn" id="btn-print-report">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          <span>打印 / 导出 PDF</span>
-        </button>
-      </div>
-    </aside>
-
-    <!-- Report Content -->
-    <main class="report-main" id="main-content">
-      <!-- Mobile Collapsible TOC -->
-      <details class="mobile-toc">
-        <summary>
-          <span>ON THIS PAGE · 快速跳转目录</span>
-          <span>▾</span>
-        </summary>
-        <div class="mobile-toc-grid">
-          <a href="#overview">00 报告概览</a>
-          <a href="#metrics">01 核心指标</a>
-          <a href="#academies">02 三大工作台</a>
-          <a href="#workbench">03 实战拆解</a>
-          <a href="#roadmap">04 四步框架</a>
-          <a href="#solutions">05 方案检索库</a>
-          <a href="#compare">06 选型与自测</a>
-          <a href="#about">07 出版说明</a>
-        </div>
-      </details>
-
-      <!-- Section 00: Hero & Figure 1 -->
-      <section class="report-section" id="overview">
-        <div class="hero-eyebrow">
-          <span class="dot-tag">Research Report</span>
-          <span>Enterprise AI Workbench &amp; FDE Practice</span>
-          <span>2026 年 12 月</span>
-        </div>
-
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <a class="hero-eyebrow-link" href="qwenwork/index.html">
+          <span class="new-dot">上新</span>
+          <span>千问办公 271 篇指南与案例上线，全平台 836 套方案支持联合检索 →</span>
+        </a>
         <h1 class="hero-title">企业级 AI 落地，从真实业务工作台出发</h1>
-
         <p class="hero-abstract">
-          本报告聚焦当前企业应用最密集的三大官方工作台生态——腾讯系 <strong>WorkBuddy</strong>、字节 / 飞书系 <strong>豆包工作</strong> 与阿里 / 钉钉系 <strong>千问办公</strong>。不同于泛化的工具清单，我们以<strong>前沿部署工程师（FDE）交付标准</strong>为主线，把输入校准、提示词模板、产出边界与人工复核清单整合为可离线查阅、单页闭环的交互式研究手册。
+          系统收录腾讯 WorkBuddy、字节豆包工作与阿里千问办公三大官方体系。从快速上手、Skill 封装到垂直行业交付验收，直接查图解、复刻提示词。
         </p>
-
-        <div class="hero-meta">
-          <span><strong>发布署名：</strong>Dylan AI Research</span>
-          <span><strong>文档形态：</strong>单文件零依赖 · 全闭环交互版</span>
-          <span><strong>内置模块：</strong>12 套精选方案 · 可复制提示词 · 5 题自测</span>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="solutions.html?platform=all">探索 836 套解决方案</a>
+          <a class="btn btn-outline" href="compare.html">三平台选型对照 →</a>
         </div>
 
-        <div class="hero-cta-row">
-          <a href="#solutions" class="btn btn-primary">浏览跨平台方案库</a>
-          <a href="#compare" class="btn btn-outline">查看三平台选型对照 →</a>
-        </div>
-
-        <!-- Figure 1 -->
-        <figure class="figure-frame" style="margin:0;">
-          <div class="figure-topbar">
-            <span class="figure-label">Figure 1 · 三大工作台典型交付架构视图</span>
-            <div class="figure-tabs" role="tablist" aria-label="三大工作台实景视图切换">
-              <button type="button" class="figure-tab" role="tab" id="fig-tab-qwen" aria-selected="true" aria-controls="fig-panel" data-stage="qwen">千问办公 · 经营看板</button>
-              <button type="button" class="figure-tab" role="tab" id="fig-tab-wb" aria-selected="false" aria-controls="fig-panel" data-stage="wb" tabindex="-1">WorkBuddy · 企业智能体</button>
-              <button type="button" class="figure-tab" role="tab" id="fig-tab-db" aria-selected="false" aria-controls="fig-panel" data-stage="db" tabindex="-1">豆包工作 × 飞书实战</button>
+        <figure class="stage" style="margin:0;" aria-label="三大工作台实拍预览">
+          <div class="stage-bar">
+            <span class="stage-fig-label">Figure 1 · 三大工作台实拍交付视图</span>
+            <div class="stage-tabs" role="tablist" aria-label="切换工作台预览">
+              <button type="button" class="stage-tab" role="tab" id="stage-tab-qw" aria-selected="true" aria-controls="stage-panel" data-stage="qw">千问办公 · 经营看板</button>
+              <button type="button" class="stage-tab" role="tab" id="stage-tab-wb" aria-selected="false" aria-controls="stage-panel" data-stage="wb" tabindex="-1">WorkBuddy · 企业智能体</button>
+              <button type="button" class="stage-tab" role="tab" id="stage-tab-db" aria-selected="false" aria-controls="stage-panel" data-stage="db" tabindex="-1">豆包工作 × 飞书实战</button>
             </div>
           </div>
-
-          <div class="figure-canvas" id="fig-panel" role="tabpanel" aria-labelledby="fig-tab-qwen"></div>
-
-          <figcaption class="figure-caption">
-            <div class="figure-caption-text">
-              <h3 id="stage-title">淘宝与天猫两店近 7 天经营看板</h3>
-              <p id="stage-desc">统一统计周期与访客去重口径，输出可直接汇报的指标对比视图与结构化经营结论。</p>
+          <div class="stage-body" id="stage-panel" role="tabpanel" aria-labelledby="stage-tab-qw">
+            <img id="stage-img" src="assets/home/scene-ecom-dashboard.jpg" alt="千问办公两店经营看板演示界面">
+          </div>
+          <figcaption class="stage-caption">
+            <div>
+              <strong id="stage-title">淘宝与天猫两店近 7 天经营看板</strong>
+              <span id="stage-desc">授权读取两店成交、流量、商品与推广数据，输出口径一致的对比视图与可复制提示词。</span>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" id="stage-open-btn">展开图文拆解与提示词 →</button>
+            <a class="stage-caption-link" id="stage-link" href="qwenwork/cases/ind-ecommerce-01.html">查看图文拆解与提示词 →</a>
           </figcaption>
         </figure>
-      </section>
+      </div>
+    </section>
 
-      <!-- Section 01: Core Metrics -->
-      <section class="report-section" id="metrics">
-        <span class="section-kicker">01 · Executive Snapshot</span>
-        <h2 class="section-title">核心观测维度与报告覆盖范围</h2>
-        <p class="section-lead">围绕「工具选型—场景落地—交付验收」三个核心问题，本手册提炼出以下四项结构化基线指标。</p>
-
-        <div class="metrics-grid">
-          <div class="metric-card">
-            <span class="metric-value">03</span>
-            <span class="metric-name">官方企业工作台</span>
-            <span class="metric-note">覆盖 WorkBuddy、豆包工作与千问办公三大主流办公生态</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-value">12</span>
-            <span class="metric-name">精选闭环方案卡</span>
-            <span class="metric-note">内嵌完整背景、执行步骤、可复制提示词与复核清单</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-value">06</span>
-            <span class="metric-name">高频垂直业务域</span>
-            <span class="metric-note">电商、制造、法务、研发、治理与组织协作全覆盖</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-value">04</span>
-            <span class="metric-name">阶段 FDE 闭环</span>
-            <span class="metric-note">从首任务跑通、Skill 封装到边界复核与安全验收</span>
-          </div>
+    <!-- TRUST / COVERAGE STRIP -->
+    <section class="trust-strip" aria-label="全量收录指标">
+      <div class="container">
+        <span class="trust-label">覆盖国内三大主流企业级 AI 工作台全量内容</span>
+        <div class="trust-metrics">
+          <div class="tm"><b>3</b><span>官方工作台</span></div>
+          <div class="tm"><b>187</b><span>课程与使用指南</span></div>
+          <div class="tm"><b>80</b><span>节长视频精编</span></div>
+          <div class="tm"><b>836</b><span>实战方案</span></div>
+          <div class="tm"><b>829</b><span>可复制提示词</span></div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Section 02: Three Ecosystems -->
-      <section class="report-section" id="academies">
-        <span class="section-kicker">02 · Platform Landscape</span>
-        <h2 class="section-title">三大官方工作台体系</h2>
-        <p class="section-lead">企业选型的关键并非比较单点模型跑分，而是判断 AI 是否能以最低摩擦接入既有权限、文档与协作流。</p>
-
-        <div class="platform-grid">
-          <article class="platform-card">
-            <span class="platform-badge badge-wb">腾讯系 · WorkBuddy</span>
-            <h3>WorkBuddy 体系</h3>
-            <p class="desc">聚焦桌面端 Agent 执行、多工具编排与 FDE 工程化治理，适合需要权限可控与 SOP 固化的团队。</p>
-            <ul class="platform-points">
-              <li>强于本地文件批处理与任务流自动化</li>
-              <li>强调权限隔离、审计日志与敏感词拦截</li>
-              <li>适合研发运维、合规风控与管理中台</li>
-            </ul>
-            <div class="card-footer-actions">
-              <button type="button" class="text-link-btn" data-open-platform="workbuddy">查看体系档案 →</button>
-              <button type="button" class="btn btn-ghost btn-sm" data-filter-platform="workbuddy">筛选方案</button>
-            </div>
-          </article>
-
-          <article class="platform-card">
-            <span class="platform-badge badge-db">字节 / 飞书系 · 豆包工作</span>
-            <h3>豆包工作体系</h3>
-            <p class="desc">深度绑定飞书文档、多维表格与会议妙记，擅长多模态内容生产与高频跨部门信息流转。</p>
-            <ul class="platform-points">
-              <li>从会议纪要到待办派发一气呵成</li>
-              <li>天然适配知识库检索与图文周报生成</li>
-              <li>适合市场品牌、产品运营与销售支持</li>
-            </ul>
-            <div class="card-footer-actions">
-              <button type="button" class="text-link-btn" data-open-platform="doubao">查看体系档案 →</button>
-              <button type="button" class="btn btn-ghost btn-sm" data-filter-platform="doubao">筛选方案</button>
-            </div>
-          </article>
-
-          <article class="platform-card">
-            <span class="platform-badge badge-qw">阿里 / 钉钉系 · 千问办公</span>
-            <h3>千问办公体系</h3>
-            <p class="desc">侧重经营数据分析、垂直行业模板与钉钉流程协同，在电商、制造、法务等重规则场景尤为稳健。</p>
-            <ul class="platform-points">
-              <li>表格透视、经营看板与指标口径校验</li>
-              <li>沉淀大量垂直行业 SOP 与审核清单</li>
-              <li>适合电商操盘、工厂质检与财务法务</li>
-            </ul>
-            <div class="card-footer-actions">
-              <button type="button" class="text-link-btn" data-open-platform="qwenwork">查看体系档案 →</button>
-              <button type="button" class="btn btn-ghost btn-sm" data-filter-platform="qwenwork">筛选方案</button>
-            </div>
-          </article>
+    <!-- BAND 1: 3 ACADEMIES -->
+    <section class="band band-white" id="academies">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <span class="band-kicker">01 · Platform Hubs</span>
+            <h2>三大官方体系，一站学透</h2>
+            <p>每个专区均配备完整目录、学习图谱、高清操作图解与站内方案库，按你的团队生态直接切入。</p>
+          </div>
+          <a class="band-more" href="compare.html">不确定先学哪个？看选型对照 →</a>
         </div>
-      </section>
+        <div class="acad-grid">
+          <a class="acad-card" href="workbuddy.html">
+            <div class="acad-media"><img src="assets/home/scene-workbuddy-agent.jpg" alt="WorkBuddy 企业智能体配置后台" loading="lazy"></div>
+            <div class="acad-body">
+              <div class="acad-vendor"><i class="dot-wb"></i>腾讯系 · 桌面 Agent 与 FDE</div>
+              <h3>WorkBuddy 专区</h3>
+              <p>聚焦本地文件批处理、MCP 连接器、私有模型部署与企业安全治理，配套可下载的 Skill 包、示例数据与 152 道认证真题。</p>
+              <div class="acad-foot"><span>45 门课程实践 · 278 套方案</span><strong>进入专区 →</strong></div>
+            </div>
+          </a>
+          <a class="acad-card" href="doubao/index.html">
+            <div class="acad-media"><img src="assets/home/scene-doubao-feishu.jpg" alt="豆包工作与飞书短视频创意实操" loading="lazy"></div>
+            <div class="acad-body">
+              <div class="acad-vendor"><i class="dot-db"></i>字节 / 飞书系 · 协作与多模态</div>
+              <h3>豆包工作专区</h3>
+              <p>完整梳理 4 层 8 阶 28 模块学习路径，涵盖 30 节共 42.3 小时培训与高手直播精编、飞书套件协同及 7×24h AI 同事。</p>
+              <div class="acad-foot"><span>115 篇教程 · 314 套方案</span><strong>进入专区 →</strong></div>
+            </div>
+          </a>
+          <a class="acad-card" href="qwenwork/index.html">
+            <div class="acad-media"><img src="assets/home/scene-mfg-sop.jpg" alt="千问办公产线装配视频转 SOP 演示" loading="lazy"></div>
+            <div class="acad-body">
+              <div class="acad-vendor"><i class="dot-qw"></i>阿里 / 钉钉系 · 垂直行业落地</div>
+              <h3>千问办公专区</h3>
+              <p>收录 27 篇官方使用指南与千问办公 2.0 资料空间玩法，重点拆解电商、制造与法律三大垂直行业场景及 153 个真实案例。</p>
+              <div class="acad-foot"><span>27 篇指南 · 244 套案例</span><strong>进入专区 →</strong></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
 
-      <!-- Section 03: Workbench Delivery Showcase -->
-      <section class="report-section" id="workbench">
-        <span class="section-kicker">03 · Delivery Standards</span>
-        <h2 class="section-title">不只是看教程，直接复刻交付标准</h2>
-        <p class="section-lead">每一项企业任务在进入自动化前，都应明确「输入材料、核心交付、复核边界」三元契约。点击左侧场景切换完整拆解。</p>
+    <!-- BAND 2: WARM-STONE DELIVERY SHOWCASE -->
+    <section class="band band-warm" id="workbench">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <span class="band-kicker">02 · Delivery Standards</span>
+            <h2>不只是看教程，直接复刻交付标准</h2>
+            <p>每一类高频企业场景都明确列出输入材料、预期交付产物与人工复核边界，拿到手就能进项目。</p>
+          </div>
+          <a class="band-more" href="solutions.html?platform=all">跨平台检索全部 836 套 →</a>
+        </div>
 
-        <div class="showcase-shell">
-          <div class="showcase-sidebar">
-            <div class="wb-tablist" role="tablist" aria-label="行业交付案例切换">
-              <button type="button" class="wb-tab" role="tab" id="wb-tab-ecom" aria-selected="true" aria-controls="wb-panel" data-wb="ecom">
-                <div class="wb-tab-meta"><span>电商运营</span><span>千问办公</span></div>
-                <div class="wb-tab-title">多店铺 7 天经营对比看板</div>
-                <div class="wb-tab-sub">统一周期与口径，输出异常波动归因</div>
+        <div class="wb-grid">
+          <div class="wb-sidebar">
+            <div class="wb-list" role="tablist" aria-label="行业交付案例切换">
+              <button type="button" class="wb-item" role="tab" id="wb-tab-ecom" aria-selected="true" aria-controls="wb-panel" data-wb="ecom">
+                <small>电商行业 · 千问办公</small>
+                <strong>淘宝 / 天猫双店近 7 天经营看板</strong>
               </button>
-
-              <button type="button" class="wb-tab" role="tab" id="wb-tab-mfg" aria-selected="false" aria-controls="wb-panel" data-wb="mfg" tabindex="-1">
-                <div class="wb-tab-meta"><span>生产制造</span><span>千问办公</span></div>
-                <div class="wb-tab-title">产线异常 SOP 与交接简报</div>
-                <div class="wb-tab-sub">整合班组日志，自动生成根因排查表</div>
+              <button type="button" class="wb-item" role="tab" id="wb-tab-mfg" aria-selected="false" aria-controls="wb-panel" data-wb="mfg" tabindex="-1">
+                <small>制造行业 · 千问办公</small>
+                <strong>产线装配视频自动转分镜 SOP</strong>
               </button>
-
-              <button type="button" class="wb-tab" role="tab" id="wb-tab-legal" aria-selected="false" aria-controls="wb-panel" data-wb="legal" tabindex="-1">
-                <div class="wb-tab-meta"><span>法律合规</span><span>千问办公</span></div>
-                <div class="wb-tab-title">合同红线比对与修订批注</div>
-                <div class="wb-tab-sub">定位违约责任缺口，逐条生成修改意见</div>
+              <button type="button" class="wb-item" role="tab" id="wb-tab-legal" aria-selected="false" aria-controls="wb-panel" data-wb="legal" tabindex="-1">
+                <small>法律行业 · 千问办公</small>
+                <strong>批量立案扫描件拆分为分户材料包</strong>
               </button>
-
-              <button type="button" class="wb-tab" role="tab" id="wb-tab-gov" aria-selected="false" aria-controls="wb-panel" data-wb="gov" tabindex="-1">
-                <div class="wb-tab-meta"><span>企业治理</span><span>WorkBuddy</span></div>
-                <div class="wb-tab-title">Agent 权限审计与审批门控</div>
-                <div class="wb-tab-sub">高风险动作强制人工确认，留痕可溯源</div>
+              <button type="button" class="wb-item" role="tab" id="wb-tab-agent" aria-selected="false" aria-controls="wb-panel" data-wb="agent" tabindex="-1">
+                <small>企业治理 · WorkBuddy</small>
+                <strong>企业级 Agent 知识库与权限配置</strong>
               </button>
             </div>
-
-            <div class="showcase-principle">
-              <div class="p-label">FDE Verification Rule</div>
-              <p><strong>验证交付的双重目标：</strong>不仅要确认输出结果在业务口径上准确可用，还必须明确哪些决策边界只能由人类专家签字放行。</p>
+            <div class="wb-principle">
+              <span>FDE Verification Note</span>
+              <p>每项案例均保留原始口径核验与人工复核边界：不仅展示如何高效生成，也标注哪些步骤不能由模型直接拍板。</p>
             </div>
           </div>
 
-          <div class="showcase-panel" id="wb-panel" role="tabpanel" aria-labelledby="wb-tab-ecom">
-            <div class="wb-visual" id="wb-visual"></div>
-
-            <div class="spec-grid">
-              <div class="spec-box">
-                <span class="spec-box-label">01 · 输入材料</span>
-                <p id="wb-input"></p>
-              </div>
-              <div class="spec-box">
-                <span class="spec-box-label">02 · 核心交付</span>
-                <p id="wb-output"></p>
-              </div>
-              <div class="spec-box">
-                <span class="spec-box-label">03 · 复核边界</span>
-                <p id="wb-boundary"></p>
-              </div>
+          <div class="wb-preview" id="wb-panel" role="tabpanel" aria-labelledby="wb-tab-ecom">
+            <div class="wb-shot"><img id="wb-img" src="assets/home/scene-ecom-dashboard.jpg" alt="淘宝 / 天猫双店近 7 天经营看板预览" loading="lazy"></div>
+            <div class="wb-detail">
+              <div><h4>输入材料</h4><p id="wb-in">淘宝、天猫两家店铺授权后的近 7 天成交、流量、商品与推广经营数据。</p></div>
+              <div><h4>核心交付</h4><p id="wb-out">支持分店切换的统一经营看板、指标口径核对说明与异常波动提示。</p></div>
+              <div><h4>复核边界</h4><p id="wb-rule">两店采用同一统计周期，访客不做跨店去重相加，演示数据须明确标注。</p></div>
             </div>
-
-            <div class="prompt-preview">
-              <div class="prompt-head">
-                <span>Core Prompt Excerpt · 可直接复制</span>
-                <button type="button" class="btn btn-outline btn-sm" id="wb-copy-btn">复制提示词</button>
-              </div>
-              <pre class="prompt-code" id="wb-prompt"></pre>
-            </div>
-
-            <div class="panel-footer">
-              <span id="wb-footnote">示例数据仅供流程与口径演示</span>
-              <button type="button" class="btn btn-primary btn-sm" id="wb-detail-btn">展开完整案例与验收清单 →</button>
+            <div class="wb-action">
+              <span id="wb-meta">含完整 6 步实操拆解、高清分步图解与一键复制提示词</span>
+              <a id="wb-link" href="qwenwork/cases/ind-ecommerce-01.html">打开完整案例 →</a>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Section 04: 4-Step Roadmap -->
-      <section class="report-section" id="roadmap">
-        <span class="section-kicker">04 · Adoption Framework</span>
-        <h2 class="section-title">四步掌握企业 AI 落地</h2>
-        <p class="section-lead">遵循由小到大、先验证再固化的渐进路线，避免一次性上马大而全平台导致的组织排异。</p>
-
-        <div class="roadmap-grid">
-          <article class="step-card">
-            <span class="step-num">STEP 01</span>
-            <h3>跑通第一个高确定性任务</h3>
-            <p>选取每周重复出现、有明确正误标准的文档整理或表格汇总任务，先验证真实提效幅度。</p>
-            <div class="step-action">
-              <button type="button" class="text-link-btn" data-open-step="0">查看阶段清单 →</button>
-            </div>
+    <!-- BAND 3: 4-STEP ROADMAP -->
+    <section class="band" id="roadmap">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <span class="band-kicker">03 · Learning Path</span>
+            <h2>四步掌握企业 AI 落地</h2>
+            <p>无论你是零基础业务同事，还是负责落地的 FDE 工程师，都可以沿着这条路径逐层进阶。</p>
+          </div>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="s-num">STEP 01</span>
+            <h3>跑通第一个任务</h3>
+            <p>理清三大工作台与个人版 AI 的边界，完成安装授权，交付第一份总结、表格或报告。</p>
+            <div class="step-foot"><a href="courses/2128452387520569344.html">从入门第一课开始 →</a></div>
           </article>
-
-          <article class="step-card">
-            <span class="step-num">STEP 02</span>
+          <article class="step">
+            <span class="s-num">STEP 02</span>
             <h3>工作流与 Skill 封装</h3>
-            <p>将经过验证的提示词结构、输入模板、格式规范与异常处理规则打包为团队可复用 Skill，消除因人而异的发挥波动。</p>
-            <div class="step-action">
-              <button type="button" class="text-link-btn" data-open-step="1">学习 Skill 封装 →</button>
-            </div>
+            <p>打通飞书 / 钉钉 / 本地文档，把每周重复动作沉淀为可一键唤起的专属技能与自动任务。</p>
+            <div class="step-foot"><a href="doubao/analysis.html#stage-4">学习 Skill 封装 →</a></div>
           </article>
-
-          <article class="step-card">
-            <span class="step-num">STEP 03</span>
+          <article class="step">
+            <span class="s-num">STEP 03</span>
             <h3>垂直行业与岗位实战</h3>
-            <p>结合电商、制造、法务、研发等真实业务数据口径，把单点 Skill 串联成端到端岗位协作成品。</p>
-            <div class="step-action">
-              <button type="button" class="text-link-btn" data-open-step="2">查看岗位矩阵 →</button>
-            </div>
+            <p>按电商、制造、法律、财务、HR、营销等真实场景复刻 836 套成熟方案与提示词模板。</p>
+            <div class="step-foot"><a href="solutions.html?platform=all">进入方案库实操 →</a></div>
           </article>
-
-          <article class="step-card">
-            <span class="step-num">STEP 04</span>
+          <article class="step">
+            <span class="s-num">STEP 04</span>
             <h3>安全治理与 FDE 验收</h3>
-            <p>建立敏感信息脱敏、人工复核门控、版本回滚与业务 ROI 评估表，完成从试点到生产部署。</p>
-            <div class="step-action">
-              <button type="button" class="text-link-btn" data-open-step="3">查看验收标准 →</button>
-            </div>
+            <p>掌握权限管控、评测基准、失败案例沉淀与客户验收规范，完成 152 道认证真题检测。</p>
+            <div class="step-foot"><a href="quiz.html">进入备考练习 →</a></div>
           </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Section 05: Closed-Loop Solution Directory -->
-      <section class="report-section" id="solutions">
-        <span class="section-kicker">05 · Curated Solution Library</span>
-        <h2 class="section-title">跨平台精选方案检索库</h2>
-        <p class="section-lead">所有方案已内置于本页数据层，支持按工作台、业务领域与关键词实时筛选；点击任意卡片即可在右侧抽屉展开完整提示词与复核清单。</p>
-
-        <div class="filter-bar">
-          <div class="filter-top-row">
-            <div class="search-wrap">
-              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="search" class="search-input" id="sol-search" placeholder="搜索场景或关键词（如：合同、周报）" aria-label="搜索解决方案" />
+    <!-- BAND 4: COMPARE + LIVE QUIZ -->
+    <section class="band band-white">
+      <div class="container">
+        <div class="bento-2">
+          <div class="bento-panel">
+            <h3>三平台怎么选？</h3>
+            <p>根据企业现有的协同底座、合规要求与核心业务场景快速判断切入点。</p>
+            <table class="cmp-mini">
+              <caption>Table 1 · 三大官方工作台核心差异速览</caption>
+              <tbody>
+                <tr>
+                  <th scope="row">WorkBuddy</th>
+                  <td>重本地文件处理、私有模型与通用 Skill 落地，FDE 治理与认证体系最完整。</td>
+                </tr>
+                <tr>
+                  <th scope="row">豆包工作</th>
+                  <td>深度融入飞书文档与多维表格，兼顾短视频、漫剧与营销全案多模态创作。</td>
+                </tr>
+                <tr>
+                  <th scope="row">千问办公</th>
+                  <td>打通钉钉、宜搭与资料空间，电商经营、制造 SOP 与法律审查沉淀极深。</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="panel-foot">
+              <a class="btn btn-outline" href="compare.html">查看完整选型对照表 →</a>
             </div>
-            <span class="filter-count" id="sol-count">显示 12 / 12 套方案</span>
           </div>
 
-          <div class="pill-row" role="group" aria-label="按工作台筛选">
-            <span class="pill-group-label">平台</span>
-            <button type="button" class="pill-btn is-active" data-platform-filter="all">全部平台</button>
-            <button type="button" class="pill-btn" data-platform-filter="workbuddy">WorkBuddy</button>
-            <button type="button" class="pill-btn" data-platform-filter="doubao">豆包工作</button>
-            <button type="button" class="pill-btn" data-platform-filter="qwenwork">千问办公</button>
-          </div>
-
-          <div class="pill-row" role="group" aria-label="按业务领域筛选">
-            <span class="pill-group-label">领域</span>
-            <button type="button" class="pill-btn is-active" data-domain-filter="all">全部领域</button>
-            <button type="button" class="pill-btn" data-domain-filter="电商运营">电商运营</button>
-            <button type="button" class="pill-btn" data-domain-filter="生产制造">生产制造</button>
-            <button type="button" class="pill-btn" data-domain-filter="法律合规">法律合规</button>
-            <button type="button" class="pill-btn" data-domain-filter="研发效能">研发效能</button>
-            <button type="button" class="pill-btn" data-domain-filter="企业治理">企业治理</button>
-            <button type="button" class="pill-btn" data-domain-filter="组织协作">组织协作</button>
-          </div>
-        </div>
-
-        <div class="solutions-grid" id="solutions-grid"></div>
-      </section>
-
-      <!-- Section 06: Comparison Table & FDE Quiz -->
-      <section class="report-section" id="compare">
-        <span class="section-kicker">06 · Decision Matrix &amp; Self-Check</span>
-        <h2 class="section-title">三平台选型矩阵</h2>
-        <p class="section-lead">在启动采购或试点前，用一张统一维度的矩阵快速对齐 IT、业务负责人与安全团队的预期。</p>
-
-        <div class="table-wrap">
-          <table class="cmp-table">
-            <caption>Table 1 · WorkBuddy、豆包工作与千问办公五维选型对照（依据企业真实落地场景整理）</caption>
-            <thead>
-              <tr>
-                <th scope="col">评估维度</th>
-                <th scope="col">WorkBuddy（腾讯系）</th>
-                <th scope="col">豆包工作（字节 / 飞书系）</th>
-                <th scope="col">千问办公（阿里 / 钉钉系）</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">核心定位</th>
-                <td data-label="WorkBuddy">桌面 Agent 执行与企业级工程化工作台</td>
-                <td data-label="豆包工作">文档协作、多模态创作与知识流助手</td>
-                <td data-label="千问办公">经营数据分析与垂直行业业务工作台</td>
-              </tr>
-              <tr>
-                <th scope="row">最佳适用组织</th>
-                <td data-label="WorkBuddy">重视安全隔离、研发运维与内控规范的中大型团队</td>
-                <td data-label="豆包工作">重度使用飞书文档、多维表格与敏捷沟通的团队</td>
-                <td data-label="千问办公">电商、制造、零售与使用钉钉流程的业务型企业</td>
-              </tr>
-              <tr>
-                <th scope="row">核心优势场景</th>
-                <td data-label="WorkBuddy">权限审计、批处理脚本、SOP 执行门控</td>
-                <td data-label="豆包工作">会议纪要转待办、多维表自动化、图文周报</td>
-                <td data-label="千问办公">多店看板、口径核验、产线简报与合同初筛</td>
-              </tr>
-              <tr>
-                <th scope="row">关键生态集成</th>
-                <td data-label="WorkBuddy">本地文件环境、企业微信协作与内部 API</td>
-                <td data-label="豆包工作">飞书文档、多维表格、日历、妙记与机器人</td>
-                <td data-label="千问办公">钉钉组织架构、审批流、报表与行业知识库</td>
-              </tr>
-              <tr>
-                <th scope="row">落地注意事项</th>
-                <td data-label="WorkBuddy">提前划定 Agent 可读写目录与高危审批阈值</td>
-                <td data-label="豆包工作">统一知识库目录命名，防止过期文档污染回答</td>
-                <td data-label="千问办公">上线前固化指标计算口径与财务法务人工复核点</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- FDE Quiz -->
-        <div id="quiz" style="scroll-margin-top: 84px;">
-          <h3 class="section-title" style="font-size: 1.55rem; margin-bottom: 8px;">FDE 实战自测（5 题闭环）</h3>
-          <p class="section-lead" style="margin-bottom: 18px;">检验你是否掌握了从「提示词调试」升级到「可验收企业交付」的关键判断力。支持切题、即时解析与重置重测。</p>
-
-          <div class="quiz-card" id="quiz-card">
-            <div class="quiz-header">
-              <div class="quiz-meta">
-                <span id="quiz-progress-text">题目 1 / 5</span>
-                <span>·</span>
-                <span id="quiz-score-text">已答 0 题 · 正确 0</span>
-              </div>
-              <div class="quiz-dots" id="quiz-dots" role="group" aria-label="题目跳转"></div>
+          <div class="bento-panel accent">
+            <h3>试一道 FDE 认证真题</h3>
+            <p>来自站内 152 道前沿部署工程师备考题库，点击选项即时查看解析。</p>
+            <div class="q-text">在 FDE 的三步工作闭环中，哪一组动作最符合「验证交付」阶段的双重目标？</div>
+            <div class="q-opts" id="mini-quiz">
+              <button type="button" class="q-opt" data-idx="0">A. 用需求访谈校准方向，整理领域术语映射</button>
+              <button type="button" class="q-opt" data-idx="1">B. 用典型样例演示效果，归档客户验收签字单</button>
+              <button type="button" class="q-opt" data-idx="2">C. 用平台组件搭出原型，提取通用技能模板</button>
+              <button type="button" class="q-opt" data-idx="3">D. 用冻结样本评测，保留可复用的失败案例</button>
             </div>
-
-            <div class="quiz-stem" id="quiz-stem"></div>
-            <div class="quiz-options" id="quiz-options"></div>
-            <div class="quiz-rationale" id="quiz-rationale" hidden></div>
-
-            <div class="quiz-footer">
-              <button type="button" class="btn btn-ghost btn-sm" id="quiz-reset-btn">重新作答</button>
-              <div class="quiz-nav-group">
-                <button type="button" class="btn btn-outline btn-sm" id="quiz-prev-btn">上一题</button>
-                <button type="button" class="btn btn-primary btn-sm" id="quiz-next-btn">下一题 →</button>
-              </div>
+            <div class="q-why" id="mini-why"><strong>解析：</strong>验证交付既要为客户验收提供可比较的评测证据，也要让后续项目能复用评测材料与边界案例。A 和 C 分别侧重读懂现场与组装方案。</div>
+            <div class="panel-foot">
+              <a class="btn btn-accent" href="quiz.html">继续挑战全部 152 题 →</a>
+              <button type="button" class="btn btn-outline btn-sm" id="mini-reset">重新作答</button>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Section 07: Colophon / About -->
-      <section class="report-section" id="about">
-        <span class="section-kicker">07 · Colophon &amp; Portability</span>
-        <h2 class="section-title">出版说明与离线使用</h2>
-        <p class="section-lead">本报告采用单文件零依赖架构构建，无论托管于 GitHub Pages 还是直接将 HTML 文件发送给同事离线打开，交互功能完全一致。</p>
-
+    <!-- BAND 5: COLOPHON -->
+    <section class="band band-warm" id="about">
+      <div class="container">
         <div class="colophon-grid">
           <div class="colophon-card">
-            <h3>关于 Dylan AI Research</h3>
-            <p>
-              我们持续拆解真实业务场景下的 AI 工作台落地方案，坚持「以业务口径和人工验收为准绳」，反对脱离权限与流程的炫技演示。你可以将本报告直接分享给产品、运营、IT 或业务负责人作为内部研讨底稿。
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
-              <button type="button" class="btn btn-accent btn-sm" id="colophon-copy-url">复制本页分享链接</button>
-              <button type="button" class="btn btn-outline btn-sm" id="colophon-print">导出 PDF / 打印</button>
+            <span class="band-kicker" style="margin-bottom:0;">Editorial Colophon</span>
+            <h2>关于 Dylan AI Research</h2>
+            <p>专注把头部企业级 AI 工作台的官方文档、长视频培训与一线真实业务方案，整理为结构清晰、可循序落地的中文技术手册与交互式实战库。</p>
+            <div class="colophon-facts">
+              <span>三大工作台全量收录</span>
+              <span>836 套真实场景方案</span>
+              <span>152 道 FDE 认证真题</span>
             </div>
           </div>
-
           <div class="colophon-card">
-            <ul class="colophon-meta-list">
-              <li><span class="k">REPORT ID</span><span class="v">DAR-2026-WB-02</span></li>
-              <li><span class="k">VERSION</span><span class="v">v2.0 · 独立闭环版</span></li>
-              <li><span class="k">UPDATED</span><span class="v">2026 年 12 月 29 日</span></li>
-              <li><span class="k">ARCHITECTURE</span><span class="v">单文件 HTML / 内联 SVG</span></li>
-              <li><span class="k">EXTERNAL DEPS</span><span class="v">0（支持离线双击即用）</span></li>
+            <ul class="colophon-list">
+              <li><span class="k">STYLE SYSTEM</span><span class="v">Editorial Research Theme</span></li>
+              <li><span class="k">CONTENT PAGES</span><span class="v">1,035 个完整页面</span></li>
+              <li><span class="k">SOLUTIONS</span><span class="v">836 套 · 829 条提示词</span></li>
+              <li><span class="k">HOSTING</span><span class="v">GitHub Pages 静态全量托管</span></li>
             </ul>
           </div>
         </div>
-      </section>
-    </main>
-  </div>
+      </div>
+    </section>
+  </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <a href="#top" class="brand">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-              <path d="M5 19L12 5l7 14" stroke="#D97757" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="12" cy="18.5" r="2.2" fill="#FAF9F5"/>
-            </svg>
-          </span>
-          <span>Dylan AI Research</span>
-        </a>
-        <p>企业级 AI 工作台与前沿部署工程（FDE）交互式技术报告。所有案例、提示词与数据均为演示口径，生产环境使用前请结合企业自身安全策略完成核验。</p>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M5 19L12 5l7 14" stroke="#D97757" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="18.5" r="2.2" fill="#FAF9F5"/>
+              </svg>
+            </span>
+            <span>Dylan AI Research</span>
+          </a>
+          <p class="foot-desc">企业级 AI 工作台与前沿部署工程师（FDE）中文学习平台。汇集 WorkBuddy、豆包工作与千问办公全量实战体系。</p>
+        </div>
+        <div class="foot-col">
+          <h4>三大工作台专区</h4>
+          <a href="workbuddy.html">WorkBuddy 专区</a>
+          <a href="doubao/index.html">豆包工作专区</a>
+          <a href="qwenwork/index.html">千问办公专区</a>
+        </div>
+        <div class="foot-col">
+          <h4>学习图谱与工具</h4>
+          <a href="compare.html">三平台选型对照</a>
+          <a href="analysis.html">WorkBuddy 学习图谱</a>
+          <a href="doubao/analysis.html">豆包工作学习图谱</a>
+          <a href="qwenwork/analysis.html">千问办公学习图谱</a>
+          <a href="quiz.html">FDE 备考练习（152 题）</a>
+        </div>
+        <div class="foot-col">
+          <h4>跨平台方案库</h4>
+          <a href="solutions.html?platform=all">全部 836 套方案</a>
+          <a href="solutions.html?platform=all&dim=industry&cat=电商 / 零售">电商与零售方案</a>
+          <a href="solutions.html?platform=all&dim=industry&cat=制造 / 供应链">制造与供应链方案</a>
+          <a href="solutions.html?platform=all&dim=industry&cat=法律 / 合规">法律与合规方案</a>
+        </div>
       </div>
-
-      <div class="footer-links" aria-label="页脚导航">
-        <a href="#overview">报告概览</a>
-        <a href="#academies">三大工作台</a>
-        <a href="#workbench">实战拆解</a>
-        <a href="#roadmap">四步框架</a>
-        <a href="#solutions">方案检索库</a>
-        <a href="#compare">选型矩阵</a>
-        <a href="#quiz">FDE 自测</a>
+      <div class="foot-bottom">
+        <span>© 2026 Dylan AI Research · 企业 AI 落地学习平台</span>
+        <a href="#top">返回顶部 ↑</a>
       </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span>© 2026 Dylan AI Research · Standalone Edition</span>
-      <a href="#top" style="color: var(--ink); font-weight: 500;">返回顶部 ↑</a>
     </div>
   </footer>
-
-  <!-- Detail Drawer -->
-  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
-  <aside class="detail-drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
-    <div class="drawer-header">
-      <div>
-        <div class="drawer-kicker" id="drawer-kicker"></div>
-        <h2 class="drawer-title" id="drawer-title"></h2>
-      </div>
-      <button type="button" class="drawer-close" id="drawer-close" aria-label="关闭详情抽屉">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="drawer-body" id="drawer-body"></div>
-    <div class="drawer-footer">
-      <span style="font-size:12px; color:var(--ink-muted);" id="drawer-foot-note">按 Esc 或点击遮罩可关闭</span>
-      <button type="button" class="btn btn-primary btn-sm" id="drawer-copy-prompt" hidden>复制完整提示词</button>
-    </div>
-  </aside>
-
-  <!-- Toast -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       "use strict";
 
-      /* -----------------------------
-         1. Inline SVG Schematics
-      ----------------------------- */
-      const STAGE_SVGS = {
-        qwen: `
-          <svg viewBox="0 0 920 420" role="img" aria-label="千问办公两店近7天经营看板示意图">
-            <rect width="920" height="420" rx="10" fill="#FAF9F5" stroke="#E5E2D9"/>
-            <rect x="0" y="0" width="920" height="44" rx="10" fill="#F3F1EA"/>
-            <rect x="0" y="34" width="920" height="10" fill="#F3F1EA"/>
-            <line x1="0" y1="44" x2="920" y2="44" stroke="#E5E2D9"/>
-            <circle cx="22" cy="22" r="5" fill="#CFCBC0"/>
-            <circle cx="38" cy="22" r="5" fill="#CFCBC0"/>
-            <circle cx="54" cy="22" r="5" fill="#CFCBC0"/>
-            <text x="76" y="26" font-family="monospace" font-size="12" fill="#5C5B57">千问办公 · 电商行业 / 双店近 7 天经营看板（演示口径）</text>
-            <rect x="752" y="11" width="144" height="22" rx="11" fill="#EAF2ED"/>
-            <text x="824" y="26" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#3D6B55">口径已统一核验</text>
-
-            <rect x="26" y="64" width="276" height="94" rx="8" fill="#FFFFFF" stroke="#E5E2D9"/>
-            <text x="44" y="88" font-family="sans-serif" font-size="12" fill="#73726C">淘宝店 · 成交金额（近 7 天）</text>
-            <text x="44" y="124" font-family="Georgia, serif" font-size="30" font-weight="600" fill="#141413">¥128,400</text>
-            <text x="44" y="145" font-family="monospace" font-size="11" fill="#5C5B57">428 单 · 客单价 ¥300 · 占比 39.3%</text>
-
-            <rect x="322" y="64" width="276" height="94" rx="8" fill="#FFFFFF" stroke="#E5E2D9"/>
-            <text x="340" y="88" font-family="sans-serif" font-size="12" fill="#73726C">天猫店 · 成交金额（近 7 天）</text>
-            <text x="340" y="124" font-family="Georgia, serif" font-size="30" font-weight="600" fill="#141413">¥198,000</text>
-            <text x="340" y="145" font-family="monospace" font-size="11" fill="#3D6B55">550 单 · 客单价 ¥360 · 占比 60.7%</text>
-
-            <rect x="618" y="64" width="276" height="94" rx="8" fill="#141413"/>
-            <text x="636" y="88" font-family="sans-serif" font-size="12" fill="#CFCBC0">两店合计成交额</text>
-            <text x="636" y="124" font-family="Georgia, serif" font-size="30" font-weight="600" fill="#FAF9F5">¥326,400</text>
-            <text x="636" y="145" font-family="monospace" font-size="11" fill="#D97757">978 单 · 均值客单价 ¥334（访客未直接相加）</text>
-
-            <rect x="26" y="178" width="528" height="216" rx="8" fill="#FFFFFF" stroke="#E5E2D9"/>
-            <text x="44" y="204" font-family="sans-serif" font-size="13" font-weight="600" fill="#141413">近 7 天成交趋势对照（示意）</text>
-            <rect x="394" y="193" width="10" height="10" rx="2" fill="#CFCBC0"/>
-            <text x="409" y="202" font-size="11" fill="#5C5B57">淘宝</text>
-            <rect x="446" y="193" width="10" height="10" rx="2" fill="#D97757"/>
-            <text x="461" y="202" font-size="11" fill="#5C5B57">天猫</text>
-            <line x1="60" y1="230" x2="528" y2="230" stroke="#EFECE3"/>
-            <line x1="60" y1="276" x2="528" y2="276" stroke="#EFECE3"/>
-            <line x1="60" y1="322" x2="528" y2="322" stroke="#EFECE3"/>
-            <line x1="60" y1="358" x2="528" y2="358" stroke="#E5E2D9"/>
-            <text x="36" y="234" font-family="monospace" font-size="10" fill="#73726C">36k</text>
-            <text x="36" y="280" font-family="monospace" font-size="10" fill="#73726C">24k</text>
-            <text x="36" y="326" font-family="monospace" font-size="10" fill="#73726C">12k</text>
-
-            <rect x="78" y="302" width="18" height="56" rx="2" fill="#CFCBC0"/>
-            <rect x="100" y="272" width="18" height="86" rx="2" fill="#44566C"/>
-            <rect x="142" y="294" width="18" height="64" rx="2" fill="#CFCBC0"/>
-            <rect x="164" y="264" width="18" height="94" rx="2" fill="#44566C"/>
-            <rect x="206" y="286" width="18" height="72" rx="2" fill="#CFCBC0"/>
-            <rect x="228" y="268" width="18" height="90" rx="2" fill="#44566C"/>
-            <rect x="270" y="292" width="18" height="66" rx="2" fill="#CFCBC0"/>
-            <rect x="292" y="254" width="18" height="104" rx="2" fill="#44566C"/>
-            <rect x="334" y="280" width="18" height="78" rx="2" fill="#CFCBC0"/>
-            <rect x="356" y="236" width="18" height="122" rx="2" fill="#D97757"/>
-            <text x="365" y="227" text-anchor="middle" font-family="monospace" font-size="10" font-weight="600" fill="#C26142">峰值 33.8k</text>
-            <rect x="398" y="290" width="18" height="68" rx="2" fill="#CFCBC0"/>
-            <rect x="420" y="262" width="18" height="96" rx="2" fill="#44566C"/>
-            <rect x="462" y="300" width="18" height="58" rx="2" fill="#CFCBC0"/>
-            <rect x="484" y="268" width="18" height="90" rx="2" fill="#44566C"/>
-
-            <text x="98" y="376" text-anchor="middle" font-size="11" fill="#73726C">D1</text>
-            <text x="162" y="376" text-anchor="middle" font-size="11" fill="#73726C">D2</text>
-            <text x="226" y="376" text-anchor="middle" font-size="11" fill="#73726C">D3</text>
-            <text x="290" y="376" text-anchor="middle" font-size="11" fill="#73726C">D4</text>
-            <text x="354" y="376" text-anchor="middle" font-size="11" font-weight="600" fill="#C26142">D5</text>
-            <text x="418" y="376" text-anchor="middle" font-size="11" fill="#73726C">D6</text>
-            <text x="482" y="376" text-anchor="middle" font-size="11" fill="#73726C">D7</text>
-
-            <rect x="574" y="178" width="320" height="216" rx="8" fill="#FFFFFF" stroke="#E5E2D9"/>
-            <text x="592" y="204" font-family="sans-serif" font-size="13" font-weight="600" fill="#141413">分店核心指标对照表</text>
-            <line x1="592" y1="220" x2="876" y2="220" stroke="#E5E2D9"/>
-            <text x="592" y="244" font-size="12" fill="#5C5B57">淘宝店</text>
-            <text x="720" y="244" font-family="monospace" font-size="12" font-weight="600" fill="#141413">¥128,400</text>
-            <text x="820" y="244" font-family="monospace" font-size="12" fill="#5C5B57">¥300</text>
-            <line x1="592" y1="258" x2="876" y2="258" stroke="#EFECE3"/>
-            <text x="592" y="280" font-size="12" fill="#141413" font-weight="600">天猫店</text>
-            <text x="720" y="280" font-family="monospace" font-size="12" font-weight="600" fill="#141413">¥198,000</text>
-            <text x="820" y="280" font-family="monospace" font-size="12" fill="#3D6B55">¥360</text>
-            <rect x="592" y="302" width="112" height="8" rx="4" fill="#CFCBC0"/>
-            <rect x="708" y="302" width="168" height="8" rx="4" fill="#D97757"/>
-            <text x="592" y="324" font-family="monospace" font-size="10.5" fill="#73726C">淘宝 39.3%</text>
-            <text x="876" y="324" text-anchor="end" font-family="monospace" font-size="10.5" fill="#C26142">天猫 60.7%</text>
-            <rect x="592" y="338" width="284" height="42" rx="6" fill="#F7EAE4"/>
-            <text x="604" y="356" font-size="11.5" font-weight="600" fill="#141413">结论摘要：</text>
-            <text x="664" y="356" font-size="11.5" fill="#5C5B57">天猫客单价领先 +20%</text>
-            <text x="604" y="372" font-size="11" fill="#5C5B57">建议下钻 D5 推广投放与高毛利 SKU 结构。</text>
-          </svg>
-        `,
-        wb: `
-          <svg viewBox="0 0 920 420" role="img" aria-label="WorkBuddy 企业智能体治理与审批闭环示意图">
-            <rect width="920" height="420" rx="10" fill="#FAF9F5" stroke="#E5E2D9"/>
-            <rect x="0" y="0" width="920" height="44" rx="10" fill="#F3F1EA"/>
-            <rect x="0" y="34" width="920" height="10" fill="#F3F1EA"/>
-            <line x1="0" y1="44" x2="920" y2="44" stroke="#E5E2D9"/>
-            <text x="26" y="26" font-family="monospace" font-size="12" fill="#5C5B57">WorkBuddy · 企业智能体执行与人工门控链路</text>
-            <rect x="748" y="11" width="146" height="22" rx="11" fill="#EDF1F5"/>
-            <text x="821" y="26" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#44566C">最小权限原则已启用</text>
-
-            <rect x="34" y="128" width="182" height="162" rx="10" fill="#FFFFFF" stroke="#E5E2D9"/>
-            <rect x="34" y="128" width="182" height="6" rx="3" fill="#44566C"/>
-            <text x="50" y="158" font-family="monospace" font-size="11" fill="#44566C">01 · INPUT GATE</text>
-            <text x="50" y="182" font-family="sans-serif" font-size="15" font-weight="600" fill="#141413">脱敏与白名单</text>
-            <text x="50" y="210" font-size="12" fill="#5C5B57">• 仅授权指定目录</text>
-            <text x="50" y="232" font-size="12" fill="#5C5B57">• PII / 密钥正则扫描</text>
-            <text x="50" y="254" font-size="12" fill="#5C5B57">• 隔离生产数据库</text>
-            <text x="50" y="276" font-family="monospace" font-size="10.5" fill="#73726C">PASS: 100% 审计留痕</text>
-
-            <path d="M216 209 L252 209" stroke="#CFCBC0" stroke-width="2"/>
-            <polygon points="250,203 260,209 250,215" fill="#D97757"/>
-
-            <rect x="262" y="108" width="194" height="202" rx="10" fill="#FFFFFF" stroke="#D97757" stroke-width="1.5"/>
-            <rect x="262" y="108" width="194" height="6" rx="3" fill="#D97757"/>
-            <text x="278" y="138" font-family="monospace" font-size="11" fill="#C26142">02 · AGENT RUNTIME</text>
-            <text x="278" y="162" font-family="sans-serif" font-size="15" font-weight="600" fill="#141413">Skill 编排执行</text>
-            <rect x="278" y="178" width="162" height="28" rx="5" fill="#F3F1EA"/>
-            <text x="290" y="196" font-size="11.5" fill="#141413">1. 读取日志与变更单</text>
-            <rect x="278" y="214" width="162" height="28" rx="5" fill="#F3F1EA"/>
-            <text x="290" y="232" font-size="11.5" fill="#141413">2. 规则引擎比对风险</text>
-            <rect x="278" y="250" width="162" height="28" rx="5" fill="#F7EAE4"/>
-            <text x="290" y="268" font-size="11.5" fill="#C26142">3. 生成变更草案与回滚</text>
-            <text x="278" y="296" font-family="monospace" font-size="10.5" fill="#73726C">只读分析 → 写入申请</text>
-
-            <path d="M456 209 L492 209" stroke="#CFCBC0" stroke-width="2"/>
-            <polygon points="490,203 500,209 490,215" fill="#D97757"/>
-
-            <rect x="502" y="128" width="182" height="162" rx="10" fill="#FFFFFF" stroke="#B54738" stroke-dasharray="5 3"/>
-            <rect x="502" y="128" width="182" height="6" rx="3" fill="#B54738"/>
-            <text x="518" y="158" font-family="monospace" font-size="11" fill="#B54738">03 · HITL APPROVAL</text>
-            <text x="518" y="182" font-family="sans-serif" font-size="15" font-weight="600" fill="#141413">人工确认门控</text>
-            <text x="518" y="210" font-size="12" fill="#5C5B57">• 涉及外发 / 删除必拦</text>
-            <text x="518" y="232" font-size="12" fill="#5C5B57">• 展示 Diff 变更预览</text>
-            <text x="518" y="254" font-size="12" fill="#5C5B57">• 责任人签字放行</text>
-            <text x="518" y="276" font-family="monospace" font-size="10.5" fill="#B54738">高危操作零静默执行</text>
-
-            <path d="M684 209 L720 209" stroke="#CFCBC0" stroke-width="2"/>
-            <polygon points="718,203 728,209 718,215" fill="#3D6B55"/>
-
-            <rect x="730" y="128" width="156" height="162" rx="10" fill="#141413"/>
-            <text x="746" y="158" font-family="monospace" font-size="11" fill="#D97757">04 · AUDIT LOG</text>
-            <text x="746" y="182" font-family="sans-serif" font-size="15" font-weight="600" fill="#FAF9F5">验收归档</text>
-            <text x="746" y="212" font-size="12" fill="#CFCBC0">• 执行轨迹快照</text>
-            <text x="746" y="234" font-size="12" fill="#CFCBC0">• 耗时与准确率</text>
-            <text x="746" y="256" font-size="12" fill="#CFCBC0">• 一键版本回滚</text>
-            <text x="746" y="276" font-family="monospace" font-size="10.5" fill="#9BC3AD">STATUS: VERIFIED</text>
-
-            <rect x="34" y="336" width="852" height="54" rx="8" fill="#F3F1EA" stroke="#E5E2D9"/>
-            <text x="54" y="368" font-family="monospace" font-size="12" fill="#5C5B57">治理指标：</text>
-            <text x="132" y="368" font-size="13" font-weight="600" fill="#141413">误操作拦截率 100%</text>
-            <text x="312" y="368" font-size="13" fill="#5C5B57">|  变更复核耗时下降 62%</text>
-            <text x="510" y="368" font-size="13" fill="#5C5B57">|  每条输出可回溯至输入源与执行人</text>
-          </svg>
-        `,
-        db: `
-          <svg viewBox="0 0 920 420" role="img" aria-label="豆包工作联动飞书文档与多维表格实战示意图">
-            <rect width="920" height="420" rx="10" fill="#FAF9F5" stroke="#E5E2D9"/>
-            <rect x="0" y="0" width="920" height="44" rx="10" fill="#F3F1EA"/>
-            <rect x="0" y="34" width="920" height="10" fill="#F3F1EA"/>
-            <line x1="0" y1="44" x2="920" y2="44" stroke="#E5E2D9"/>
-            <text x="26" y="26" font-family="monospace" font-size="12" fill="#5C5B57">豆包工作 × 飞书协作流 / 会议纪要到多维表自动派单</text>
-            <rect x="738" y="11" width="156" height="22" rx="11" fill="#F7EAE4"/>
-            <text x="816" y="26" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#C26142">多模态文档联动流</text>
-
-            <rect x="30" y="72" width="256" height="314" rx="10" fill="#FFFFFF" stroke="#E5E2D9"/>
-            <text x="48" y="100" font-family="monospace" font-size="11" fill="#73726C">SOURCE · 飞书妙记 / 会议录音</text>
-            <rect x="48" y="116" width="220" height="58" rx="6" fill="#F3F1EA"/>
-            <text x="60" y="138" font-size="12" font-weight="600" fill="#141413">产品周会（48 分钟）</text>
-            <text x="60" y="158" font-size="11.5" fill="#5C5B57">识别 6 位发言人 · 抽取 14 条议题</text>
-            <rect x="48" y="188" width="220" height="178" rx="6" fill="#FAF9F5" stroke="#E5E2D9"/>
-            <text x="60" y="212" font-family="monospace" font-size="11" fill="#C26142">结构化摘录结果</text>
-            <text x="60" y="238" font-size="12" fill="#141413">• 决策：下周三上线新版筛选器</text>
-            <text x="60" y="262" font-size="12" fill="#141413">• 风险：移动端菜单需补齐无障碍</text>
-            <text x="60" y="286" font-size="12" fill="#141413">• 责任人：研发 / 设计 / 运营</text>
-            <text x="60" y="310" font-size="12" fill="#141413">• 截止：12-31 18:00 前提测</text>
-            <text x="60" y="346" font-family="monospace" font-size="10.5" fill="#73726C">保留原文时间戳跳转定位</text>
-
-            <path d="M286 229 L318 229" stroke="#CFCBC0" stroke-width="2"/>
-            <polygon points="316,223 326,229 316,235" fill="#D97757"/>
-
-            <rect x="328" y="72" width="320" height="314" rx="10" fill="#FFFFFF" stroke="#D97757"/>
-            <text x="346" y="100" font-family="monospace" font-size="11" fill="#C26142">BITABLE · 自动写入多维表格</text>
-            <line x1="346" y1="114" x2="630" y2="114" stroke="#E5E2D9"/>
-            <text x="346" y="136" font-size="11.5" font-weight="600" fill="#73726C">任务名称</text>
-            <text x="506" y="136" font-size="11.5" font-weight="600" fill="#73726C">负责人</text>
-            <text x="580" y="136" font-size="11.5" font-weight="600" fill="#73726C">状态</text>
-
-            <rect x="344" y="148" width="288" height="44" rx="6" fill="#FAF9F5"/>
-            <text x="354" y="174" font-size="12" fill="#141413">补齐移动端抽屉导航</text>
-            <text x="506" y="174" font-size="12" fill="#5C5B57">林然</text>
-            <rect x="572" y="160" width="52" height="20" rx="10" fill="#EAF2ED"/>
-            <text x="598" y="174" text-anchor="middle" font-size="10.5" fill="#3D6B55">进行中</text>
-
-            <rect x="344" y="200" width="288" height="44" rx="6" fill="#FAF9F5"/>
-            <text x="354" y="226" font-size="12" fill="#141413">校准经营看板访客口径</text>
-            <text x="506" y="226" font-size="12" fill="#5C5B57">周宁</text>
-            <rect x="572" y="212" width="52" height="20" rx="10" fill="#F7EAE4"/>
-            <text x="598" y="226" text-anchor="middle" font-size="10.5" fill="#C26142">待确认</text>
-
-            <rect x="344" y="252" width="288" height="44" rx="6" fill="#FAF9F5"/>
-            <text x="354" y="278" font-size="12" fill="#141413">更新 Q1 客户周报模板</text>
-            <text x="506" y="278" font-size="12" fill="#5C5B57">陈默</text>
-            <rect x="572" y="264" width="52" height="20" rx="10" fill="#EDF1F5"/>
-            <text x="598" y="278" text-anchor="middle" font-size="10.5" fill="#44566C">排期中</text>
-
-            <rect x="344" y="314" width="288" height="52" rx="6" fill="#F3F1EA"/>
-            <text x="356" y="336" font-size="11.5" font-weight="600" fill="#141413">自动化校验规则：</text>
-            <text x="356" y="354" font-size="11" fill="#5C5B57">无负责人或无截止日期的条目自动标记“待补充”</text>
-
-            <path d="M648 229 L680 229" stroke="#CFCBC0" stroke-width="2"/>
-            <polygon points="678,223 688,229 678,235" fill="#3D6B55"/>
-
-            <rect x="690" y="72" width="200" height="314" rx="10" fill="#141413"/>
-            <text x="708" y="100" font-family="monospace" font-size="11" fill="#D97757">OUTPUT · 协同分发</text>
-            <rect x="708" y="122" width="164" height="62" rx="6" fill="#232321"/>
-            <text x="720" y="146" font-size="12" font-weight="600" fill="#FAF9F5">群机器人摘要卡片</text>
-            <text x="720" y="168" font-size="11" fill="#CFCBC0">含责任人与截止倒计时</text>
-            <rect x="708" y="198" width="164" height="62" rx="6" fill="#232321"/>
-            <text x="720" y="222" font-size="12" font-weight="600" fill="#FAF9F5">周报文档草稿</text>
-            <text x="720" y="244" font-size="11" fill="#CFCBC0">按部门自动汇总进度</text>
-            <rect x="708" y="274" width="164" height="92" rx="6" fill="#2A2320"/>
-            <text x="720" y="300" font-family="monospace" font-size="11" fill="#D97757">提效实测（示意）</text>
-            <text x="720" y="328" font-family="Georgia, serif" font-size="22" fill="#FAF9F5">45min → 6min</text>
-            <text x="720" y="350" font-size="11" fill="#CFCBC0">会后整理与催办核对</text>
-          </svg>
-        `
-      };
-
-      const WB_SVGS = {
-        ecom: `
-          <svg viewBox="0 0 780 220" role="img" aria-label="电商经营对比看板流程示意">
-            <rect width="780" height="220" fill="#FAF9F5"/>
-            <rect x="20" y="26" width="168" height="168" rx="8" fill="#FFFFFF" stroke="#E5E2D9"/>
-            <text x="34" y="52" font-family="monospace" font-size="10.5" fill="#73726C">RAW EXPORT</text>
-            <text x="34" y="76" font-size="13.5" font-weight="600" fill="#141413">双店后台导出</text>
-            <text x="34" y="102" font-size="11.5" fill="#5C5B57">• 淘宝交易表 .xlsx</text>
-            <text x="34" y="122" font-size="11.5" fill="#5C5B57">• 天猫交易表 .xlsx</text>
-            <text x="34" y="142" font-size="11.5" fill="#5C5B57">• 推广费用明细表</text>
-            <text x="34" y="172" font-family="monospace" font-size="10" fill="#C26142">统一最近 7 天时区</text>
-            <path d="M188 110 L220 110" stroke="#D97757" stroke-width="2"/><polygon points="218,104 228,110 218,116" fill="#D97757"/>
-            <rect x="230" y="26" width="234" height="168" rx="8" fill="#FFFFFF" stroke="#D97757"/>
-            <text x="246" y="52" font-family="monospace" font-size="10.5" fill="#C26142">CALIBRATION</text>
-            <text x="246" y="76" font-size="13.5" font-weight="600" fill="#141413">指标核验与对比</text>
-            <rect x="246" y="92" width="202" height="32" rx="5" fill="#F3F1EA"/>
-            <text x="256" y="112" font-size="11.5" fill="#141413">成交额：¥128.4k vs ¥198.0k</text>
-            <rect x="246" y="132" width="202" height="44" rx="5" fill="#F7EAE4"/>
-            <text x="256" y="151" font-size="11" fill="#C26142" font-weight="600">防错规则：</text>
-            <text x="256" y="167" font-size="11" fill="#5C5B57">访客 UV 禁止跨店直接相加</text>
-            <path d="M464 110 L496 110" stroke="#3D6B55" stroke-width="2"/><polygon points="494,104 504,110 494,116" fill="#3D6B55"/>
-            <rect x="506" y="26" width="254" height="168" rx="8" fill="#141413"/>
-            <text x="524" y="52" font-family="monospace" font-size="10.5" fill="#D97757">EXECUTIVE BRIEF</text>
-            <text x="524" y="76" font-size="13.5" font-weight="600" fill="#FAF9F5">周度汇报视图与行动项</text>
-            <rect x="524" y="98" width="42" height="62" rx="3" fill="#44566C"/>
-            <rect x="576" y="78" width="42" height="82" rx="3" fill="#D97757"/>
-            <text x="634" y="116" font-size="11.5" fill="#FAF9F5">天猫客单价 +20%</text>
-            <text x="634" y="138" font-size="11" fill="#CFCBC0">附 3 条下周排查动作</text>
-            <text x="524" y="180" font-family="monospace" font-size="10" fill="#9BC3AD">需财务核对退款冲销后发布</text>
-          </svg>
-        `,
-        mfg: `
-          <svg viewBox="0 0 780 220" role="img" aria-label="制造产线异常 SOP 流程示意">
-            <rect width="780" height="220" fill="#FAF9F5"/>
-            <rect x="20" y="26" width="184" height="168" rx="8" fill="#FFFFFF" stroke="#E5E2D9"/>
-            <text x="34" y="52" font-family="monospace" font-size="10.5" fill="#73726C">SHIFT LOGS</text>
-            <text x="34" y="76" font-size="13.5" font-weight="600" fill="#141413">多班次交接数据</text>
-            <text x="34" y="106" font-size="11.5" fill="#5C5B57">• 停机代码与时长</text>
-            <text x="34" y="128" font-size="11.5" fill="#5C5B57">• 质检不良批号记录</text>
-            <text x="34" y="150" font-size="11.5" fill="#5C5B57">• 维修工口头语音转写</text>
-            <path d="M204 110 L236 110" stroke="#D97757" stroke-width="2"/><polygon points="234,104 244,110 234,116" fill="#D97757"/>
-            <rect x="246" y="26" width="244" height="168" rx="8" fill="#FFFFFF" stroke="#3D6B55"/>
-            <text x="262" y="52" font-family="monospace" font-size="10.5" fill="#3D6B55">5-WHY ANALYSIS</text>
-            <text x="262" y="76" font-size="13.5" font-weight="600" fill="#141413">高频异常聚类与归因</text>
-            <rect x="262" y="96" width="212" height="24" rx="4" fill="#EAF2ED"/>
-            <text x="272" y="112" font-size="11" fill="#214031">温控漂移：4 次 / 占停机 52%</text>
-            <rect x="262" y="128" width="160" height="24" rx="4" fill="#F3F1EA"/>
-            <text x="272" y="144" font-size="11" fill="#141413">送料卡滞：2 次 / 占 29%</text>
-            <rect x="262" y="160" width="108" height="22" rx="4" fill="#F3F1EA"/>
-            <text x="272" y="175" font-size="11" fill="#5C5B57">换模调试：19%</text>
-            <path d="M490 110 L522 110" stroke="#3D6B55" stroke-width="2"/><polygon points="520,104 530,110 520,116" fill="#3D6B55"/>
-            <rect x="532" y="26" width="228" height="168" rx="8" fill="#141413"/>
-            <text x="548" y="52" font-family="monospace" font-size="10.5" fill="#D97757">SOP UPDATE</text>
-            <text x="548" y="76" font-size="13.5" font-weight="600" fill="#FAF9F5">交接简报与点检表</text>
-            <text x="548" y="108" font-size="11.5" fill="#CFCBC0">✓ Top 3 停机点检项</text>
-            <text x="548" y="130" font-size="11.5" fill="#CFCBC0">✓ 备品备件预警清单</text>
-            <text x="548" y="152" font-size="11.5" fill="#CFCBC0">✓ 跨班组待闭环事项</text>
-            <text x="548" y="180" font-family="monospace" font-size="10" fill="#E5A28B">工艺变更须班长与 QA 签核</text>
-          </svg>
-        `,
-        legal: `
-          <svg viewBox="0 0 780 220" role="img" aria-label="法律合规合同红线比对流程示意">
-            <rect width="780" height="220" fill="#FAF9F5"/>
-            <rect x="20" y="26" width="330" height="168" rx="8" fill="#FFFFFF" stroke="#E5E2D9"/>
-            <text x="36" y="52" font-family="monospace" font-size="10.5" fill="#73726C">CONTRACT DIFF · 原文条款定位</text>
-            <rect x="36" y="68" width="298" height="34" rx="5" fill="#F9EAE7"/>
-            <text x="46" y="89" font-size="11.5" fill="#B54738">[高风险] 第 8.2 条：违约责任无上限且单方解约权失衡</text>
-            <rect x="36" y="110" width="298" height="34" rx="5" fill="#F6EFE2"/>
-            <text x="46" y="131" font-size="11.5" fill="#9A6B2F">[中风险] 第 11.4 条：知识产权归属未区分既有背景</text>
-            <rect x="36" y="152" width="298" height="28" rx="5" fill="#EAF2ED"/>
-            <text x="46" y="170" font-size="11.5" fill="#3D6B55">[合规] 第 5.1 条：付款周期与验收节点清晰</text>
-            <path d="M350 110 L388 110" stroke="#D97757" stroke-width="2"/><polygon points="386,104 396,110 386,116" fill="#D97757"/>
-            <rect x="398" y="26" width="362" height="168" rx="8" fill="#FFFFFF" stroke="#B54738"/>
-            <text x="416" y="52" font-family="monospace" font-size="10.5" fill="#B54738">REDLINE PROPOSAL · 修订批注输出</text>
-            <text x="416" y="80" font-size="12" font-weight="600" fill="#141413">建议替换文案（附协商话术）：</text>
-            <rect x="416" y="92" width="326" height="58" rx="5" fill="#F3F1EA"/>
-            <text x="428" y="114" font-size="11.5" fill="#5C5B57">“任一方累计赔偿责任不超过本合同已支付总金额</text>
-            <text x="428" y="134" font-size="11.5" fill="#5C5B57">的 100%，间接损失除外；既有 IP 各自保留。”</text>
-            <text x="416" y="176" font-family="monospace" font-size="10.5" fill="#B54738">边界：AI 仅作初审清单，终稿必须由执业法务复核签发</text>
-          </svg>
-        `,
-        gov: `
-          <svg viewBox="0 0 780 220" role="img" aria-label="WorkBuddy 企业治理权限审计示意图">
-            <rect width="780" height="220" fill="#FAF9F5"/>
-            <rect x="20" y="34" width="166" height="152" rx="8" fill="#FFFFFF" stroke="#44566C"/>
-            <text x="34" y="60" font-family="monospace" font-size="10.5" fill="#44566C">POLICY</text>
-            <text x="34" y="84" font-size="13.5" font-weight="600" fill="#141413">权限分级矩阵</text>
-            <text x="34" y="112" font-size="11.5" fill="#3D6B55">L1 只读检索 · 自动</text>
-            <text x="34" y="134" font-size="11.5" fill="#9A6B2F">L2 草案生成 · 提示</text>
-            <text x="34" y="156" font-size="11.5" fill="#B54738">L3 外发变更 · 审批</text>
-            <path d="M186 110 L218 110" stroke="#44566C" stroke-width="2"/><polygon points="216,104 226,110 216,116" fill="#44566C"/>
-            <rect x="228" y="34" width="248" height="152" rx="8" fill="#FFFFFF" stroke="#E5E2D9"/>
-            <text x="244" y="60" font-family="monospace" font-size="10.5" fill="#73726C">RUNTIME GUARDRAIL</text>
-            <text x="244" y="84" font-size="13.5" font-weight="600" fill="#141413">敏感动作实时拦截</text>
-            <rect x="244" y="100" width="216" height="30" rx="5" fill="#F9EAE7"/>
-            <text x="254" y="119" font-size="11" fill="#B54738">拦截：尝试写入生产配置目录</text>
-            <rect x="244" y="138" width="216" height="30" rx="5" fill="#EAF2ED"/>
-            <text x="254" y="157" font-size="11" fill="#3D6B55">放行：导出脱敏统计摘要</text>
-            <path d="M476 110 L508 110" stroke="#D97757" stroke-width="2"/><polygon points="506,104 516,110 506,116" fill="#D97757"/>
-            <rect x="518" y="34" width="242" height="152" rx="8" fill="#141413"/>
-            <text x="536" y="60" font-family="monospace" font-size="10.5" fill="#D97757">TRACEABILITY</text>
-            <text x="536" y="84" font-size="13.5" font-weight="600" fill="#FAF9F5">审计与回滚档案</text>
-            <text x="536" y="114" font-size="11.5" fill="#CFCBC0">• 发起人 &amp; 审批人时间戳</text>
-            <text x="536" y="136" font-size="11.5" fill="#CFCBC0">• 输入文档版本 Hash</text>
-            <text x="536" y="158" font-size="11.5" fill="#CFCBC0">• Prompt 与输出快照归档</text>
-          </svg>
-        `
-      };
-
-      /* -----------------------------
-         2. Structured Domain Data
-      ----------------------------- */
-      const STAGE_DATA = {
-        qwen: {
-          title: "淘宝与天猫两店近 7 天经营看板",
-          desc: "统一统计周期与访客去重口径，输出可直接汇报的指标对比视图与结构化经营结论。",
-          solutionId: "sol-qw-ecom"
-        },
-        wb: {
-          title: "WorkBuddy 企业智能体权限治理闭环",
-          desc: "通过输入脱敏、最小权限执行、人工确认门控与审计留痕四层设计，将高风险操作挡在门外。",
-          solutionId: "sol-wb-gov"
-        },
-        db: {
-          title: "豆包工作 × 飞书会议到多维表格流转",
-          desc: "从会议录音妙记自动抽取决策与行动项，校验责任人完整性后一键同步至团队多维表。",
-          solutionId: "sol-db-meeting"
-        }
-      };
-
-      const WB_CASES = {
-        ecom: {
-          input: "两店近 7 天交易导出表、推广消耗表与退款汇总（需统一时区与统计周期）。",
-          output: "一页式经营对比看板、异常峰值日归因说明与下周 3 条优先排查动作。",
-          boundary: "跨店访客 UV 禁止直接相加；涉及财务结算与返点冲销须人工核验。",
-          footnote: "千问办公 · 电商运营交付标准（演示数据）",
-          prompt: `你是电商经营分析顾问。请仅依据提供的淘宝与天猫近 7 天表格：\n1. 先校验两店周期一致，标注任何缺失字段或口径差异；\n2. 计算成交额、订单数、客单价占比，禁止将两店访客数直接相加；\n3. 定位波动最大的一天，给出 3 条可验证的排查假设与对应数据下钻字段。`,
-          solutionId: "sol-qw-ecom"
-        },
-        mfg: {
-          input: "近 3 个班次停机日志、质检不良批号记录与现场维修语音转写文本。",
-          output: "按停机时长排序的 Top 3 根因表、交接班点检清单与待闭环风险项。",
-          boundary: "AI 归因仅作排查线索，任何工艺参数或安全联锁修改必须由班长与 QA 签核。",
-          footnote: "千问办公 · 生产制造交付标准（演示数据）",
-          prompt: `请把以下多班次交接日志整理为标准交接简报：\n1. 按停机原因聚类并计算占比，区分“设备故障 / 物料 / 操作”；\n2. 列出需下一班接手跟进的未闭环事项（写明工位、现象、已采取动作）；\n3. 用表格生成 5 条开班重点点检项，不确定信息明确标注“待现场核实”。`,
-          solutionId: "sol-qw-mfg"
-        },
-        legal: {
-          input: "待审合作协议全文（Word/PDF 文本）与企业内部标准红线条款库。",
-          output: "分级风险清单（高/中/低）、原文条款定位、替换建议文案与谈判话术。",
-          boundary: "AI 输出仅供法务初审提效，不得跳过执业法务或外部律师直接签署外发。",
-          footnote: "千问办公 · 法律合规交付标准（演示数据）",
-          prompt: `你是企业法务初审助手。请对照以下内部红线逐条核验合同草案：\n- 违约责任上限、单方解约权、知识产权归属、验收与付款节点、争议管辖。\n按表格输出：条款号 | 风险等级 | 原文摘录 | 问题说明 | 建议修改稿（保留商务可协商空间）。`,
-          solutionId: "sol-qw-legal"
-        },
-        gov: {
-          input: "部门现有工具清单、数据分级表与高频自动化任务需求说明书。",
-          output: "L1–L3 权限分级矩阵、敏感动作拦截清单与每次执行的审计记录模板。",
-          boundary: "凡涉及外发邮件、删除文件或写入生产环境的动作，禁止静默自动执行。",
-          footnote: "WorkBuddy · 企业治理交付标准（演示数据）",
-          prompt: `请为部门引入桌面 AI Agent 设计最小权限治理方案：\n1. 将操作分为 L1 只读、L2 生成草案、L3 外部变更三级；\n2. 明确每级所需的数据脱敏规则与人工审批角色；\n3. 输出一份包含 Input Hash、审批人、时间戳与回滚方案的审计日志字段表。`,
-          solutionId: "sol-wb-gov"
-        }
-      };
-
-      const PLATFORM_PROFILES = {
-        workbuddy: {
-          kicker: "Platform Dossier · 腾讯系",
-          title: "WorkBuddy 体系深度档案",
-          summary: "WorkBuddy 主打桌面端智能体执行与企业级工程化治理，将提示词能力封装为可审计、可回滚、符合最小权限原则的本地或内网工作流。",
-          highlights: [
-            "最擅长：多文件批处理、脚本编排、权限分级治理与研发运维辅助。",
-            "典型协同模式：AI 在隔离目录完成读取与草案生成 → 触发人工 Diff 审批 → 归档审计日志。",
-            "推荐切入点：先从日志归档、周报汇总、只读巡检等 L1 级任务启动，再稳步引入 L2/L3 审批门控。"
-          ],
-          checklist: [
-            "是否已为 Agent 划定专用白名单目录与禁止访问路径？",
-            "敏感配置、API 密钥与客户隐私字段是否在输入前完成脱敏？",
-            "是否明确定义了“失败回滚方案”与异常人工接管联系人？"
-          ],
-          prompt: `请作为 WorkBuddy 试点架构师，根据我描述的部门流程，拆分出：\n- 可自动化的只读步骤（L1）\n- 需人工快速复核的草案步骤（L2）\n- 必须拦截审批的高风险变更步骤（L3）\n并给出试运行 2 周的准确率与耗时评估表。`
-        },
-        doubao: {
-          kicker: "Platform Dossier · 字节 / 飞书系",
-          title: "豆包工作体系深度档案",
-          summary: "豆包工作与飞书文档、多维表格、会议妙记和群机器人形成高密度协同闭环，适合高频信息流转、内容生产与跨部门项目管理。",
-          highlights: [
-            "最擅长：长会议纪要结构化提炼、多维表格字段补全、周报/方案初稿撰写与多模态素材梳理。",
-            "典型协同模式：音视频/文档输入 → 结构化字段抽取 → 自动写入多维表格并 @ 责任人确认。",
-            "推荐切入点：优先打通“每周固定例会 → 行动项追踪 → 部门周报汇总”这条最痛的信息链路。"
-          ],
-          checklist: [
-            "知识库内是否清理了过期版本文档，防止旧口径干扰检索？",
-            "多维表格是否设置了必填字段校验（负责人 / 截止时间 / 状态）？",
-            "对外的宣传或客户沟通稿件，是否保留了品牌与合规终审？"
-          ],
-          prompt: `请将以下飞书会议转写内容转换为可直接写入多维表的 JSON 与 Markdown 双份清单，字段包含：任务名、所属模块、负责人、截止日期、优先级、来源时间戳。缺失负责人的事项请标注为“待认领”。`
-        },
-        qwenwork: {
-          kicker: "Platform Dossier · 阿里 / 钉钉系",
-          title: "千问办公体系深度档案",
-          summary: "千问办公深耕业务数据分析与重规则垂直行业场景，在电商经营看板、制造产线 SOP、法律合同审查和财务核对方面具备极强的实用性。",
-          highlights: [
-            "最擅长：多表口径对齐、异常指标诊断、行业标准清单输出与钉钉流程审批对接。",
-            "典型协同模式：原始导出表/合同草案 → 口径与红线校验 → 可视化摘要或分级修订表 → 业务专家终审。",
-            "推荐切入点：选择一个高频率、有历史标准答案的报表或文档审校任务做双盲对照验收。"
-          ],
-          checklist: [
-            "多数据源的时间周期、币种、退款/含税口径是否提前对齐？",
-            "是否明确列出 AI 不得擅自推断的业务红线（如跨店 UV 相加）？",
-            "最终汇报给管理层的结论，是否附带可追溯的原始明细引用？"
-          ],
-          prompt: `请作为行业业务分析助手，先输出“数据口径校验表”（字段是否齐全、时间窗是否一致、是否存在异常空值），再给出核心结论、风险提醒与 3 条可执行的下一步核查动作。`
-        }
-      };
-
-      const ROADMAP_STEPS = [
-        {
-          kicker: "STEP 01 · Quick Win",
-          title: "跑通第一个高确定性任务",
-          summary: "首周不求宏大，只挑选 1 个每周必做、耗时 30 分钟以上且容易判断对错的任务，建立团队对 AI 真实能力的正确体感。",
-          highlights: [
-            "优选标准：输入格式相对固定、不直接触碰生产资金/客户承诺、出错成本可控。",
-            "实测记录：对比人工耗时 vs 「AI 初稿 + 人工核验」总耗时，避免只看生成速度。",
-            "反面陷阱：一开始就把模糊的开放性战略题丢给 AI，导致团队迅速丧失信心。"
-          ],
-          checklist: [
-            "准备 3 份真实但已脱敏的历史样本输入",
-            "写出清晰的成功标准（格式、字数、必含字段）",
-            "记录至少 3 个 AI 容易犯错的边界案例"
-          ],
-          prompt: `请帮我评估以下 5 个日常任务中，哪一个最适合作为团队 AI 落地的第一个试点：\n评估维度：重复频率、输入标准化程度、验证难度、出错风险、预计周省时长。请用评分矩阵排序并给出首周试验步骤。`
-        },
-        {
-          kicker: "STEP 02 · Skill Packaging",
-          title: "工作流与 Skill 封装",
-          summary: "把一次性的“神级提示词”升级为包含角色定义、输入检查、输出模板与异常兜底的标准 Skill，让普通同事也能稳定复现高质量结果。",
-          highlights: [
-            "标准化五件套：适用场景说明、必填输入清单、核心提示词模板、正/反例样本、复核清单。",
-            "参数化设计：把每次会变的日期、部门、口径阈值抽成显式变量槽位。",
-            "版本迭代：每次发现新坑，补进“禁止事项”而不是重新写一套长文本。"
-          ],
-          checklist: [
-            "换 2 位未参与编写的同事按文档实测能否一次跑通",
-            "输入缺少关键字段时，Skill 是否会主动追问而非编造",
-            "输出结构是否可直接粘贴进飞书/钉钉/Excel 继续流转"
-          ],
-          prompt: `请把我刚才调试成功的对话经验，封装成一份团队可复用的 Skill 文档，包含：1) 适用场景与禁用场景；2) 必填输入变量表；3) 标准系统提示词；4) 1 个合格输出示例；5) 人工 30 秒快速自检清单。`
-        },
-        {
-          kicker: "STEP 03 · Vertical Practice",
-          title: "垂直行业与岗位实战",
-          summary: "让单点 Skill 真正嵌入电商、制造、法务、研发等岗位 SOP，串联上下游表格、审批单和复盘报告，形成端到端业务产出。",
-          highlights: [
-            "岗位视角：围绕「谁输入、谁消费、卡在哪个节点」设计衔接，而非孤立做文案生成。",
-            "口径护栏：把行业黑话、公式禁忌与常见异常值写死进校验提示词。",
-            "多平台组合：灵活搭配千问办公做表格核验、豆包工作做协作分发、WorkBuddy 做治理执行。"
-          ],
-          checklist: [
-            "打通上游数据导出模板与下游汇报模板",
-            "在每个跨部门交接点增加明确的“待确认状态”",
-            "沉淀本岗位的 3–5 个高频异常回退规则"
-          ],
-          prompt: `请绘制【岗位名称】从接收需求到交付验收的 5 节点端到端 AI 协作流程，明确每个节点的：负责主体（AI/人）、输入件、输出件、耗时对比与质量把关点。`
-        },
-        {
-          kicker: "STEP 04 · Governance & FDE Sign-Off",
-          title: "安全治理与 FDE 验收",
-          summary: "真正决定项目能否从“个人好用”走向“企业上线”的，是权限边界、合规审计与量化验收闭环。",
-          highlights: [
-            "双重目标：既验证业务准确性与效率提升，又验证敏感风险拦截与人类责任归属。",
-            "灰度上线：先在单一小组试跑 2 周，收集误报率、人工改稿量与用户满意度。",
-            "长期维护：指定 Skill 负责人，随业务规则和政策变化按月回顾迭代。"
-          ],
-          checklist: [
-            "完成数据分级评审与敏感字段脱敏测试",
-            "高风险操作均具备二次人工确认与回滚路径",
-            "留存基线对比数据，形成一页式 ROI 验收报告"
-          ],
-          prompt: `请生成一份面向管理层的 AI 工作台试点验收报告框架，必须包含：试点目标与基线数据、准确率与返工率统计、已拦截风险案例、人工复核边界声明、下一阶段扩面条件。`
-        }
-      ];
-
-      const SOLUTIONS = [
-        {
-          id: "sol-qw-ecom",
-          platform: "qwenwork",
-          platformLabel: "千问办公",
-          badgeClass: "badge-qw",
-          domain: "电商运营",
-          title: "多店铺近 7 天经营对比看板与异常归因",
-          summary: "自动对齐淘宝与天猫周期口径，识别客单价差异与峰值日驱动因素。",
-          steps: [
-            "导出两店同周期交易表、商品排行与推广消耗表，剔除测试单。",
-            "运行口径校验指令，确认两店退款与优惠券扣减规则一致。",
-            "生成双店对比摘要与 Top 3 异动排查项，交由运营主管确认投放策略。"
-          ],
-          checks: ["确认访客 UV 未做跨店直接相加", "峰值日数据已核对活动排期", "毛利判断需补充退货率数据"],
-          prompt: `你是电商经营分析顾问。请仅依据提供的两店近 7 天数据：\n1. 先输出《口径核验单》（时间窗、退款扣减、缺失字段）；\n2. 对比成交额、订单数、客单价与占比，严禁将两店访客数直接相加；\n3. 指出波动最显著的一天，给出 3 条可验证的排查假设与需要下钻的报表字段。`
-        },
-        {
-          id: "sol-qw-mfg",
-          platform: "qwenwork",
-          platformLabel: "千问办公",
-          badgeClass: "badge-qw",
-          domain: "生产制造",
-          title: "多班次产线异常日志聚类与交接简报",
-          summary: "将零散文本与停机代码转为标准 5-Why 排查线索与开班点检单。",
-          steps: [
-            "汇总白/中/夜三班停机日志、质检抽检单与维修口头备注。",
-            "按设备/物料/操作三类归因并计算停机时长占比。",
-            "生成下一班开班前 5 分钟必看的重点点检清单。"
-          ],
-          checks: ["不确定的口头描述标注“待现场复核”", "工艺参数调整需班长与 QA 签核", "异常批号保留可追溯编码"],
-          prompt: `请将以下三班交接日志整理为标准产线简报：\n1. 按停机原因聚类并排序（含次数与累计分钟数）；\n2. 提取跨班次未闭环问题，写明工位、现象、已采取临时措施；\n3. 输出 5 条可勾选的开班点检项，严禁编造日志中未出现的参数数值。`
-        },
-        {
-          id: "sol-qw-legal",
-          platform: "qwenwork",
-          platformLabel: "千问办公",
-          badgeClass: "badge-qw",
-          domain: "法律合规",
-          title: "商业合同红线比对与修订批注生成器",
-          summary: "对照企业法务红线库，逐条定位违约责任与 IP 归属风险并生成替换稿。",
-          steps: [
-            "输入对方提供的合同草案与本方标准红线条款对照表。",
-            "按高/中/低分级提取缺失、模糊或不对等条款。",
-            "同步生成可直接发给商务沟通的温和版协商话术。"
-          ],
-          checks: ["所有结论标明具体条款号与原文摘录", "不得代替执业法务直接出具正式法律意见书", "重点复核金额上限与管辖地条款"],
-          prompt: `你是法务初审助手。请对照本方红线清单审查以下合同：\n重点核查：违约责任上限、单方解除权、知识产权归属、验收付款周期、保密期限与争议管辖。\n以表格输出：条款号 | 风险等级 | 原文摘录 | 风险分析 | 建议修订文本 | 商务协商说明。`
-        },
-        {
-          id: "sol-qw-fin",
-          platform: "qwenwork",
-          platformLabel: "千问办公",
-          badgeClass: "badge-qw",
-          domain: "企业治理",
-          title: "月度费用报销异常稽核与口径说明",
-          summary: "批量识别重复发票、超标准差旅与科目错配，生成财务复核工单。",
-          steps: [
-            "导入脱敏后的月度报销明细表与公司差旅费用制度。",
-            "筛查同日同额、超额未附说明及摘要与科目不符记录。",
-            "汇总为按部门分类的待补充凭证清单，发回经办人核实。"
-          ],
-          checks: ["金额与税额核对以票面原件为准", "AI 仅作抽查线索标记，不得自动驳回报销", "隐藏银行卡号与员工身份证号"],
-          prompt: `请根据《差旅与费用制度》核查以下脱敏报销明细：\n1. 标出潜在重复、超标准、摘要模糊或科目错配的记录；\n2. 说明命中的具体规则条款；\n3. 输出给经办人的补充材料清单，语气客观中性，勿直接下达违规定性。`
-        },
-        {
-          id: "sol-wb-gov",
-          platform: "workbuddy",
-          platformLabel: "WorkBuddy",
-          badgeClass: "badge-wb",
-          domain: "企业治理",
-          title: "桌面 Agent L1–L3 权限分级与审批门控",
-          summary: "建立最小权限执行策略，确保高危文件写入与外发动作零静默执行。",
-          steps: [
-            "盘点部门内 Agent 拟访问的文件夹、浏览器站点与内部 API。",
-            "将动作划分为 L1 只读、L2 草案、L3 外部变更三个管控级别。",
-            "为所有 L3 操作绑定 Diff 预览、人工审批人与完整审计快照。"
-          ],
-          checks: ["敏感凭据文件加入硬拦截黑名单", "每次执行保存输入 Hash 与时间戳", "定期抽检审批拒绝率与异常告警"],
-          prompt: `请为部门桌面 Agent 编写《最小权限治理清单》，输出：\n1. 允许访问的白名单目录与严禁触碰路径；\n2. L1/L2/L3 三级操作定义与对应审批角色；\n3. 一份可直接落地的审计日志字段规范（含回滚触发条件）。`
-        },
-        {
-          id: "sol-wb-dev",
-          platform: "workbuddy",
-          platformLabel: "WorkBuddy",
-          badgeClass: "badge-wb",
-          domain: "研发效能",
-          title: "故障日志批量定位与发布复盘草稿",
-          summary: "聚合报错堆栈、变更记录与监控曲线，快速生成时间线与复盘报告初稿。",
-          steps: [
-            "在隔离目录导入脱敏后的错误日志片段与本次发布 Diff 摘要。",
-            "按时间线还原触发条件、影响范围与关键拐点指标。",
-            "输出包含临时止血、根因修复与防再发措施的复盘模板。"
-          ],
-          checks: ["上传前移除 Token/密码/用户手机号", "根因结论须经值班研发结合真实监控复核", "预防措施须绑定具体负责人与排期"],
-          prompt: `请基于以下脱敏报错日志与变更摘要生成故障复盘草稿：\n1. 按时间顺序整理关键事件线（标注缺失时间段）；\n2. 提出最可能的 2 个根因假设及验证命令；\n3. 列出止血动作、长期修复项与监控告警补强建议。`
-        },
-        {
-          id: "sol-wb-ops",
-          platform: "workbuddy",
-          platformLabel: "WorkBuddy",
-          badgeClass: "badge-wb",
-          domain: "研发效能",
-          title: "本地静态站点 / 报告批量质检脚本助手",
-          summary: "自动扫描死链、移动端溢出、缺失无障碍标签与敏感字样泄漏。",
-          steps: [
-            "指定交付目录，扫描 HTML/CSS/JS 资源引用完整性。",
-            "检查 ARIA 属性、键盘焦点态、favicon 与外链 rel 安全属性。",
-            "汇总问题严重级别与一键修复建议清单。"
-          ],
-          checks: ["发布前在真实桌面与手机视口目视抽查", "确认无硬编码内网地址或测试凭据", "保留上一可回滚发布版本"],
-          prompt: `请作为前端质量审计员，检查我提供的静态页面代码：\n重点报告：1) 失效相对路径或外链；2) 无障碍缺陷（tab/table/focus）；3) 移动端易溢出或丢失导航的 CSS 写法；4) 可疑硬编码品牌残留。按高/中/低优先级给出修复代码。`
-        },
-        {
-          id: "sol-wb-sec",
-          platform: "workbuddy",
-          platformLabel: "WorkBuddy",
-          badgeClass: "badge-wb",
-          domain: "法律合规",
-          title: "外发材料脱敏扫描与合规放行核验",
-          summary: "在向客户或公开仓库提交资料前，自动排查手机号、密钥与旧品牌信息。",
-          steps: [
-            "对拟外发文档或压缩包执行正则与语义双层敏感扫描。",
-            "标记客户全称、内部报价底线、未公开路线图等风险片段。",
-            "生成脱敏对照表，经项目负责人确认后放行。"
-          ],
-          checks: ["图片与 PDF 内嵌文字需额外 OCR 检查", "严禁直接覆盖唯一源文件", "保留放行确认记录备查"],
-          prompt: `请逐段扫描以下拟对外发布文本，标记所有潜在风险信息：\n包括个人隐私、内部报价/成本、未脱敏系统截图文字、未经授权第三方引用。输出：位置 | 风险类型 | 原文片段 | 建议替换表述。`
-        },
-        {
-          id: "sol-db-meeting",
-          platform: "doubao",
-          platformLabel: "豆包工作",
-          badgeClass: "badge-db",
-          domain: "组织协作",
-          title: "飞书会议妙记自动抽取决策与多维表派单",
-          summary: "45 分钟例会结束 6 分钟内完成纪要定稿、待办字段校验与群内同步。",
-          steps: [
-            "导出飞书妙记逐字稿（保留发言人与时间戳）。",
-            "抽取核心决策、悬而未决问题与明确行动项。",
-            "写入多维表格并自动高亮缺失负责人或截止时间的条目。"
-          ],
-          checks: ["关键数字与日期回点原文时间戳确认", "重要跨部门承诺需在群内二次确认", "避免把头脑风暴误记为正式决议"],
-          prompt: `请将以下会议逐字稿整理为两段输出：\n第一段：一页式决策摘要（3–5 条结论 + 待决分歧点）；\n第二段：可直接导入飞书多维表的 Markdown 表格（任务 | 负责人 | 截止日期 | 优先级 | 风险 | 对应时间戳）。缺失项统一标注“待补充”。`
-        },
-        {
-          id: "sol-db-weekly",
-          platform: "doubao",
-          platformLabel: "豆包工作",
-          badgeClass: "badge-db",
-          domain: "组织协作",
-          title: "多维表格驱动的跨部门周报自动汇总",
-          summary: "从成员零散更新中提炼进展亮点、延期阻塞与下周重点，统一管理视角。",
-          steps: [
-            "从多维表读取本周已完成、进行中与已延期任务记录。",
-            "按业务目标聚合成果，消除流水账与重复汇报。",
-            "单独列出需管理层拍板协调的 Top 3 阻塞事项。"
-          ],
-          checks: ["区分“已完成上线”与“开发中”真实状态", "量化成果必须保留原始来源链接", "敏感人事与客户投诉单独私发处理"],
-          prompt: `请根据本周任务表汇总一页式部门周报（不超过 600 字）：\n1. 核心成果（按业务价值排序，用数据说话）；\n2. 延期与风险项（写明阻塞原因与拟解决时间）；\n3. 需协调支持事项（明确需要谁拍什么板）；\n4. 下周 Top 3 聚焦目标。`
-        },
-        {
-          id: "sol-db-content",
-          platform: "doubao",
-          platformLabel: "豆包工作",
-          badgeClass: "badge-db",
-          domain: "电商运营",
-          title: "商品卖点拆解与多平台合规图文工作流",
-          summary: "依据真实产品参数表批量生成详情页文案、客服 Q&A 与违禁词自检。",
-          steps: [
-            "输入经确认的商品参数表、核心使用场景与目标人群痛点。",
-            "同步生成主图短文案、详情页卖点模块与高频售后问答。",
-            "自动执行极限词与夸大承诺扫描并给出安全替换词。"
-          ],
-          checks: ["严禁虚构检测报告、功效承诺或虚假折扣", "核对“最、第一、绝对、100%”等风险词", "图片排版前由品牌负责人复核调性"],
-          prompt: `请仅基于以下真实产品参数表，为目标人群生成：\n1. 3 组不同切入角的标题与短文案；\n2. 5 条消费者最关心的问答（参数支撑，不夸大）；\n3. 自检并替换所有极限词或绝对化用语，附修改前后对照。`
-        },
-        {
-          id: "sol-db-kb",
-          platform: "doubao",
-          platformLabel: "豆包工作",
-          badgeClass: "badge-db",
-          domain: "生产制造",
-          title: "售后工程师知识库 FAQ 提炼与更新闭环",
-          summary: "将历史工单与群内答疑沉淀为带版本号与适用机型的可检索知识卡片。",
-          steps: [
-            "每周抽取已关闭的高频售后工单与现场工程师排查对话。",
-            "去重合并相似现象，提炼“现象—排查步骤—更换件—预防提示”。",
-            "标记适用机型与审核状态，入库前经资深工程师抽检。"
-          ],
-          checks: ["下线已被新技术通告替代的旧方案", "涉及高压/安全操作强制置顶警示", "每张卡片附最后审核日期与审核人"],
-          prompt: `请将以下已结案工单记录整理为标准售后知识库卡片：\n字段包含：问题现象、适用机型、可能原因、分步排查流程（附判定标准）、安全警示、需人工升级条件。严禁跳过未验证的猜想步骤。`
-        }
-      ];
-
-      const QUIZ_QUESTIONS = [
-        {
-          stem: "在 FDE 的三步工作闭环中，哪一组动作最符合「验证交付」阶段的双重目标？",
-          options: [
-            { k: "A", t: "只把生成速度提升到 10 秒以内，不再检查输入口径差异" },
-            { k: "B", t: "把所有提示词加密隐藏，禁止业务方看到执行过程与依据" },
-            { k: "C", t: "跳过人工复核，直接把 AI 输出自动群发给所有外部客户" },
-            { k: "D", t: "既核验业务口径准确性与真实提效，又明确标注需人工签核的风险边界" }
-          ],
-          answer: "D",
-          why: "验证交付的双重目标在于「结果可用」与「风险可控」：一方面用真实业务口径校验准确率与端到端耗时，另一方面明确哪些高风险决策必须保留人工复核与签字权。"
-        },
-        {
-          stem: "分析淘宝与天猫两店近 7 天经营报表时，哪一项数据处理要求最能防止常见口径失真？",
-          options: [
-            { k: "A", t: "把两店访客数 UV 直接相加当作集团去重总访客" },
-            { k: "B", t: "先统一统计周期与退款扣减口径，并禁止跨店访客直接相加" },
-            { k: "C", t: "只保留成交最高的一天作为整周均值估算" },
-            { k: "D", t: "让 AI 自行补全缺失的推广费用字段后再出结论" }
-          ],
-          answer: "B",
-          why: "跨平台统计周期、退款口径不一致以及把 UV 简单相加，是经营看板中最常见的三大误导源；缺失字段必须显式标注而非让模型猜测。"
-        },
-        {
-          stem: "某团队高度依赖飞书文档、会议妙记与多维表格做跨部门协作，初期试点最推荐优先切入哪个工作台场景？",
-          options: [
-            { k: "A", t: "用豆包工作串联「会议妙记 → 多维表格派单 → 周报摘要」" },
-            { k: "B", t: "立刻重构全部底层 ERP 数据库并下线人工审批" },
-            { k: "C", t: "让通用聊天助手直接修改线上服务器配置" },
-            { k: "D", t: "脱离飞书协作流另建一套无人维护的孤立本地 Excel" }
-          ],
-          answer: "A",
-          why: "优先选择摩擦力最低、贴合既有协作生态的高频闭环（会议→多维表→周报），能够在一到两周内快速验证 ROI 并获得组织正反馈。"
-        },
-        {
-          stem: "在 WorkBuddy 等桌面 Agent 治理设计中，面对「删除文件 / 对外发信 / 写入生产目录」等动作应当如何管控？",
-          options: [
-            { k: "A", t: "默认全自动静默执行以追求极致体验" },
-            { k: "B", t: "仅在出事故后再人工翻找聊天记录" },
-            { k: "C", t: "划为 L3 高危级别，强制展示 Diff 预览并经人工审批与留痕" },
-            { k: "D", t: "把判断权限完全交给提示词里的“请你小心一点”" }
-          ],
-          answer: "C",
-          why: "提示词劝诫不是安全边界。真正可靠的治理依赖于分级权限矩阵（L1–L3）、物理目录隔离、高危动作人工确认门控（HITL）与可回滚审计日志。"
-        },
-        {
-          stem: "当你把一次成功的个人对话提示词分享给全团队时，以下哪一项改造最能把它变成稳定的团队 Skill？",
-          options: [
-            { k: "A", t: "只发一张长聊天截图让大家照着模仿" },
-            { k: "B", t: "要求每位同事自己重新调试一遍参数" },
-            { k: "C", t: "去掉所有边界约束，让模型自由发挥更有创意" },
-            { k: "D", t: "补齐变量槽位、必填输入检查、合格示例与 30 秒人工自检清单" }
-          ],
-          answer: "D",
-          why: "团队级 Skill 的核心是可复现性：明确变量输入、在缺失信息时触发追问而非编造，并提供对照示例与快速验收清单，才能消除个人差异。"
-        }
-      ];
-
-      /* -----------------------------
-         3. Helpers & Toast
-      ----------------------------- */
-      const toastEl = document.getElementById("toast");
-      let toastTimer = null;
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add("is-show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastEl.classList.remove("is-show");
-        }, 2200);
-      }
-
-      async function copyText(text, successMsg) {
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-          }
-          showToast(successMsg || "已复制到剪贴板");
-        } catch (err) {
-          showToast("复制失败，请手动选中文本复制");
-        }
-      }
-
-      /* -----------------------------
-         4. Reading Progress & Active TOC
-      ----------------------------- */
-      const progressBar = document.getElementById("progress-bar");
+      // Reading progress
+      const bar = document.getElementById("progress-bar");
       function updateProgress() {
-        const doc = document.documentElement;
-        const max = doc.scrollHeight - window.innerHeight;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
         const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
-        progressBar.style.width = pct.toFixed(1) + "%";
+        bar.style.width = pct.toFixed(1) + "%";
       }
       window.addEventListener("scroll", updateProgress, { passive: true });
       updateProgress();
 
-      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
-      const sections = tocLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-      if ("IntersectionObserver" in window && sections.length) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const id = "#" + entry.target.id;
-              tocLinks.forEach((link) => {
-                link.classList.toggle("is-active", link.getAttribute("href") === id);
-              });
-            }
-          });
-        }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
-        sections.forEach((sec) => observer.observe(sec));
-      }
-
-      /* -----------------------------
-         5. Mobile Drawer Menu
-      ----------------------------- */
+      // Mobile drawer
       const menuToggle = document.getElementById("menu-toggle");
       const mobileDrawer = document.getElementById("mobile-drawer");
       function setMobileMenu(open) {
@@ -3337,433 +1452,159 @@
         menuToggle.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
       }
       menuToggle.addEventListener("click", () => {
-        const isOpen = mobileDrawer.classList.contains("is-open");
-        setMobileMenu(!isOpen);
+        setMobileMenu(!mobileDrawer.classList.contains("is-open"));
       });
       mobileDrawer.querySelectorAll("a").forEach((a) => {
         a.addEventListener("click", () => setMobileMenu(false));
       });
       window.addEventListener("resize", () => {
-        if (window.innerWidth > 960) setMobileMenu(false);
+        if (window.innerWidth > 980) setMobileMenu(false);
       });
 
-      /* -----------------------------
-         6. ARIA Tab Helper (with Arrow keys)
-      ----------------------------- */
+      // Accessible Tablist Helper
       function bindTablist(selector, onSelect) {
         const tabs = Array.from(document.querySelectorAll(selector));
+        function activate(idx, focusIt) {
+          tabs.forEach((t, i) => {
+            const on = i === idx;
+            t.setAttribute("aria-selected", String(on));
+            t.tabIndex = on ? 0 : -1;
+          });
+          if (focusIt) tabs[idx].focus();
+          onSelect(tabs[idx]);
+        }
         tabs.forEach((tab, idx) => {
           tab.addEventListener("click", () => activate(idx, false));
           tab.addEventListener("keydown", (e) => {
             let next = idx;
-            if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-              next = (idx + 1) % tabs.length;
-            } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-              next = (idx - 1 + tabs.length) % tabs.length;
-            } else if (e.key === "Home") {
-              next = 0;
-            } else if (e.key === "End") {
-              next = tabs.length - 1;
-            } else {
-              return;
-            }
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (idx + 1) % tabs.length;
+            else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (idx - 1 + tabs.length) % tabs.length;
+            else if (e.key === "Home") next = 0;
+            else if (e.key === "End") next = tabs.length - 1;
+            else return;
             e.preventDefault();
             activate(next, true);
           });
         });
-        function activate(targetIdx, focusIt) {
-          tabs.forEach((t, i) => {
-            const active = i === targetIdx;
-            t.setAttribute("aria-selected", String(active));
-            t.tabIndex = active ? 0 : -1;
-          });
-          if (focusIt) tabs[targetIdx].focus();
-          onSelect(tabs[targetIdx]);
+      }
+
+      // Figure 1 Stages
+      const stages = {
+        qw: {
+          img: "assets/home/scene-ecom-dashboard.jpg",
+          alt: "千问办公淘宝天猫两店经营看板演示",
+          title: "淘宝与天猫两店近 7 天经营看板",
+          desc: "授权读取两店成交、流量、商品与推广数据，输出口径一致的对比视图与可复制提示词。",
+          href: "qwenwork/cases/ind-ecommerce-01.html",
+          cta: "查看图文拆解与提示词 →"
+        },
+        wb: {
+          img: "assets/home/scene-workbuddy-agent.jpg",
+          alt: "WorkBuddy 企业智能体配置后台",
+          title: "WorkBuddy 企业智能体与知识库治理",
+          desc: "在管理后台统一配置 Agent 技能、知识库检索与连接器权限，打通企业级安全落地。",
+          href: "courses/2128099227397869568.html",
+          cta: "阅读完整配置课程 →"
+        },
+        db: {
+          img: "assets/home/scene-doubao-feishu.jpg",
+          alt: "豆包工作与飞书短视频创意选题实操",
+          title: "豆包工作 × 飞书：热点抓取与内容创作全流程",
+          desc: "自动检索跨平台热榜、拆解爆款结构并写入飞书文档与多维表格，30 节直播全量图文还原。",
+          href: "doubao/articles/row-028.html",
+          cta: "进入高手实战直播图文 →"
         }
-      }
-
-      /* -----------------------------
-         7. Figure 1 Stage Switcher
-      ----------------------------- */
-      let currentStageKey = "qwen";
-      const figPanel = document.getElementById("fig-panel");
-      const stageTitle = document.getElementById("stage-title");
-      const stageDesc = document.getElementById("stage-desc");
-      function renderStage(key) {
-        currentStageKey = key;
-        figPanel.innerHTML = STAGE_SVGS[key];
-        figPanel.setAttribute("aria-labelledby", "fig-tab-" + key);
-        stageTitle.textContent = STAGE_DATA[key].title;
-        stageDesc.textContent = STAGE_DATA[key].desc;
-      }
-      renderStage("qwen");
-      bindTablist(".figure-tab", (tab) => renderStage(tab.dataset.stage));
-      document.getElementById("stage-open-btn").addEventListener("click", () => {
-        openSolutionDrawer(STAGE_DATA[currentStageKey].solutionId);
+      };
+      bindTablist(".stage-tab", (btn) => {
+        const d = stages[btn.dataset.stage];
+        if (!d) return;
+        const img = document.getElementById("stage-img");
+        img.style.opacity = "0.4";
+        setTimeout(() => { img.src = d.img; img.alt = d.alt; img.style.opacity = "1"; }, 90);
+        document.getElementById("stage-panel").setAttribute("aria-labelledby", btn.id);
+        document.getElementById("stage-title").textContent = d.title;
+        document.getElementById("stage-desc").textContent = d.desc;
+        const link = document.getElementById("stage-link");
+        link.href = d.href;
+        link.textContent = d.cta;
       });
 
-      /* -----------------------------
-         8. Workbench Showcase Switcher
-      ----------------------------- */
-      let currentWbKey = "ecom";
-      const wbVisual = document.getElementById("wb-visual");
-      const wbInput = document.getElementById("wb-input");
-      const wbOutput = document.getElementById("wb-output");
-      const wbBoundary = document.getElementById("wb-boundary");
-      const wbPrompt = document.getElementById("wb-prompt");
-      const wbFootnote = document.getElementById("wb-footnote");
-      const wbPanel = document.getElementById("wb-panel");
-      function renderWb(key) {
-        currentWbKey = key;
-        const d = WB_CASES[key];
-        wbVisual.innerHTML = WB_SVGS[key];
-        wbPanel.setAttribute("aria-labelledby", "wb-tab-" + key);
-        wbInput.textContent = d.input;
-        wbOutput.textContent = d.output;
-        wbBoundary.textContent = d.boundary;
-        wbPrompt.textContent = d.prompt;
-        wbFootnote.textContent = d.footnote;
-      }
-      renderWb("ecom");
-      bindTablist(".wb-tab", (tab) => renderWb(tab.dataset.wb));
-      document.getElementById("wb-copy-btn").addEventListener("click", () => {
-        copyText(WB_CASES[currentWbKey].prompt, "已复制该案例核心提示词");
-      });
-      document.getElementById("wb-detail-btn").addEventListener("click", () => {
-        openSolutionDrawer(WB_CASES[currentWbKey].solutionId);
-      });
-
-      /* -----------------------------
-         9. Detail Drawer
-      ----------------------------- */
-      const backdrop = document.getElementById("drawer-backdrop");
-      const drawer = document.getElementById("detail-drawer");
-      const drawerKicker = document.getElementById("drawer-kicker");
-      const drawerTitle = document.getElementById("drawer-title");
-      const drawerBody = document.getElementById("drawer-body");
-      const drawerClose = document.getElementById("drawer-close");
-      const drawerCopyBtn = document.getElementById("drawer-copy-prompt");
-      let activeDrawerPrompt = "";
-      let lastFocusedEl = null;
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function openDrawer({ kicker, title, html, prompt }) {
-        lastFocusedEl = document.activeElement;
-        drawerKicker.textContent = kicker;
-        drawerTitle.textContent = title;
-        drawerBody.innerHTML = html;
-        activeDrawerPrompt = prompt || "";
-        drawerCopyBtn.hidden = !activeDrawerPrompt;
-        backdrop.classList.add("is-open");
-        drawer.classList.add("is-open");
-        backdrop.setAttribute("aria-hidden", "false");
-        drawer.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-        drawerClose.focus();
-      }
-
-      function closeDrawer() {
-        backdrop.classList.remove("is-open");
-        drawer.classList.remove("is-open");
-        backdrop.setAttribute("aria-hidden", "true");
-        drawer.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-        if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
-          lastFocusedEl.focus();
+      // Workbench Showcase
+      const wbs = {
+        ecom: {
+          img: "assets/home/scene-ecom-dashboard.jpg",
+          alt: "淘宝 / 天猫双店近 7 天经营看板预览",
+          in: "淘宝、天猫两家店铺授权后的近 7 天成交、流量、商品与推广经营数据。",
+          out: "支持分店切换的统一经营看板、指标口径核对说明与异常波动提示。",
+          rule: "两店采用同一统计周期，访客不做跨店去重相加，演示数据须明确标注。",
+          meta: "含完整 6 步实操拆解、高清分步图解与一键复制提示词",
+          href: "qwenwork/cases/ind-ecommerce-01.html"
+        },
+        mfg: {
+          img: "assets/home/scene-mfg-sop.jpg",
+          alt: "产线装配视频自动转分镜 SOP 预览",
+          in: "产线装配实拍视频、工序清单以及企业标准 SOP 文档模板。",
+          out: "自动抽帧分镜、标注动作与起止时间的装配 SOP 初稿与待复核清单。",
+          rule: "分镜密度与标注口径需先由工艺员确认，画面遮挡或存疑步骤单列待核。",
+          meta: "覆盖制造行业 33 个高价值场景，全部附带参考提示词模板",
+          href: "qwenwork/cases/ind-manufacturing-01.html"
+        },
+        legal: {
+          img: "assets/home/scene-legal-split.jpg",
+          alt: "批量立案扫描件拆分为分户材料包预览",
+          in: "多户合并起诉状扫描件、欠费明细记录以及分户依据与材料清单。",
+          out: "按户拆分并保留原件页码对应的立案材料包、证据清单与 Excel 欠费表。",
+          rule: "房号冲突或缺失身份依据的页面单列待核，不强行归户或直接认定事实。",
+          meta: "覆盖法律行业 18 个合规审查与诉讼辅助场景",
+          href: "qwenwork/cases/ind-legal-01.html"
+        },
+        agent: {
+          img: "assets/home/scene-workbuddy-agent.jpg",
+          alt: "企业级 Agent 知识库与权限配置预览",
+          in: "企业知识库文档、岗位 SOP、外部连接器凭证与角色访问权限策略。",
+          out: "已完成知识挂载、技能编排与安全护栏配置的部门级智能体。",
+          rule: "严格区分个人与企业权限域，关键写操作保留人工审批与调用审计。",
+          meta: "配套 FDE 认证课程与企业后台配置实操图文",
+          href: "courses/2128099227397869568.html"
         }
-      }
-
-      drawerClose.addEventListener("click", closeDrawer);
-      backdrop.addEventListener("click", closeDrawer);
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
-          closeDrawer();
-        }
+      };
+      bindTablist(".wb-item", (btn) => {
+        const d = wbs[btn.dataset.wb];
+        if (!d) return;
+        const img = document.getElementById("wb-img");
+        img.src = d.img;
+        img.alt = d.alt;
+        document.getElementById("wb-panel").setAttribute("aria-labelledby", btn.id);
+        document.getElementById("wb-in").textContent = d.in;
+        document.getElementById("wb-out").textContent = d.out;
+        document.getElementById("wb-rule").textContent = d.rule;
+        document.getElementById("wb-meta").textContent = d.meta;
+        document.getElementById("wb-link").href = d.href;
       });
-      drawerCopyBtn.addEventListener("click", () => {
-        if (activeDrawerPrompt) copyText(activeDrawerPrompt, "已复制完整提示词模板");
-      });
 
-      function buildDossierHtml(summary, sectionA, listA, sectionB, listB, prompt) {
-        return `
-          <div>
-            <div class="drawer-section-title">核心摘要</div>
-            <p class="drawer-text">${escapeHtml(summary)}</p>
-          </div>
-          <div>
-            <div class="drawer-section-title">${escapeHtml(sectionA)}</div>
-            <ul class="drawer-list">${listA.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-          </div>
-          <div>
-            <div class="drawer-section-title">${escapeHtml(sectionB)}</div>
-            <ul class="drawer-list">${listB.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-          </div>
-          <div class="prompt-preview">
-            <div class="prompt-head"><span>Prompt Template</span></div>
-            <pre class="prompt-code">${escapeHtml(prompt)}</pre>
-          </div>
-        `;
-      }
-
-      function openSolutionDrawer(id) {
-        const s = SOLUTIONS.find((item) => item.id === id);
-        if (!s) return;
-        openDrawer({
-          kicker: `${s.platformLabel} · ${s.domain}`,
-          title: s.title,
-          html: buildDossierHtml(
-            s.summary,
-            "执行步骤（SOP）",
-            s.steps,
-            "FDE 人工复核清单",
-            s.checks,
-            s.prompt
-          ),
-          prompt: s.prompt
-        });
-      }
-
-      document.querySelectorAll("[data-open-platform]").forEach((btn) => {
+      // Live Quiz + Reset
+      const ANSWER = 3;
+      const opts = Array.from(document.querySelectorAll("#mini-quiz .q-opt"));
+      const why = document.getElementById("mini-why");
+      opts.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const p = PLATFORM_PROFILES[btn.dataset.openPlatform];
-          if (!p) return;
-          openDrawer({
-            kicker: p.kicker,
-            title: p.title,
-            html: buildDossierHtml(
-              p.summary,
-              "核心能力与切入建议",
-              p.highlights,
-              "试点前自检清单",
-              p.checklist,
-              p.prompt
-            ),
-            prompt: p.prompt
+          const pick = Number(btn.dataset.idx);
+          opts.forEach((b) => {
+            const i = Number(b.dataset.idx);
+            b.disabled = true;
+            if (i === ANSWER) b.classList.add("correct");
+            else if (i === pick) b.classList.add("wrong");
           });
+          why.classList.add("show");
         });
       });
-
-      document.querySelectorAll("[data-open-step]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const st = ROADMAP_STEPS[Number(btn.dataset.openStep)];
-          if (!st) return;
-          openDrawer({
-            kicker: st.kicker,
-            title: st.title,
-            html: buildDossierHtml(
-              st.summary,
-              "本阶段关键动作",
-              st.highlights,
-              "验收检查清单",
-              st.checklist,
-              st.prompt
-            ),
-            prompt: st.prompt
-          });
+      document.getElementById("mini-reset").addEventListener("click", () => {
+        opts.forEach((b) => {
+          b.disabled = false;
+          b.classList.remove("correct", "wrong");
         });
+        why.classList.remove("show");
       });
-
-      /* -----------------------------
-         10. Solution Library Filtering
-      ----------------------------- */
-      let filterPlatform = "all";
-      let filterDomain = "all";
-      let searchTerm = "";
-      const solGrid = document.getElementById("solutions-grid");
-      const solCount = document.getElementById("sol-count");
-      const solSearch = document.getElementById("sol-search");
-
-      function renderSolutions() {
-        const q = searchTerm.trim().toLowerCase();
-        const filtered = SOLUTIONS.filter((s) => {
-          const matchP = filterPlatform === "all" || s.platform === filterPlatform;
-          const matchD = filterDomain === "all" || s.domain === filterDomain;
-          const matchQ = !q || [s.title, s.summary, s.domain, s.platformLabel, s.prompt].join(" ").toLowerCase().includes(q);
-          return matchP && matchD && matchQ;
-        });
-
-        solCount.textContent = `显示 ${filtered.length} / ${SOLUTIONS.length} 套方案`;
-
-        if (!filtered.length) {
-          solGrid.innerHTML = `<div class="empty-state">未找到匹配「${escapeHtml(searchTerm)}」的方案。请尝试切换平台/领域筛选或清空关键词。</div>`;
-          return;
-        }
-
-        solGrid.innerHTML = filtered.map((s) => `
-          <button type="button" class="sol-card" data-sol-id="${s.id}">
-            <div class="sol-tags">
-              <span class="platform-badge ${s.badgeClass}" style="margin-bottom:0;">${escapeHtml(s.platformLabel)}</span>
-              <span class="sol-domain">${escapeHtml(s.domain)}</span>
-            </div>
-            <h3>${escapeHtml(s.title)}</h3>
-            <p>${escapeHtml(s.summary)}</p>
-            <div class="sol-card-foot">
-              <span>展开步骤与提示词</span>
-              <span>→</span>
-            </div>
-          </button>
-        `).join("");
-
-        solGrid.querySelectorAll(".sol-card").forEach((card) => {
-          card.addEventListener("click", () => openSolutionDrawer(card.dataset.solId));
-        });
-      }
-
-      document.querySelectorAll("[data-platform-filter]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          filterPlatform = btn.dataset.platformFilter;
-          document.querySelectorAll("[data-platform-filter]").forEach((b) => {
-            b.classList.toggle("is-active", b === btn);
-          });
-          renderSolutions();
-        });
-      });
-
-      document.querySelectorAll("[data-domain-filter]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          filterDomain = btn.dataset.domainFilter;
-          document.querySelectorAll("[data-domain-filter]").forEach((b) => {
-            b.classList.toggle("is-active", b === btn);
-          });
-          renderSolutions();
-        });
-      });
-
-      document.querySelectorAll("[data-filter-platform]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = btn.dataset.filterPlatform;
-          filterPlatform = target;
-          filterDomain = "all";
-          solSearch.value = "";
-          searchTerm = "";
-          document.querySelectorAll("[data-platform-filter]").forEach((b) => {
-            b.classList.toggle("is-active", b.dataset.platformFilter === target);
-          });
-          document.querySelectorAll("[data-domain-filter]").forEach((b) => {
-            b.classList.toggle("is-active", b.dataset.domainFilter === "all");
-          });
-          renderSolutions();
-          document.getElementById("solutions").scrollIntoView({ behavior: "smooth" });
-        });
-      });
-
-      solSearch.addEventListener("input", () => {
-        searchTerm = solSearch.value;
-        renderSolutions();
-      });
-
-      renderSolutions();
-
-      /* -----------------------------
-         11. Interactive 5-Question Quiz
-      ----------------------------- */
-      let quizIdx = 0;
-      const quizAnswers = Array(QUIZ_QUESTIONS.length).fill(null);
-      const quizStem = document.getElementById("quiz-stem");
-      const quizOptions = document.getElementById("quiz-options");
-      const quizRationale = document.getElementById("quiz-rationale");
-      const quizDots = document.getElementById("quiz-dots");
-      const quizProgressText = document.getElementById("quiz-progress-text");
-      const quizScoreText = document.getElementById("quiz-score-text");
-      const quizPrevBtn = document.getElementById("quiz-prev-btn");
-      const quizNextBtn = document.getElementById("quiz-next-btn");
-
-      function renderQuiz() {
-        const q = QUIZ_QUESTIONS[quizIdx];
-        const chosen = quizAnswers[quizIdx];
-        const answeredCount = quizAnswers.filter((x) => x !== null).length;
-        const correctCount = quizAnswers.filter((x, i) => x === QUIZ_QUESTIONS[i].answer).length;
-
-        quizProgressText.textContent = `题目 ${quizIdx + 1} / ${QUIZ_QUESTIONS.length}`;
-        quizScoreText.textContent = `已答 ${answeredCount} 题 · 正确 ${correctCount}`;
-
-        quizDots.innerHTML = QUIZ_QUESTIONS.map((item, i) => {
-          let cls = "quiz-dot";
-          if (i === quizIdx) cls += " is-current";
-          else if (quizAnswers[i] !== null) {
-            cls += quizAnswers[i] === item.answer ? " is-correct" : " is-wrong";
-          }
-          return `<button type="button" class="${cls}" data-q-jump="${i}" aria-label="跳转至第 ${i + 1} 题">${i + 1}</button>`;
-        }).join("");
-
-        quizDots.querySelectorAll("[data-q-jump]").forEach((dot) => {
-          dot.addEventListener("click", () => {
-            quizIdx = Number(dot.dataset.qJump);
-            renderQuiz();
-          });
-        });
-
-        quizStem.textContent = `${quizIdx + 1}. ${q.stem}`;
-        quizOptions.innerHTML = q.options.map((opt) => {
-          let cls = "quiz-opt";
-          if (chosen !== null) {
-            if (opt.k === q.answer) cls += " is-correct";
-            else if (opt.k === chosen) cls += " is-wrong";
-          }
-          return `
-            <button type="button" class="${cls}" data-opt-key="${opt.k}" ${chosen !== null ? "disabled" : ""}>
-              <span class="quiz-opt-key">${opt.k}</span>
-              <span>${escapeHtml(opt.t)}</span>
-            </button>
-          `;
-        }).join("");
-
-        quizOptions.querySelectorAll("[data-opt-key]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            if (quizAnswers[quizIdx] !== null) return;
-            quizAnswers[quizIdx] = btn.dataset.optKey;
-            renderQuiz();
-          });
-        });
-
-        if (chosen !== null) {
-          const ok = chosen === q.answer;
-          quizRationale.hidden = false;
-          quizRationale.classList.toggle("is-wrong-note", !ok);
-          quizRationale.innerHTML = `<strong>${ok ? "回答正确" : `正确答案：${q.answer}`}</strong> — ${escapeHtml(q.why)}`;
-        } else {
-          quizRationale.hidden = true;
-        }
-
-        quizPrevBtn.disabled = quizIdx === 0;
-        quizNextBtn.disabled = quizIdx === QUIZ_QUESTIONS.length - 1;
-        quizNextBtn.textContent = quizIdx === QUIZ_QUESTIONS.length - 1 ? "已是最后一题" : "下一题 →";
-      }
-
-      quizPrevBtn.addEventListener("click", () => {
-        if (quizIdx > 0) { quizIdx--; renderQuiz(); }
-      });
-      quizNextBtn.addEventListener("click", () => {
-        if (quizIdx < QUIZ_QUESTIONS.length - 1) { quizIdx++; renderQuiz(); }
-      });
-      document.getElementById("quiz-reset-btn").addEventListener("click", () => {
-        quizAnswers.fill(null);
-        quizIdx = 0;
-        renderQuiz();
-        showToast("已重置全部 5 道自测题");
-      });
-      renderQuiz();
-
-      /* -----------------------------
-         12. Copy Link & Print Buttons
-      ----------------------------- */
-      function handleCopyUrl() {
-        copyText(window.location.href, "已复制本报告链接");
-      }
-      function handlePrint() {
-        window.print();
-      }
-      document.getElementById("btn-copy-url").addEventListener("click", handleCopyUrl);
-      document.getElementById("colophon-copy-url").addEventListener("click", handleCopyUrl);
-      document.getElementById("btn-print-report").addEventListener("click", handlePrint);
-      document.getElementById("colophon-print").addEventListener("click", handlePrint);
     })();
   </script>
 </body>

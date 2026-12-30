@@ -351,34 +351,34 @@
   }
 }
 
-
 /* =====================================================================
-   Anthropic Research / Technical Report Editorial Theme Override
+   Dylan AI Research — Botanical Pine & Copper-Terracotta Theme Override
    ===================================================================== */
 .db-stage-chips .chapter-pill:not(.active):hover {
-  background: #f7eae4 !important;
-  border-color: #e6c2b4 !important;
-  color: #141413 !important;
+  background: #e2f0ed !important;
+  border-color: #b2cfc4 !important;
+  color: #122624 !important;
 }
 .db-stage-chips .chapter-pill.active {
-  background: #d97757 !important;
-  border-color: #d97757 !important;
-  color: #faf9f5 !important;
+  background: #c85a32 !important;
+  border-color: #c85a32 !important;
+  color: #fcfdfb !important;
 }
 .db-article-body {
-  color: #2f2e2b;
+  color: #263835 !important;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 .db-article-body h2.db-h2,
 .db-article-body h3.db-h3 {
   font-family: "Newsreader", "Source Serif 4", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
-  color: #141413;
+  color: #122624 !important;
 }
 .db-article-body h2.db-h2::before {
-  background: #d97757 !important;
+  background: #c85a32 !important;
 }
 .db-article-body .callout,
 .db-article-body blockquote {
-  background: #f3f1ea;
-  border-left: 3px solid #d97757;
+  background: #e8f0ec !important;
+  border-left: 3px solid #1f6f66 !important;
+  color: #122624 !important;
 }

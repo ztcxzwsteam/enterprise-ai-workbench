@@ -1121,32 +1121,30 @@ body .fde-contact #method { position: absolute; top: 0; scroll-margin-top: var(-
   body .site-header .brand { font-size: 16px; gap: 5px }
 }
 
-
-
 /* =====================================================================
-   Anthropic Research / Technical Report Editorial Theme Override
+   Dylan AI Research — Botanical Pine & Copper-Terracotta Theme Override
    ===================================================================== */
 :root {
-  --ink: #141413;
-  --paper: #faf9f5;
-  --white: #ffffff;
-  --muted: #6b6a65;
-  --line: #e5e2d9;
-  --forest: #141413;
-  --forest2: #2f2e2b;
-  --teal: #3d6b55;
-  --lime: #f7eae4;
-  --yellow: #d97757;
-  --peach: #f7eae4;
-  --soft: #f3f1ea;
-  --tint: #f7eae4;
+  --ink: #122624;
+  --paper: #f2f4f0;
+  --white: #fcfdfb;
+  --muted: #566b68;
+  --line: #d4ddd5;
+  --forest: #122624;
+  --forest2: #1f6f66;
+  --teal: #1f6f66;
+  --lime: #e2f0ed;
+  --yellow: #c85a32;
+  --peach: #f7e8e1;
+  --soft: #e6ece6;
+  --tint: #e2f0ed;
   --serif: "Newsreader", "Source Serif 4", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
 }
 
 :focus-visible {
-  outline: 2px solid #d97757;
+  outline: 2px solid #c85a32;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -1163,25 +1161,109 @@ body .fde-contact #method { position: absolute; top: 0; scroll-margin-top: var(-
 [id] { scroll-margin-top: 84px; }
 
 body {
-  background: #faf9f5;
-  color: #141413;
+  --ink: #122624 !important;
+  --paper: #f2f4f0 !important;
+  --white: #fcfdfb !important;
+  --muted: #566b68 !important;
+  --line: #d4ddd5 !important;
+  --forest: #122624 !important;
+  --forest2: #1f6f66 !important;
+  --teal: #1f6f66 !important;
+  --lime: #e2f0ed !important;
+  --yellow: #c85a32 !important;
+  --peach: #f7e8e1 !important;
+  --soft: #e6ece6 !important;
+  --tint: #e2f0ed !important;
+  background: #f2f4f0 !important;
+  color: #122624 !important;
   font-family: var(--sans);
+}
+body .searchbox input:focus,
+body .transcript-tools input:focus {
+  border-color: #1f6f66 !important;
+  box-shadow: 0 0 0 3px rgba(31, 111, 102, .22) !important;
+}
+body:has(> main > .hero) .pill-course,
+body:has(> main > .hero) .pill-practice,
+#sol-grid .mini-tag:first-child,
+#wb-scene-content .scene-list-no {
+  background: #e2f0ed !important;
+  color: #144d47 !important;
+}
+#cat-chips .chapter-pill:not(.active):hover {
+  background: #e2f0ed !important;
+  border-color: #1f6f66 !important;
+  color: #122624 !important;
+}
+.toc-list a.active,
+.side-nav a.active,
+.scene-nav a.active,
+.side-link.active {
+  background: #e2f0ed !important;
+  color: #144d47 !important;
 }
 
 .site-header {
-  background: rgba(250, 249, 245, .94) !important;
-  border-bottom: 1px solid #e5e2d9 !important;
+  background: rgba(242, 244, 240, .94) !important;
+  border-bottom: 1px solid #d4ddd5 !important;
 }
 
 .brand {
   font-family: var(--serif);
   font-weight: 600 !important;
   letter-spacing: -0.015em;
+  color: #122624 !important;
 }
 
 .brand-mark {
-  background: #141413 !important;
-  color: #d97757 !important;
+  background: #122624 !important;
+  color: #c85a32 !important;
+}
+
+.nav a.active {
+  color: #122624 !important;
+  box-shadow: inset 0 -2px 0 #c85a32;
+}
+
+.header-cta {
+  background: #122624 !important;
+  color: #f2f4f0 !important;
+  border-color: #122624 !important;
+}
+.header-cta:hover {
+  background: #1f3c39 !important;
+  color: #fcfdfb !important;
+}
+
+.breadcrumb {
+  color: #566b68 !important;
+}
+.breadcrumb a:hover {
+  color: #1f6f66 !important;
+}
+
+.pill {
+  background: #e6ece6 !important;
+  color: #334a47 !important;
+  border-color: #d4ddd5 !important;
+}
+.pill-course {
+  background: #e2f0ed !important;
+  color: #144d47 !important;
+}
+.pill-solution {
+  background: #f7e8e1 !important;
+  color: #8f3515 !important;
+  border-color: #e6c5b7 !important;
+}
+.pill-solution:hover {
+  background: #c85a32 !important;
+  color: #fcfdfb !important;
+  border-color: #c85a32 !important;
+}
+.pill-practice {
+  background: #e6eef5 !important;
+  color: #26435e !important;
 }
 
 h1, h2, h3,
@@ -1190,25 +1272,46 @@ h1, h2, h3,
 .section-title {
   font-family: var(--serif);
   letter-spacing: -0.015em;
+  color: #122624;
 }
 
+.chapter-pill {
+  background: #fcfdfb;
+  border-color: #d4ddd5;
+  color: #334a47;
+}
+.chapter-pill:hover {
+  background: #e2f0ed !important;
+  border-color: #1f6f66 !important;
+  color: #122624 !important;
+}
 .chapter-pill.active,
 .pill.active,
 .tab.active {
-  background: #d97757 !important;
-  border-color: #d97757 !important;
-  color: #faf9f5 !important;
+  background: #c85a32 !important;
+  border-color: #c85a32 !important;
+  color: #fcfdfb !important;
 }
 
 a.btn-primary,
 button.btn-primary,
 .cta {
-  background: #141413;
-  color: #faf9f5;
+  background: #122624 !important;
+  color: #f2f4f0 !important;
+  border-color: #122624 !important;
 }
 
-/* Soft editorial callout & highlight overrides */
 .callout {
-  background: #f3f1ea;
-  border-left: 3px solid #d97757;
+  background: #e8f0ec !important;
+  border-left: 3px solid #1f6f66 !important;
+  color: #122624 !important;
+}
+.site-footer,
+footer.site-footer {
+  background: #dce4dc !important;
+  color: #334a47 !important;
+  border-top: 1px solid #bac7bc !important;
+}
+.site-footer a:hover {
+  color: #8f3515 !important;
 }

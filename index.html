@@ -5,28 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dylan AI Research｜企业级 AI 工作台与前沿部署工程师学习平台</title>
   <meta name="description" content="系统收录腾讯 WorkBuddy、字节豆包工作与阿里千问办公三大官方体系：187 篇课程与指南、80 节长视频精编、836 套实战方案与 152 道认证真题。" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23D97757' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23FAF9F5'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23122624'/%3E%3Cpath d='M9 22L16 8l7 14' stroke='%23C85A32' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23F2F4F0'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg-page: #faf9f5;
-      --bg-stone: #f3f1ea;
-      --bg-stone-deep: #efece3;
-      --bg-card: #ffffff;
-      --border: #e5e2d9;
-      --border-strong: #cfcbc0;
-      --ink: #141413;
-      --ink-secondary: #5c5b57;
-      --ink-muted: #6b6a65;
-      --accent: #d97757;
-      --accent-hover: #c26142;
-      --accent-soft: #f7eae4;
-      --accent-ink: #9e4226;
-      --sage: #3d6b55;
-      --sage-soft: #eaf2ed;
+      --bg-page: #f2f4f0;
+      --bg-stone: #e6ece6;
+      --bg-stone-deep: #dce4dc;
+      --bg-card: #fcfdfb;
+      --border: #d4ddd5;
+      --border-strong: #bac7bc;
+      --ink: #122624;
+      --ink-secondary: #334a47;
+      --ink-muted: #566b68;
+      --accent: #c85a32;
+      --accent-hover: #a94723;
+      --accent-soft: #f7e8e1;
+      --accent-ink: #8f3515;
+      --sage: #1f6f66;
+      --sage-soft: #e2f0ed;
       --rust: #b54738;
       --rust-soft: #f9eae7;
-      --slate: #44566c;
-      --slate-soft: #edf1f5;
+      --slate: #122624;
+      --slate-soft: #e4ebe9;
       --serif: "Newsreader", "Source Serif 4", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
       --mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
@@ -34,8 +34,8 @@
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 14px;
-      --shadow-stage: 0 20px 52px -20px rgba(20, 20, 19, 0.16), 0 6px 18px -10px rgba(20, 20, 19, 0.06);
-      --shadow-card: 0 6px 20px -12px rgba(20, 20, 19, 0.1);
+      --shadow-stage: 0 20px 52px -20px rgba(18, 38, 36, 0.16), 0 6px 18px -10px rgba(18, 38, 36, 0.06);
+      --shadow-card: 0 6px 20px -12px rgba(18, 38, 36, 0.11);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -121,7 +121,7 @@
       top: 0;
       z-index: 100;
       height: var(--header-h);
-      background: rgba(250, 249, 245, 0.94);
+      background: rgba(242, 244, 240, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -218,10 +218,10 @@
       color: var(--bg-page);
       border-color: var(--ink);
     }
-    .btn-primary:hover { background: #2c2b28; border-color: #2c2b28; }
+    .btn-primary:hover { background: #1f3c39; border-color: #1f3c39; }
     .btn-accent {
       background: var(--accent);
-      color: #faf9f5;
+      color: #fcfdfb;
       border-color: var(--accent);
     }
     .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
@@ -255,7 +255,7 @@
       right: 0;
       background: var(--bg-page);
       border-bottom: 1px solid var(--border-strong);
-      box-shadow: 0 14px 32px rgba(20, 20, 19, 0.12);
+      box-shadow: 0 14px 32px rgba(18, 38, 36, 0.14);
       z-index: 95;
       padding: 14px 20px 20px;
     }
@@ -273,7 +273,7 @@
       border-radius: var(--radius-sm);
       font-size: 14.5px;
       color: var(--ink);
-      border-bottom: 1px solid rgba(229, 226, 217, 0.65);
+      border-bottom: 1px solid rgba(212, 221, 213, 0.72);
     }
     .mobile-drawer nav a:last-child { border-bottom: none; }
     .mobile-drawer nav a span.mono-idx {
@@ -292,7 +292,7 @@
     /* Hero */
     .hero {
       padding: 52px 0 58px;
-      background: radial-gradient(820px 360px at 80% 0%, rgba(217, 119, 87, 0.08), transparent 72%), var(--bg-page);
+      background: radial-gradient(820px 360px at 82% 0%, rgba(31, 111, 102, 0.10), transparent 70%), radial-gradient(540px 260px at 14% 8%, rgba(200, 90, 50, 0.06), transparent 68%), var(--bg-page);
     }
 
     .hero-eyebrow-link {
@@ -400,7 +400,7 @@
       background: var(--bg-card);
       color: var(--ink);
       font-weight: 600;
-      box-shadow: 0 1px 3px rgba(20, 20, 19, 0.09);
+      box-shadow: 0 1px 3px rgba(18, 38, 36, 0.09);
     }
 
     .stage-body {
@@ -637,7 +637,7 @@
     }
     .wb-item {
       text-align: left;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(252, 253, 251, 0.86);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 15px 16px;
@@ -647,7 +647,7 @@
     .wb-item[aria-selected="true"] {
       background: var(--bg-card);
       border-color: var(--accent);
-      box-shadow: 0 2px 12px rgba(217, 119, 87, 0.14);
+      box-shadow: 0 2px 12px rgba(31, 111, 102, 0.16);
     }
     .wb-item small {
       display: block;
@@ -905,7 +905,7 @@
       color: var(--ink);
       transition: border-color 0.14s ease, background-color 0.14s ease;
     }
-    .q-opt:hover:not(:disabled) { border-color: var(--ink); background: #fdfcf9; }
+    .q-opt:hover:not(:disabled) { border-color: var(--ink); background: #eef3ee; }
     .q-opt:disabled { cursor: default; }
     .q-opt.correct { background: var(--sage-soft); border-color: var(--sage); color: #214031; font-weight: 600; }
     .q-opt.wrong { background: var(--rust-soft); border-color: var(--rust); color: #6b241b; }
@@ -1074,8 +1074,8 @@
       <a class="brand" href="#top" aria-label="Dylan AI Research 首页">
         <span class="brand-mark" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M5 19L12 5l7 14" stroke="#D97757" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="12" cy="18.5" r="2.2" fill="#FAF9F5"/>
+            <path d="M5 19L12 5l7 14" stroke="#C85A32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="18.5" r="2.2" fill="#F2F4F0"/>
           </svg>
         </span>
         <span>Dylan AI Research</span>
@@ -1186,7 +1186,7 @@
         </div>
         <div class="acad-grid">
           <a class="acad-card" href="workbuddy.html">
-            <div class="acad-media"><img src="assets/home/scene-workbuddy-agent.jpg" alt="WorkBuddy 企业智能体配置后台" loading="lazy"></div>
+            <div class="acad-media"><img src="assets/home/hub-workbuddy.jpg" alt="WorkBuddy 专区页面实拍预览" loading="lazy"></div>
             <div class="acad-body">
               <div class="acad-vendor"><i class="dot-wb"></i>腾讯系 · 桌面 Agent 与 FDE</div>
               <h3>WorkBuddy 专区</h3>
@@ -1195,7 +1195,7 @@
             </div>
           </a>
           <a class="acad-card" href="doubao/index.html">
-            <div class="acad-media"><img src="assets/home/scene-doubao-feishu.jpg" alt="豆包工作与飞书短视频创意实操" loading="lazy"></div>
+            <div class="acad-media"><img src="assets/home/hub-doubao.jpg" alt="豆包工作专区页面实拍预览" loading="lazy"></div>
             <div class="acad-body">
               <div class="acad-vendor"><i class="dot-db"></i>字节 / 飞书系 · 协作与多模态</div>
               <h3>豆包工作专区</h3>
@@ -1204,7 +1204,7 @@
             </div>
           </a>
           <a class="acad-card" href="qwenwork/index.html">
-            <div class="acad-media"><img src="assets/home/scene-mfg-sop.jpg" alt="千问办公产线装配视频转 SOP 演示" loading="lazy"></div>
+            <div class="acad-media"><img src="assets/home/hub-qwenwork.jpg" alt="千问办公专区页面实拍预览" loading="lazy"></div>
             <div class="acad-body">
               <div class="acad-vendor"><i class="dot-qw"></i>阿里 / 钉钉系 · 垂直行业落地</div>
               <h3>千问办公专区</h3>
@@ -1392,8 +1392,8 @@
           <a class="brand" href="#top">
             <span class="brand-mark" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                <path d="M5 19L12 5l7 14" stroke="#D97757" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="12" cy="18.5" r="2.2" fill="#FAF9F5"/>
+                <path d="M5 19L12 5l7 14" stroke="#C85A32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="18.5" r="2.2" fill="#F2F4F0"/>
               </svg>
             </span>
             <span>Dylan AI Research</span>

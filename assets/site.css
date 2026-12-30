@@ -1314,8 +1314,13 @@ footer.site-footer {
   border-top: 1px solid #bac7bc !important;
 }
 body .site-footer .footer-inner strong,
-.footer-inner strong {
+.footer-inner strong,
+body .site-footer .source-label,
+body .site-footer .source-label a {
   color: #122624 !important;
+}
+body .site-footer .source-label span {
+  color: #334a47 !important;
 }
 body .site-footer .footer-links,
 .footer-links,

@@ -1306,12 +1306,41 @@ button.btn-primary,
   border-left: 3px solid #1f6f66 !important;
   color: #122624 !important;
 }
+body .site-footer,
 .site-footer,
 footer.site-footer {
   background: #dce4dc !important;
   color: #334a47 !important;
   border-top: 1px solid #bac7bc !important;
 }
+body .site-footer .footer-inner strong,
+.footer-inner strong {
+  color: #122624 !important;
+}
+body .site-footer .footer-links,
+.footer-links,
+body .site-footer a,
+.site-footer a {
+  color: #334a47 !important;
+}
+body .site-footer .footer-links a:hover,
+body .site-footer a:hover,
 .site-footer a:hover {
   color: #8f3515 !important;
+}
+/* Override any remaining yellow bullet/dash/underline inside detail pages */
+.academy-scene-page .scene-eyebrow::before,
+.academy-scene-page .scene-kicker::before,
+.academy-scene-page .scene-section-title::before,
+.academy-scene-page .scene-grid-cell li::before,
+.academy-scene-page .scene-grid-cell li::marker {
+  background: #1f6f66 !important;
+  color: #1f6f66 !important;
+}
+.academy-scene-page a[href$=".xlsx"],
+.academy-scene-page a[href$=".csv"],
+.academy-scene-page a[href$=".pdf"],
+.academy-scene-page a[href$=".zip"] {
+  text-decoration-color: #1f6f66 !important;
+  border-bottom-color: #1f6f66 !important;
 }
